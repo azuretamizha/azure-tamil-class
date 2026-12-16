@@ -6,18 +6,19 @@ import json
 import re
 import shutil
 import time
+import zipfile
 
-from config import CHANNEL_NAME
+from config import CHANNEL_NAME, ICONS, ICONS_ZIP, KIDS_DIR
 from utils import run
 
 W, H = 1920, 1080
 ZOOM = 1.8          # maximum zoom; small parts get more zoom, wide parts less
 TYPE_LABEL = {"concept": "Concept", "analogy": "Real-life Example", "architecture": "Architecture",
               "scenario": "Real-time Scenario", "portal_steps": "Azure Portal Steps",
-              "interview": "Interview Question", "practice": "Practice Task"}
+              "interview": "Interview Question", "practice": "Practice Task", "quiz": "Quick Quiz"}
 TYPE_COLOR = {"concept": "#0078D4", "analogy": "#107C10", "architecture": "#5C2D91",
               "scenario": "#D83B01", "portal_steps": "#008575", "interview": "#A4262C",
-              "practice": "#986F0B"}
+              "practice": "#986F0B", "quiz": "#C239B3"}
 
 CSS = f"""
 * {{ margin:0; padding:0; box-sizing:border-box; }}
@@ -46,6 +47,16 @@ body.dim li:not(.focus), body.dim h1:not(.focus) {{ opacity:.35; }}
 body.dim g.node:not(.focus), body.dim g.edge {{ opacity:.28; }}
 li.focus, h1.focus {{ background:#FFF4CE; outline:5px solid #FFB900; }}
 g.node.focus path, g.node.focus polygon, g.node.focus ellipse {{ stroke:#FFB900; stroke-width:7px; fill:#FFF4CE; }}
+body.dim img.nicon:not(.focus) {{ opacity:.28; }}
+img.nicon {{ position:absolute; z-index:3; object-fit:contain; }}
+ul.quiz {{ counter-reset:q; }}
+ul.quiz li::before {{ counter-increment:q; content:counter(q, upper-alpha) ')  '; color:#C239B3; font-weight:700; }}
+ul.quiz li.focus {{ background:#DFF6DD; outline-color:#107C10; }}
+ul.quiz li.focus::after {{ content:'  ✅'; }}
+.cd {{ position:absolute; right:90px; bottom:120px; width:300px; text-align:center; z-index:5; }}
+.cdn {{ width:240px; height:240px; margin:0 auto; border-radius:50%; background:#C239B3; color:#fff;
+        font-size:150px; font-weight:700; line-height:240px; box-shadow:0 10px 30px rgba(0,0,0,.25); }}
+.cdt {{ margin-top:18px; font-size:34px; font-weight:700; color:#C239B3; }}
 #cursor {{ position:absolute; width:64px; height:64px; display:none; z-index:9;
            filter:drop-shadow(3px 4px 3px rgba(0,0,0,.35)); }}
 .title {{ background:linear-gradient(135deg,#0B2A4A,#0078D4); color:#fff; height:{H}px;
@@ -57,6 +68,26 @@ g.node.focus path, g.node.focus polygon, g.node.focus ellipse {{ stroke:#FFB900;
 
 CURSOR = ("<svg id='cursor' viewBox='0 0 24 24'><path d='M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 "
           "L11 13.8 L18 13.8 Z' fill='#fff' stroke='#111' stroke-width='1.6' stroke-linejoin='round'/></svg>")
+
+ICON_JS = """<script>
+(function(){
+  var M = %s, st = document.getElementById('stage'), sr = st.getBoundingClientRect();
+  var nodes = document.querySelectorAll('g.node');
+  for (var i = 0; i < nodes.length; i++) {
+    var t = nodes[i].querySelector('title');
+    if (!t) continue;
+    var id = t.textContent.trim();
+    if (!M[id]) continue;
+    var r = nodes[i].getBoundingClientRect(), sz = Math.min(r.height * 0.5, r.width * 0.6, 96);
+    var im = document.createElement('img');
+    im.className = 'nicon'; im.setAttribute('data-id', id); im.src = M[id];
+    im.style.width = sz + 'px'; im.style.height = sz + 'px';
+    im.style.left = (r.left - sr.left + (r.width - sz) / 2) + 'px';
+    im.style.top = (r.top - sr.top + r.height * 0.1) + 'px';
+    st.appendChild(im);
+  }
+})();
+</script>"""
 
 FOCUS_JS = """<script>
 (function(){
@@ -70,6 +101,8 @@ FOCUS_JS = """<script>
       var t = nodes[i].querySelector('title');
       if (t && t.textContent.trim() === id) { el = nodes[i]; break; }
     }
+    var ic = document.querySelector('img.nicon[data-id="' + CSS.escape(id) + '"]');
+    if (ic) ic.classList.add('focus');
   }
   if (!el) return;
   document.body.classList.add('dim');
@@ -95,10 +128,31 @@ FOCUS_JS = """<script>
 </script>"""
 
 
-def _page(body, focus="none", zoom=False):
+def _page(body, focus="none", zoom=False, extra="", icons=None):
     js = FOCUS_JS % (json.dumps(focus), "true" if zoom else "false", ZOOM, W - 70, H - 70, W, H)
+    icon_js = ICON_JS % json.dumps(icons) if icons else ""
     return (f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head>"
-            f"<body><div id='stage'>{body}{CURSOR}</div>{js}</body></html>")
+            f"<body><div id='stage'>{body}{extra}{CURSOR}</div>{icon_js}{js}</body></html>")
+
+
+def _icon_uri(key, workdir):
+    """Official Azure icon (SVG) for a node, from the downloaded icon zip. None if unavailable."""
+    name = ICONS.get(key)
+    if not name or not ICONS_ZIP.exists():
+        return None
+    out = workdir / "icons" / f"{key}.svg"
+    if not out.exists():
+        try:
+            with zipfile.ZipFile(ICONS_ZIP) as z:
+                match = [n for n in z.namelist() if n.endswith(f"-icon-service-{name}.svg")]
+                if not match:
+                    return None
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_bytes(z.read(sorted(match)[0]))
+        except Exception as e:
+            print(f"Icon '{key}' skipped: {e}")
+            return None
+    return out.resolve().as_uri()
 
 
 def _chrome():
@@ -134,7 +188,8 @@ def _diagram_svg(diagram, workdir, name):
              'fontname="Noto Sans" fontsize=22 margin="0.3,0.2"];',
              'edge [color="#44546A" penwidth=2 fontname="Noto Sans" fontsize=18 arrowsize=1.2];']
     for n in nodes:
-        lines.append(f'{q(n.get("id"))} [label={q(n.get("label", n.get("id")))}];')
+        extra = ' height=1.6 labelloc=b' if n.get("icon_uri") else ""
+        lines.append(f'{q(n.get("id"))} [label={q(n.get("label", n.get("id")))}{extra}];')
     for e in edges:
         if isinstance(e, (list, tuple)) and len(e) >= 2:
             label = f' [label={q(e[2])}]' if len(e) > 2 and e[2] else ""
@@ -151,21 +206,31 @@ def _diagram_svg(diagram, workdir, name):
 
 
 def _content_body(i, seg, unit, workdir):
+    """Returns (html_body, icons) where icons = {node_id: icon file URI}."""
     kind = seg.get("type", "concept")
     color = TYPE_COLOR.get(kind, "#0078D4")
     points = "".join(f"<li>{html.escape(p)}</li>" for p in seg["slide_points"])
+    icons = {}
+    for n in seg["diagram"]["nodes"]:
+        uri = _icon_uri(n.get("icon"), workdir) if n.get("icon") else None
+        n["icon_uri"] = uri
+        if uri:
+            icons[str(n.get("id"))] = uri
     svg = _diagram_svg(seg["diagram"], workdir, f"diagram_{i:03d}") if seg["diagram"]["nodes"] else ""
+    if not svg:
+        icons = {}
+    ul = "<ul class='quiz'>" if kind == "quiz" else "<ul>"
     if svg and points:
-        main = f"<div class='cols'><ul>{points}</ul><div class='diagram'>{svg}</div></div>"
+        main = f"<div class='cols'>{ul}{points}</ul><div class='diagram'>{svg}</div></div>"
     elif svg:
         main = f"<div class='diagram'>{svg}</div>"
     else:
-        main = f"<ul>{points}</ul>"
+        main = f"{ul}{points}</ul>"
     return (f"<div class='top'><div class='brand'>Azure <span>Tamizha</span></div>"
             f"<div>Lesson {unit['global_lesson_no']} · Part {unit['part_no']}</div></div>"
             f"<div class='badge' style='background:{color}'>{TYPE_LABEL.get(kind, 'Concept')}</div><br>"
             f"<h1>{html.escape(seg['slide_heading'])}</h1>{main}"
-            f"<div class='foot'>{html.escape(unit['lesson']['title_en'])}</div>")
+            f"<div class='foot'>{html.escape(unit['lesson']['title_en'])}</div>"), icons
 
 
 def title_slide(unit, workdir):
@@ -237,18 +302,23 @@ def build_slides(unit, data, workdir):
     title = title_slide(unit, workdir)
     frames, count = [], 0
     for i, seg in enumerate(data["segments"], 1):
-        body = _content_body(i, seg, unit, workdir)
+        body, icons = _content_body(i, seg, unit, workdir)
         cache, seg_frames = {}, []
         for step in seg["steps"]:
             f = step["focus"]
             if f not in cache:
                 safe = re.sub(r"[^A-Za-z0-9]+", "_", f)[:30]
                 full = workdir / f"s{i:03d}_{safe}_full.png"
-                _shot(_page(body, f, False), workdir / f"s{i:03d}_{safe}_full.html", full)
                 zoom = None
-                if f != "none":
-                    zoom = workdir / f"s{i:03d}_{safe}_zoom.png"
-                    _shot(_page(body, f, True), workdir / f"s{i:03d}_{safe}_zoom.html", zoom)
+                if f.startswith("countdown:"):          # quiz thinking time: big number, no zoom
+                    extra = (f"<div class='cd'><div class='cdn'>{int(f.split(':')[1])}</div>"
+                             f"<div class='cdt'>Pause பண்ணி யோசிங்க ⏸</div></div>")
+                    _shot(_page(body, "none", False, extra, icons), workdir / f"s{i:03d}_{safe}_full.html", full)
+                else:
+                    _shot(_page(body, f, False, "", icons), workdir / f"s{i:03d}_{safe}_full.html", full)
+                    if f != "none":
+                        zoom = workdir / f"s{i:03d}_{safe}_zoom.png"
+                        _shot(_page(body, f, True, "", icons), workdir / f"s{i:03d}_{safe}_zoom.html", zoom)
                 cache[f] = (full, zoom)
                 count += 2 if zoom else 1
             seg_frames.append(cache[f])
@@ -256,3 +326,103 @@ def build_slides(unit, data, workdir):
     end = end_slide(data, workdir)
     print(f"Slide images ready: {count + 2}")
     return title, frames, end
+
+
+# ---------- Subscribe outro: a cute child + pulsing Subscribe button + ringing bell ----------
+KID_X, KID_Y, KID_SIZE = 170, 300, 560          # where the child (round photo) sits on the outro
+IMG_EXT = {".png", ".jpg", ".jpeg", ".webp"}
+
+OUTRO_CSS = f"""
+* {{ margin:0; padding:0; box-sizing:border-box; }}
+html, body {{ width:{W}px; height:{H}px; overflow:hidden; }}
+body {{ font-family:'Noto Sans Tamil','Noto Sans',sans-serif; color:#fff;
+       background:linear-gradient(135deg,#0B2A4A 0%,#0063B1 60%,#0078D4 100%); }}
+.glow {{ position:absolute; left:{KID_X - 60}px; top:{KID_Y - 60}px; width:{KID_SIZE + 120}px;
+         height:{KID_SIZE + 120}px; border-radius:50%;
+         background:radial-gradient(circle, rgba(80,230,255,.45) 0%, rgba(80,230,255,0) 70%); }}
+.kidbg {{ position:absolute; left:{KID_X}px; top:{KID_Y}px; width:{KID_SIZE}px; height:{KID_SIZE}px;
+          border-radius:50%; border:20px solid #fff; object-fit:cover; }}
+.q {{ position:absolute; left:120px; right:120px; top:60px; padding:22px 34px; border-radius:24px;
+      background:rgba(255,255,255,.13); font-size:38px; line-height:1.35; }}
+.q b {{ color:#FFD400; }}
+.right {{ position:absolute; left:830px; top:330px; width:1000px; }}
+.say {{ font-size:76px; font-weight:800; color:#FFD400; line-height:1.2; text-shadow:0 5px 0 #062038; }}
+.row {{ display:flex; align-items:center; gap:46px; margin-top:46px; }}
+.sub {{ background:#FF0000; color:#fff; font-size:70px; font-weight:800; padding:18px 54px;
+        border-radius:22px; box-shadow:0 8px 0 #A00000; transition:none; }}
+.bell {{ font-size:120px; line-height:1; display:inline-block; transform-origin:50% 10%; }}
+body.alt .sub {{ transform:scale(1.08); box-shadow:0 0 60px #FF6B6B, 0 8px 0 #A00000; }}
+body.alt .bell {{ transform:rotate(-18deg); }}
+.next {{ margin-top:50px; font-size:42px; opacity:.95; }}
+.next b {{ color:#50E6FF; }}
+.foot {{ position:absolute; bottom:0; left:0; width:100%; height:80px; background:#FFD400;
+         color:#0B2A4A; display:flex; align-items:center; padding:0 60px; font-size:36px; font-weight:800; }}
+"""
+
+
+def _next_text(unit):
+    if unit.get("next_subtopics"):
+        return f"அடுத்த class ▶ <b>Part {unit['part_no'] + 1}</b>"
+    if unit.get("next_lesson"):
+        return f"அடுத்த class ▶ <b>{html.escape(unit['next_lesson']['title_en'])}</b>"
+    return "<b>Course complete!</b> 🎉"
+
+
+def _outro_page(unit, data, alt, kid_uri=None):
+    kid = f"<img class='kidbg' src='{kid_uri}'>" if kid_uri else ""
+    q = html.escape(data.get("student_question", ""))
+    body = (f"<div class='glow'></div>{kid}"
+            + (f"<div class='q'>💬 <b>Comment-ல சொல்லுங்க:</b> {q}</div>" if q else "")
+            + "<div class='right'><div class='say'>மறக்காம Subscribe பண்ணுங்க!</div>"
+              "<div class='row'><div class='sub'>▶ SUBSCRIBE</div><div class='bell'>🔔</div></div>"
+              f"<div class='next'>{_next_text(unit)}</div></div>"
+              f"<div class='foot'>{CHANNEL_NAME} · Azure in தமிழ்</div>")
+    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{OUTRO_CSS}</style></head>"
+            f"<body class='{'alt' if alt else ''}'>{body}</body></html>")
+
+
+def _kid_source(index, workdir):
+    """A different child every video (in turn). Placeholder emoji child if no images were added."""
+    kids = sorted(p for p in KIDS_DIR.glob("*") if p.suffix.lower() in IMG_EXT) if KIDS_DIR.exists() else []
+    if kids:
+        kid = kids[index % len(kids)]
+        print(f"Outro child: {kid.name} ({index % len(kids) + 1} of {len(kids)})")
+        return kid
+    print("Outro child: placeholder (add images to assets/kids/)")
+    png = workdir / "kid_placeholder.png"
+    page = ("<!doctype html><html><head><meta charset='utf-8'><style>*{margin:0}html,body{width:560px;"
+            "height:560px;overflow:hidden;background:radial-gradient(circle,#E6F2FB,#9CD2FF);display:flex;"
+            "align-items:center;justify-content:center;font-size:380px;line-height:1}</style></head>"
+            "<body>🧒</body></html>")
+    _shot(page, workdir / "kid_placeholder.html", png, 560, 560)
+    return png
+
+
+def _kid_round(src, out):
+    """Square-crop the child picture, white ring, transparent outside the circle."""
+    inner, r = KID_SIZE - 40, KID_SIZE // 2
+    run(["ffmpeg", "-y", "-i", str(src), "-vf",
+         f"scale={inner}:{inner}:force_original_aspect_ratio=increase,crop={inner}:{inner},"
+         f"pad={KID_SIZE}:{KID_SIZE}:20:20:white,format=rgba,"
+         f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='if(lte(hypot(X-{r},Y-{r}),{r}),255,0)'",
+         "-frames:v", "1", str(out)])
+    if not out.exists() or out.stat().st_size == 0:
+        raise RuntimeError("round child image not created")
+    return out
+
+
+def outro_slides(unit, data, workdir, index):
+    """Returns (bg_png, bg_alt_png, kid_png or None). If kid_png is None the child is drawn
+    into the backgrounds (no float animation, but nothing breaks)."""
+    workdir.mkdir(parents=True, exist_ok=True)
+    src = _kid_source(index, workdir)
+    kid = None
+    try:
+        kid = _kid_round(src, workdir / "kid_round.png")
+    except Exception as e:
+        print(f"Child cut-out failed ({str(e)[-200:]}); drawing the child on the slide instead")
+    kid_uri = None if kid else src.resolve().as_uri()
+    bg, bg_alt = workdir / "outro_a.png", workdir / "outro_b.png"
+    _shot(_outro_page(unit, data, False, kid_uri), workdir / "outro_a.html", bg)
+    _shot(_outro_page(unit, data, True, kid_uri), workdir / "outro_b.html", bg_alt)
+    return bg, bg_alt, kid

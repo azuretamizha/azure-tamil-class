@@ -7,8 +7,8 @@ import wave
 import edge_tts
 from gtts import gTTS
 
-from config import (GEMINI_TTS_MODEL, GEMINI_TTS_VOICE, TTS_ENGINE, TTS_RATE, TTS_STYLE,
-                    TTS_VOICE, env)
+from config import (GEMINI_TTS_MODEL, GEMINI_TTS_VOICE, KID_PITCH, KID_RATE, KID_VOICE,
+                    TTS_ENGINE, TTS_RATE, TTS_STYLE, TTS_VOICE, env)
 from utils import duration, run
 
 PAUSE = 0.35  # silence after each step, like a teacher breathing between sentences
@@ -16,14 +16,14 @@ _tts_model = None
 
 
 # ---------- edge-tts ----------
-async def _edge_async(text, path, voice, rate):
-    await edge_tts.Communicate(text, voice, rate=rate).save(str(path))
+async def _edge_async(text, path, voice, rate, pitch):
+    await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(path))
 
 
-def edge(text, path, voice=TTS_VOICE, rate=TTS_RATE):
+def edge(text, path, voice=TTS_VOICE, rate=TTS_RATE, pitch="+0Hz"):
     for attempt in range(3):
         try:
-            asyncio.run(_edge_async(text, path, voice, rate))
+            asyncio.run(_edge_async(text, path, voice, rate, pitch))
             if path.exists() and path.stat().st_size > 0:
                 return path
         except Exception as e:
@@ -115,10 +115,27 @@ def narrate(segments, workdir):
     for i, seg in enumerate(segments, 1):
         seg_voices = []
         for j, step in enumerate(seg["steps"], 1):
-            raw = _synth(step["say"], workdir / f"v{i:03d}_{j:02d}")
             wav = workdir / f"v{i:03d}_{j:02d}.wav"
+            if step.get("silent"):                  # quiz countdown: thinking time, no voice
+                silence(step["silent"], wav)
+                seg_voices.append((wav, float(step["silent"])))
+                continue
+            raw = _synth(step["say"], workdir / f"v{i:03d}_{j:02d}")
             run(["ffmpeg", "-y", "-i", str(raw), "-af", f"apad=pad_dur={PAUSE}",
                  "-ar", "44100", "-ac", "1", str(wav)])
             seg_voices.append((wav, duration(wav)))
         voices.append(seg_voices)
     return voices
+
+
+def narrate_outro(text, workdir):
+    """Child-like voice for the subscribe ending. Falls back to the normal voice. Returns (wav, seconds)."""
+    workdir.mkdir(parents=True, exist_ok=True)
+    try:
+        raw = edge(text, workdir / "outro_kid.mp3", voice=KID_VOICE, rate=KID_RATE, pitch=KID_PITCH)
+    except Exception as e:
+        print(f"Child voice failed ({e}); using the normal voice for the ending")
+        raw = _synth(text, workdir / "outro")
+    wav = workdir / "outro.wav"
+    run(["ffmpeg", "-y", "-i", str(raw), "-af", f"apad=pad_dur={PAUSE}", "-ar", "44100", "-ac", "1", str(wav)])
+    return wav, duration(wav)

@@ -38,6 +38,13 @@ jobs:
       - name: Install Python packages
         run: pip install -r requirements.txt
 
+      - name: Download official Azure icons (diagrams work without them if this fails)
+        run: |
+          mkdir -p assets
+          curl -fsSL --retry 3 -o assets/azure-icons.zip \
+            https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip \
+            || echo "Azure icons unavailable - diagrams will be drawn without icons"
+
       - name: Create syllabus
         if: ${{ inputs.mode == 'syllabus' }}
         env:
@@ -69,6 +76,7 @@ jobs:
             output/script.json
             output/slides/slide_title.png
             output/thumbnail.png
+            output/outro.png
           if-no-files-found: ignore
           retention-days: 7
 

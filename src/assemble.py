@@ -2,6 +2,7 @@
 focused part while it is explained. Small Tamil subtitles at the bottom."""
 import re
 
+from slides import KID_X, KID_Y
 from tts import silence
 from utils import duration, run
 
@@ -102,9 +103,37 @@ def _step_clip(full, zoom, seconds, out):
     _still(zoom, seconds, out)
 
 
-def make_video(title_png, frames, end_png, voices, segments, workdir, hook=None, hook_text=""):
+def _outro_clip(bg, bg_alt, kid, seconds, out):
+    """Subscribe ending: button pulses + bell rings (two backgrounds swapped every 0.5 s),
+    the child pops up from below with a small bounce, then gently floats."""
+    n = round(seconds * FPS)
+    loop = ["-loop", "1", "-framerate", str(FPS), "-t", f"{seconds + 0.5:.3f}"]
+    pulse = f"[0:v]{NORM}[a];[1:v]{NORM}[b];[a][b]overlay=0:0:enable='gte(mod(t,1),0.5)'[bg]"
+    y_anim = (f"if(lt(t,0.7),{KID_Y}+700*pow(1-t/0.7,2)-50*sin(PI*t/0.7),"
+              f"{KID_Y}+10*sin(2*PI*(t-0.7)/1.6))")
+    tries = []
+    if kid:
+        tries.append((f"{pulse};[2:v]format=rgba[k];[bg][k]overlay=x={KID_X}:y='{y_anim}'[o];[o]format=yuv420p[v]", True))
+        tries.append((f"{pulse};[2:v]format=rgba[k];[bg][k]overlay=x={KID_X}:y={KID_Y}[o];[o]format=yuv420p[v]", True))
+    tries.append((f"{pulse};[bg]format=yuv420p[v]", False))
+    for graph, with_kid in tries:
+        try:
+            inputs = loop + ["-i", str(bg)] + loop + ["-i", str(bg_alt)]
+            if with_kid:
+                inputs += loop + ["-i", str(kid)]
+            run(["ffmpeg", "-y"] + inputs + ["-filter_complex", graph, "-map", "[v]",
+                                             "-frames:v", str(n)] + ENC + [str(out)])
+            return
+        except RuntimeError as e:
+            print(f"Outro animation step failed, trying simpler: {str(e)[-300:]}")
+    _still(bg, seconds, out)
+
+
+def make_video(title_png, frames, end_png, voices, segments, workdir, hook=None, hook_text="",
+               outro=None):
     """Returns (final_path, chapters) where chapters = [(start_seconds, heading)].
-    hook = (wav, seconds): spoken over the title screen, so the video starts talking at once."""
+    hook = (wav, seconds): spoken over the title screen, so the video starts talking at once.
+    outro = (bg, bg_alt, kid_png_or_None, wav, seconds, text): the subscribe ending."""
     workdir.mkdir(parents=True, exist_ok=True)
     clips, audio, events, chapters = [], [], [], [(0.0, "Introduction")]
     k, t = 0, 0.0
@@ -135,7 +164,11 @@ def make_video(title_png, frames, end_png, voices, segments, workdir, hook=None,
         chapters.append((t, seg["slide_heading"]))
         for step, (full, zoom), (wav, secs) in zip(seg["steps"], seg_frames, seg_voices):
             add_piece(_step_clip, (full, zoom), wav, secs, step["say"])
-    add_piece(_still, (end_png,), None, END_SECONDS, "")
+    if outro:
+        bg, bg_alt, kid, o_wav, o_secs, o_text = outro
+        add_piece(_outro_clip, (bg, bg_alt, kid), o_wav, o_secs + 1.2, o_text)
+    else:
+        add_piece(_still, (end_png,), None, END_SECONDS, "")
 
     missing = [p for p in clips + audio if not p.exists()]
     if missing:

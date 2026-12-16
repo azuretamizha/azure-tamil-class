@@ -20,6 +20,7 @@ Check:
    (old names like "Azure Active Directory" instead of "Microsoft Entra ID" count as errors)
 2. Coverage: does it teach ALL listed subtopics, and nothing from much later lessons?
 3. Beginner clarity: is every new term explained simply with an example?
+4. Quiz: is the marked correct answer really correct, and are the other options clearly wrong?
 Simplified explanations are fine as long as nothing said is wrong.
 
 Return ONLY JSON: {{"approved": true or false, "issues": "list every problem in English, empty if none"}}"""
@@ -48,12 +49,19 @@ def code_checks(data):
     return True, ""
 
 
+def _block(s):
+    text = f"[{s['type']}] {s['slide_heading']}\n{s['narration']}"
+    if s["type"] == "quiz":
+        opts = " | ".join(f"{i}) {p}" for i, p in enumerate(s["slide_points"], 1))
+        text += f"\nQUIZ OPTIONS: {opts}\nMARKED CORRECT ANSWER: {s.get('answer')}"
+    return text
+
+
 def review(data, unit):
     ok, issue = code_checks(data)
     if not ok:
         return False, issue
-    script = "\n\n".join(f"[{s['type']}] {s['slide_heading']}\n{s['narration']}"
-                         for s in data["segments"])
+    script = "\n\n".join(_block(s) for s in data["segments"])
     result = ask_json(PROMPT.format(lesson=unit["lesson"]["title_en"],
                                     subtopics=", ".join(unit["subtopics"]), script=script),
                       temperature=0.1)

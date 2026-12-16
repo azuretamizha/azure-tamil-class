@@ -4,7 +4,10 @@ to focus (zoom + highlight) while it is spoken."""
 import json
 import re
 
+from config import ICONS
 from gemini import ask_json
+
+ICON_KEYS = ", ".join(sorted(ICONS))
 
 PROMPT = """You are a friendly, experienced Tamil college professor teaching Microsoft Azure
 to absolute beginners in a classroom. Students may have no IT background. Channel: "Azure Tamizha".
@@ -37,10 +40,20 @@ SEGMENTS - a list; each segment = one slide. Types:
 - "portal_steps": steps in the Azure portal, one step per slide point (only when it fits the lesson)
 - "interview": one common interview question and a short answer
 - "practice": the practice task, as clear steps (ONLY if a practice task is given above)
+- "quiz": ONE quick multiple-choice question about THIS video. "slide_heading" = the question
+  (short, Tamil + English terms), "slide_points" = exactly 3 short options, "answer" = 1, 2 or 3
+  (the correct option). Steps: step 1 (focus "heading") reads the question and the 3 options and
+  says "Pause பண்ணி யோசிங்க..."; step 2 explains the correct answer and why (the video shows a
+  5-second countdown between them automatically).
 Order: 1 opening segment ("concept"; if part > 1 start with "போன class-ல நாம ... பார்த்தோம்"),
 then 6-10 teaching segments (include at least one "analogy", plus an "architecture" and a "scenario"
-whenever the topic allows), then the "practice" segment if given, then 1 recap segment ("concept",
-3 key points) that asks one question for the comments and says what comes in the next class.
+whenever the topic allows), then 1 "quiz", then the "practice" segment if given, then 1 recap
+segment ("concept", 3 key points) that asks one question for the comments and says what comes
+in the next class.
+
+DIAGRAM ICONS: every diagram node may have "icon" = one of these official Azure icon keys
+when the node IS that Azure service: {icon_keys}. Use "" for anything else
+(laptop, people, a shop, "Internet"...). Never use an icon for a different service.
 
 STEPS (this drives the camera zoom, so be precise):
 - Each segment has 2-5 "steps". Each step = 1-3 spoken sentences ("say").
@@ -66,9 +79,12 @@ Return ONLY JSON:
    {{"type": "architecture",
      "slide_heading": "short English heading",
      "slide_points": ["max 4 short points"],
-     "diagram": {{"nodes": [{{"id": "user", "label": "Users"}}, {{"id": "web", "label": "Web Server"}}],
+     "diagram": {{"nodes": [{{"id": "user", "label": "Users", "icon": "users"}}, {{"id": "web", "label": "Web Server", "icon": "vm"}}],
                  "edges": [["user", "web", "HTTPS"]]}},
-     "steps": [{{"focus": "node:user", "say": "Tamil sentence"}}, {{"focus": "node:web", "say": "Tamil sentence"}}]}}
+     "steps": [{{"focus": "node:user", "say": "Tamil sentence"}}, {{"focus": "node:web", "say": "Tamil sentence"}}]}},
+   {{"type": "quiz", "slide_heading": "Question?", "slide_points": ["option", "option", "option"], "answer": 2,
+     "diagram": {{"nodes": [], "edges": []}},
+     "steps": [{{"focus": "heading", "say": "question + options + Pause பண்ணி யோசிங்க..."}}, {{"focus": "point:2", "say": "correct answer + why"}}]}}
  ],
  "summary_for_next_class": "2-3 English sentences of what was taught",
  "student_question": "one Tamil question for the comments"
@@ -108,6 +124,24 @@ def _clean_focus(focus, seg):
     return f
 
 
+def _quiz_steps(s, steps):
+    """Question -> 5-second countdown (silent) -> answer highlighted. Turns a bad quiz into a concept slide."""
+    pts = s["slide_points"][:3]
+    try:
+        ans = int(s.get("answer"))
+    except (TypeError, ValueError):
+        ans = 0
+    if len(pts) < 2 or not 1 <= ans <= len(pts):
+        s["type"] = "concept"
+        return steps
+    s["slide_points"], s["answer"] = pts, ans
+    question = dict(steps[0], focus="heading")
+    reveal = [dict(st) for st in steps[1:]] or [{"say": f"சரியான பதில்... {pts[ans - 1]}"}]
+    reveal[0]["focus"] = f"point:{ans}"
+    countdown = [{"focus": f"countdown:{n}", "say": "", "silent": 1.0} for n in (5, 4, 3, 2, 1)]
+    return [question] + countdown + reveal
+
+
 def _check(data):
     for key in ("video_title", "description", "tags", "segments", "summary_for_next_class"):
         if not data.get(key):
@@ -127,6 +161,13 @@ def _check(data):
                  for st in steps if str(st.get("say", "")).strip()]
         if not steps:
             raise ValueError("A segment has no spoken steps")
+        for n in s["diagram"]["nodes"]:
+            if str(n.get("icon") or "").strip().lower() not in ICONS:
+                n["icon"] = ""
+            else:
+                n["icon"] = str(n["icon"]).strip().lower()
+        if s["type"] == "quiz":
+            steps = _quiz_steps(s, steps)
         s["steps"] = steps
         s["narration"] = " ".join(st["say"] for st in steps)
     return data
@@ -141,7 +182,7 @@ def generate(unit):
         lesson_no=unit["global_lesson_no"], lesson_title=f"{l['title_en']} / {l['title_ta']}",
         part_no=unit["part_no"], total_parts=unit["total_parts"],
         subtopics=", ".join(unit["subtopics"]), previous_summary=unit["previous_summary"],
-        after=_after(unit), practice=practice)
+        after=_after(unit), practice=practice, icon_keys=ICON_KEYS)
     return _check(ask_json(prompt, temperature=0.7))
 
 

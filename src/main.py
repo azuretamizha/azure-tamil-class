@@ -4,11 +4,11 @@ import shutil
 
 import progress
 from assemble import make_video
-from config import DRY_RUN, MAX_SECONDS, MIN_SECONDS, OUT
+from config import DRY_RUN, MAX_SECONDS, MIN_SECONDS, OUT, OUTRO_TEXT
 from lesson_gen import fix, generate
 from review import code_checks, review
-from slides import build_slides, thumbnail
-from tts import narrate, narrate_hook
+from slides import build_slides, outro_slides, thumbnail
+from tts import narrate, narrate_hook, narrate_outro
 from utils import duration
 
 
@@ -36,8 +36,16 @@ def main():
     title_png, frames, end_png = build_slides(unit, data, OUT / "slides")
     thumb_png = thumbnail(unit, data, OUT / "slides")
     shutil.copy(thumb_png, OUT / "thumbnail.png")
+    outro = None
+    try:                                       # the subscribe ending must never stop the class
+        o_wav, o_secs = narrate_outro(OUTRO_TEXT, OUT / "audio")
+        bg, bg_alt, kid = outro_slides(unit, data, OUT / "slides", len(prog.get("history", [])))
+        outro = (bg, bg_alt, kid, o_wav, o_secs, OUTRO_TEXT)
+        shutil.copy(bg, OUT / "outro.png")
+    except Exception as e:
+        print(f"Subscribe ending skipped ({str(e)[-300:]}); using the plain end slide")
     final, chapters = make_video(title_png, frames, end_png, voices, data["segments"], OUT / "slides",
-                                 hook=hook, hook_text=data.get("hook", ""))
+                                 hook=hook, hook_text=data.get("hook", ""), outro=outro)
 
     # Final safety gate
     ok, issue = code_checks(data)
