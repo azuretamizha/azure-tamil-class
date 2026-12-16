@@ -1,0 +1,81 @@
+name: Azure Tamil Class
+
+on:
+  # No GitHub "schedule": cron-job.org starts this workflow through the GitHub API.
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "class = make the next class video, syllabus = create the course plan (once)"
+        type: choice
+        options: [class, syllabus]
+        default: class
+      dry_run:
+        description: "Tick only for a preview (make the video but do NOT upload)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write            # saves data/progress.json and data/syllabus.*
+
+concurrency:
+  group: azure-class
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg, Graphviz, Tamil fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg graphviz fonts-noto-core fonts-noto-color-emoji
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Create syllabus
+        if: ${{ inputs.mode == 'syllabus' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python src/syllabus.py
+
+      - name: Make (and upload) the next class
+        if: ${{ inputs.mode != 'syllabus' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python src/main.py
+
+      - name: Keep the video for 7 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: class-${{ github.run_number }}
+          path: |
+            output/final.mp4
+            output/script.json
+            output/slides/slide_*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Save progress / syllabus
+        if: success()
+        run: |
+          git config user.name "azure-tamizha-bot"
+          git config user.email "azure-tamizha-bot@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update course progress"
+            git pull --rebase
+            git push
+          fi

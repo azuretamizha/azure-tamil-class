@@ -1,0 +1,59 @@
+"""Checks every class script before it is turned into a video (Prompt 3 + code checks)."""
+import re
+
+from config import MAX_WORDS, MIN_WORDS
+from gemini import ask_json
+
+TAMIL = re.compile(r"[஀-௿]")
+OTHER_INDIC = re.compile(r"[ऀ-୿ఀ-෿]")
+LATIN = re.compile(r"[A-Za-z]")
+
+PROMPT = """You are a senior Microsoft Azure trainer reviewing a Tamil lesson script for beginners.
+Lesson: {lesson}
+Subtopics this video must teach: {subtopics}
+
+Script (one block per slide):
+{script}
+
+Check:
+1. Technical accuracy: any wrong, outdated or invented Azure fact?
+   (old names like "Azure Active Directory" instead of "Microsoft Entra ID" count as errors)
+2. Coverage: does it teach ALL listed subtopics, and nothing from much later lessons?
+3. Beginner clarity: is every new term explained simply with an example?
+Simplified explanations are fine as long as nothing said is wrong.
+
+Return ONLY JSON: {{"approved": true or false, "issues": "list every problem in English, empty if none"}}"""
+
+
+def word_count(data):
+    return sum(len(s["narration"].split()) for s in data["segments"])
+
+
+def code_checks(data):
+    text = " ".join([data["video_title"], data["description"]] +
+                    [s["narration"] for s in data["segments"]])
+    bad = OTHER_INDIC.findall(text)
+    if bad:
+        return False, f"Contains non-Tamil Indian script ('{''.join(bad[:6])}'). Use Tamil script only."
+    narr = " ".join(s["narration"] for s in data["segments"])
+    tamil, latin = len(TAMIL.findall(narr)), len(LATIN.findall(narr))
+    if tamil == 0 or tamil / (tamil + latin) < 0.45:
+        return False, "Narration is not mainly Tamil. Write narration in Tamil; keep only technical terms in English."
+    words = word_count(data)
+    if not MIN_WORDS <= words <= MAX_WORDS:
+        return False, f"Narration has {words} words; it must be {MIN_WORDS}-{MAX_WORDS} words."
+    if len(data["segments"]) < 5:
+        return False, "Too few segments; use at least 5 slides."
+    return True, ""
+
+
+def review(data, unit):
+    ok, issue = code_checks(data)
+    if not ok:
+        return False, issue
+    script = "\n\n".join(f"[{s['type']}] {s['slide_heading']}\n{s['narration']}"
+                         for s in data["segments"])
+    result = ask_json(PROMPT.format(lesson=unit["lesson"]["title_en"],
+                                    subtopics=", ".join(unit["subtopics"]), script=script),
+                      temperature=0.1)
+    return bool(result.get("approved")), result.get("issues", "")

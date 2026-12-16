@@ -1,0 +1,65 @@
+"""Which lesson / part comes next."""
+import json
+
+from config import PROGRESS, SYLLABUS
+
+
+def load():
+    if not SYLLABUS.exists():
+        raise SystemExit("No syllabus yet. Run the workflow with mode = syllabus first.")
+    syl = json.loads(SYLLABUS.read_text(encoding="utf-8"))
+    prog = json.loads(PROGRESS.read_text(encoding="utf-8"))
+    return syl, prog
+
+
+def save(prog):
+    PROGRESS.write_text(json.dumps(prog, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _flat(syl):
+    return [(m, l) for m in syl["modules"] for l in m["lessons"]]
+
+
+def _chunks(items, n):
+    n = max(1, min(n, len(items)))
+    size, extra = divmod(len(items), n)
+    out, i = [], 0
+    for k in range(n):
+        step = size + (1 if k < extra else 0)
+        out.append(items[i:i + step])
+        i += step
+    return out
+
+
+def current_unit(syl, prog):
+    lessons = _flat(syl)
+    idx = prog["lesson_index"]
+    if idx >= len(lessons):
+        raise SystemExit("COURSE COMPLETE - all lessons uploaded. Nothing to do.")
+    module, lesson = lessons[idx]
+    parts = _chunks(lesson["subtopics"], int(lesson.get("parts", 1)))
+    p = min(prog["part"], len(parts))
+    nxt_lesson = lessons[idx + 1][1] if idx + 1 < len(lessons) else None
+    return {
+        "course_title": syl["course_title"],
+        "module": module,
+        "lesson": lesson,
+        "global_lesson_no": idx + 1,
+        "part_no": p,
+        "total_parts": len(parts),
+        "subtopics": parts[p - 1],
+        "next_subtopics": parts[p] if p < len(parts) else None,
+        "next_lesson": nxt_lesson,
+        "previous_summary": prog.get("last_summary") or "This is the very first class.",
+    }
+
+
+def advance(prog, unit, summary, video_id, title):
+    prog["history"].append({"lesson_index": prog["lesson_index"], "part": unit["part_no"],
+                            "title": title, "video_id": video_id})
+    prog["last_summary"] = summary
+    if unit["part_no"] < unit["total_parts"]:
+        prog["part"] = unit["part_no"] + 1
+    else:
+        prog["lesson_index"] += 1
+        prog["part"] = 1
