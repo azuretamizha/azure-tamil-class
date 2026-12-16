@@ -21,6 +21,7 @@ Check:
 2. Coverage: does it teach ALL listed subtopics, and nothing from much later lessons?
 3. Beginner clarity: is every new term explained simply with an example?
 4. Quiz: is the marked correct answer really correct, and are the other options clearly wrong?
+5. Terminal commands: correct syntax, safe/read-only, and realistic example output?
 Simplified explanations are fine as long as nothing said is wrong.
 
 Return ONLY JSON: {{"approved": true or false, "issues": "list every problem in English, empty if none"}}"""
@@ -54,6 +55,8 @@ def _block(s):
     if s["type"] == "quiz":
         opts = " | ".join(f"{i}) {p}" for i, p in enumerate(s["slide_points"], 1))
         text += f"\nQUIZ OPTIONS: {opts}\nMARKED CORRECT ANSWER: {s.get('answer')}"
+    for c in s.get("commands") or []:
+        text += f"\nCOMMAND: {c['cmd']}\nOUTPUT: " + " / ".join(c["output"])
     return text
 
 

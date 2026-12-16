@@ -103,6 +103,53 @@ def _step_clip(full, zoom, seconds, out):
     _still(zoom, seconds, out)
 
 
+def _flow_clip(png, coords, seconds, out):
+    """A glowing packet travels along the highlighted arrow, again and again, while it is explained."""
+    n = round(seconds * FPS)
+    x1, y1, x2, y2 = coords
+    period = 1.6
+    px = f"{x1}+({x2}-{x1})*mod(t,{period})/{period}-20"
+    py = f"{y1}+({y2}-{y1})*mod(t,{period})/{period}-20"
+    dot = ("format=rgba,geq=r='255':g='185':b='0':"
+           "a='if(lte(hypot(X-20,Y-20),15),255,if(lte(hypot(X-20,Y-20),20),110,0))'")
+    try:
+        run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-t", f"{seconds + 0.5:.3f}", "-i", str(png),
+             "-f", "lavfi", "-i", f"color=c=black:s=40x40:r={FPS}:d={seconds + 0.5:.3f}",
+             "-filter_complex", f"[0:v]{NORM}[a];[1:v]{dot}[p];[a][p]overlay=x='{px}':y='{py}'[o];[o]format=yuv420p[v]",
+             "-map", "[v]", "-frames:v", str(n)] + ENC + [str(out)])
+    except RuntimeError as e:
+        print(f"Packet animation failed, using still: {str(e)[-300:]}")
+        _still(png, seconds, out)
+
+
+def _type_clip(stages, final, chars, seconds, out):
+    """Terminal typing: the command appears letter by letter, then its output."""
+    n = round(seconds * FPS)
+    typing = min(max(0.06 * chars, 0.7), 2.2, seconds * 0.45)
+    step = typing / len(stages)
+    parts = [(p, step) for p in stages] + [(final, seconds - typing + 0.5)]
+    try:
+        cmd, graph = ["ffmpeg", "-y"], ""
+        for k, (png, d) in enumerate(parts):
+            cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d:.3f}", "-i", str(png)]
+            graph += f"[{k}:v]{NORM}[v{k}];"
+        graph += "".join(f"[v{k}]" for k in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=0[c];[c]format=yuv420p[v]"
+        run(cmd + ["-filter_complex", graph, "-map", "[v]", "-frames:v", str(n)] + ENC + [str(out)])
+    except RuntimeError as e:
+        print(f"Typing animation failed, using still: {str(e)[-300:]}")
+        _still(final, seconds, out)
+
+
+def _build_step(frame, seconds, out):
+    """frame = (full, zoom) | {"kind": "flow", ...} | {"kind": "type", ...}"""
+    if isinstance(frame, dict) and frame.get("kind") == "flow":
+        return _flow_clip(frame["png"], frame["coords"], seconds, out)
+    if isinstance(frame, dict) and frame.get("kind") == "type":
+        return _type_clip(frame["stages"], frame["final"], frame["chars"], seconds, out)
+    full, zoom = frame
+    return _step_clip(full, zoom, seconds, out)
+
+
 def _outro_clip(bg, bg_alt, kid, seconds, out):
     """Subscribe ending: button pulses + bell rings (two backgrounds swapped every 0.5 s),
     the child pops up from below with a small bounce, then gently floats."""
@@ -162,8 +209,8 @@ def make_video(title_png, frames, end_png, voices, segments, workdir, hook=None,
         add_piece(_still, (title_png,), None, TITLE_SECONDS, "")
     for seg, seg_frames, seg_voices in zip(segments, frames, voices):
         chapters.append((t, seg["slide_heading"]))
-        for step, (full, zoom), (wav, secs) in zip(seg["steps"], seg_frames, seg_voices):
-            add_piece(_step_clip, (full, zoom), wav, secs, step["say"])
+        for step, frame, (wav, secs) in zip(seg["steps"], seg_frames, seg_voices):
+            add_piece(_build_step, (frame,), wav, secs, step["say"])
     if outro:
         bg, bg_alt, kid, o_wav, o_secs, o_text = outro
         add_piece(_outro_clip, (bg, bg_alt, kid), o_wav, o_secs + 1.2, o_text)

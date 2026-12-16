@@ -15,10 +15,11 @@ W, H = 1920, 1080
 ZOOM = 1.8          # maximum zoom; small parts get more zoom, wide parts less
 TYPE_LABEL = {"concept": "Concept", "analogy": "Real-life Example", "architecture": "Architecture",
               "scenario": "Real-time Scenario", "portal_steps": "Azure Portal Steps",
-              "interview": "Interview Question", "practice": "Practice Task", "quiz": "Quick Quiz"}
+              "interview": "Interview Question", "practice": "Practice Task", "quiz": "Quick Quiz",
+              "terminal": "Hands-on Command"}
 TYPE_COLOR = {"concept": "#0078D4", "analogy": "#107C10", "architecture": "#5C2D91",
               "scenario": "#D83B01", "portal_steps": "#008575", "interview": "#A4262C",
-              "practice": "#986F0B", "quiz": "#C239B3"}
+              "practice": "#986F0B", "quiz": "#C239B3", "terminal": "#2B2B2B"}
 
 CSS = f"""
 * {{ margin:0; padding:0; box-sizing:border-box; }}
@@ -44,7 +45,20 @@ li::before {{ content:'▸ '; color:#0078D4; }}
 .foot {{ position:absolute; bottom:0; width:100%; height:70px; background:#E8EEF6;
          display:flex; align-items:center; padding:0 60px; font-size:26px; color:#44546A; }}
 body.dim li:not(.focus), body.dim h1:not(.focus) {{ opacity:.35; }}
-body.dim g.node:not(.focus), body.dim g.edge {{ opacity:.28; }}
+body.dim g.node:not(.focus), body.dim g.edge:not(.focus) {{ opacity:.28; }}
+g.edge.focus path {{ stroke:#FFB900; stroke-width:6px; }}
+g.edge.focus polygon {{ stroke:#FFB900; fill:#FFB900; }}
+.term {{ margin:26px 80px 0 80px; height:700px; background:#1E1E1E; border-radius:20px; overflow:hidden;
+         box-shadow:0 14px 40px rgba(0,0,0,.35); }}
+.tbar {{ height:56px; background:#323233; display:flex; align-items:center; gap:14px; padding:0 24px;
+         color:#CCCCCC; font-size:26px; }}
+.tbar span {{ width:18px; height:18px; border-radius:50%; background:#FF5F56; }}
+.tbar span:nth-child(2) {{ background:#FFBD2E; }} .tbar span:nth-child(3) {{ background:#27C93F; }}
+.tbar b {{ margin-left:16px; font-weight:400; }}
+.tbody {{ padding:26px 34px; font-family:'DejaVu Sans Mono','Noto Sans Mono','Liberation Mono',monospace;
+          font-size:36px; line-height:1.45; color:#E6E6E6; white-space:pre-wrap; word-break:break-all; }}
+.tbody .pr {{ color:#27C93F; }} .tbody .out {{ color:#BFD7EA; }}
+.tbody .cur {{ background:#E6E6E6; color:#E6E6E6; }}
 li.focus, h1.focus {{ background:#FFF4CE; outline:5px solid #FFB900; }}
 g.node.focus path, g.node.focus polygon, g.node.focus ellipse {{ stroke:#FFB900; stroke-width:7px; fill:#FFF4CE; }}
 body.dim img.nicon:not(.focus) {{ opacity:.28; }}
@@ -103,6 +117,37 @@ FOCUS_JS = """<script>
     }
     var ic = document.querySelector('img.nicon[data-id="' + CSS.escape(id) + '"]');
     if (ic) ic.classList.add('focus');
+  }
+  if (FOCUS.indexOf('flow:') === 0) {
+    var ab = FOCUS.slice(5).split('>'), pts = [], all = document.querySelectorAll('g.node');
+    for (var k = 0; k < 2; k++) {
+      for (var j = 0; j < all.length; j++) {
+        var tt = all[j].querySelector('title');
+        if (tt && tt.textContent.trim() === ab[k]) {
+          all[j].classList.add('focus');
+          var ik = document.querySelector('img.nicon[data-id="' + CSS.escape(ab[k]) + '"]');
+          if (ik) ik.classList.add('focus');
+          var rr = all[j].getBoundingClientRect();
+          pts.push([rr.left + rr.width / 2, rr.top + rr.height / 2]);
+        }
+      }
+    }
+    var edges = document.querySelectorAll('g.edge');
+    for (var m = 0; m < edges.length; m++) {
+      var et = edges[m].querySelector('title'), path = edges[m].querySelector('path');
+      if (et && et.textContent.trim() === ab[0] + '->' + ab[1] && path) {
+        edges[m].classList.add('focus');
+        try {             // start/end of the real arrow, in screen pixels
+          var L = path.getTotalLength(), M = path.getScreenCTM();
+          var p0 = path.getPointAtLength(0).matrixTransform(M), p1 = path.getPointAtLength(L).matrixTransform(M);
+          pts = [[p0.x, p0.y], [p1.x, p1.y]];
+        } catch (e) {}
+      }
+    }
+    document.body.classList.add('dim');
+    if (pts.length === 2)
+      document.body.setAttribute('data-flow', [pts[0][0], pts[0][1], pts[1][0], pts[1][1]].map(Math.round).join(','));
+    return;
   }
   if (!el) return;
   document.body.classList.add('dim');
@@ -173,6 +218,76 @@ def _shot(html_text, html_path, png_path, w=W, h=H):
             return
         time.sleep(0.2)
     raise RuntimeError(f"Screenshot not created: {png_path}")
+
+
+def _flow_coords(html_text, html_path):
+    """Packet start/end (x1,y1,x2,y2 in slide pixels) for a flow:A>B step, read from the page."""
+    html_path.write_text(html_text, encoding="utf-8")
+    try:
+        dom = run([_chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                   "--force-device-scale-factor=1", "--virtual-time-budget=3000", f"--window-size={W},{H}",
+                   "--dump-dom", html_path.resolve().as_uri()])
+    except Exception as e:
+        print(f"Flow position failed ({str(e)[-200:]}); showing the arrow without a moving packet")
+        return None
+    m = re.search(r'data-flow="(-?\d+),(-?\d+),(-?\d+),(-?\d+)"', dom)
+    if not m:
+        return None
+    c = [int(v) for v in m.groups()]
+    if not all(0 <= c[i] <= (W if i % 2 == 0 else H) for i in range(4)) or (c[0], c[1]) == (c[2], c[3]):
+        return None
+    return c
+
+
+def _terminal_body(seg, unit, upto, partial=None, cursor=True):
+    """Terminal window: commands before `upto` complete; command `upto` typed up to `partial`
+    characters (None = complete, with its output)."""
+    cmds, lines = seg["commands"], []
+    first = max(0, upto - 1)                         # show at most the previous + current command
+    for k in range(first, min(upto + 1, len(cmds))):
+        c = cmds[k]
+        typing = k == upto and partial is not None
+        text = c["cmd"][:partial] if typing else c["cmd"]
+        cur = "<span class='cur'>_</span>" if typing and cursor else ""
+        lines.append(f"<div><span class='pr'>azureuser@cloudshell:~$ </span>{html.escape(text)}{cur}</div>")
+        if not typing:
+            lines += [f"<div class='out'>{html.escape(o)}</div>" for o in c["output"]]
+    if partial is None and upto >= len(cmds) - 1:
+        lines.append("<div><span class='pr'>azureuser@cloudshell:~$ </span><span class='cur'>_</span></div>")
+    return (f"<div class='top'><div class='brand'>Azure <span>Tamizha</span></div>"
+            f"<div>Lesson {unit['global_lesson_no']} · Part {unit['part_no']}</div></div>"
+            f"<div class='badge' style='background:{TYPE_COLOR['terminal']}'>{TYPE_LABEL['terminal']}</div><br>"
+            f"<h1>{html.escape(seg['slide_heading'])}</h1>"
+            f"<div class='term'><div class='tbar'><span></span><span></span><span></span>"
+            f"<b>Azure Cloud Shell (Bash)</b></div><div class='tbody'>{''.join(lines)}</div></div>")
+
+
+def _terminal_frames(i, seg, unit, workdir):
+    """Per step: first time a command is focused -> typing animation frames; otherwise a still."""
+    frames, typed, shown = [], set(), -1
+    for j, step in enumerate(seg["steps"]):
+        f = step["focus"]
+        if f.startswith("cmd:") and int(f[4:]) - 1 not in typed:
+            n = int(f[4:]) - 1
+            cmd = seg["commands"][n]["cmd"]
+            cuts = sorted({max(1, round(len(cmd) * k / 6)) for k in range(1, 7)})
+            stages = []
+            for k, cut in enumerate([0] + cuts):
+                png = workdir / f"s{i:03d}_t{n}_{k}.png"
+                _shot(_page(_terminal_body(seg, unit, n, cut)), workdir / f"s{i:03d}_t{n}_{k}.html", png)
+                stages.append(png)
+            final = workdir / f"s{i:03d}_t{n}_done.png"
+            _shot(_page(_terminal_body(seg, unit, n)), workdir / f"s{i:03d}_t{n}_done.html", final)
+            frames.append({"kind": "type", "stages": stages, "final": final, "chars": len(cmd)})
+            typed.add(n)
+            shown = max(shown, n)
+        else:
+            n = int(f[4:]) - 1 if f.startswith("cmd:") else shown
+            png = workdir / f"s{i:03d}_still{j}.png"
+            body = _terminal_body(seg, unit, max(n, 0), None if n >= 0 else 0, cursor=n >= 0)
+            _shot(_page(body), workdir / f"s{i:03d}_still{j}.html", png)
+            frames.append((png, None))
+    return frames
 
 
 def _diagram_svg(diagram, workdir, name):
@@ -302,6 +417,11 @@ def build_slides(unit, data, workdir):
     title = title_slide(unit, workdir)
     frames, count = [], 0
     for i, seg in enumerate(data["segments"], 1):
+        if seg.get("type") == "terminal" and seg.get("commands"):
+            seg_frames = _terminal_frames(i, seg, unit, workdir)
+            count += len(seg_frames)
+            frames.append(seg_frames)
+            continue
         body, icons = _content_body(i, seg, unit, workdir)
         cache, seg_frames = {}, []
         for step in seg["steps"]:
@@ -310,6 +430,14 @@ def build_slides(unit, data, workdir):
                 safe = re.sub(r"[^A-Za-z0-9]+", "_", f)[:30]
                 full = workdir / f"s{i:03d}_{safe}_full.png"
                 zoom = None
+                if f.startswith("flow:"):               # moving data packet along the arrow
+                    page = _page(body, f, False, "", icons)
+                    _shot(page, workdir / f"s{i:03d}_{safe}_full.html", full)
+                    coords = _flow_coords(page, workdir / f"s{i:03d}_{safe}_dom.html")
+                    cache[f] = {"kind": "flow", "png": full, "coords": coords} if coords else (full, None)
+                    count += 1
+                    seg_frames.append(cache[f])
+                    continue
                 if f.startswith("countdown:"):          # quiz thinking time: big number, no zoom
                     extra = (f"<div class='cd'><div class='cdn'>{int(f.split(':')[1])}</div>"
                              f"<div class='cdt'>Pause பண்ணி யோசிங்க ⏸</div></div>")

@@ -40,6 +40,13 @@ SEGMENTS - a list; each segment = one slide. Types:
 - "portal_steps": steps in the Azure portal, one step per slide point (only when it fits the lesson)
 - "interview": one common interview question and a short answer
 - "practice": the practice task, as clear steps (ONLY if a practice task is given above)
+- "terminal": ONLY when the lesson teaches commands (Linux basics, networking commands like
+  ping / nslookup / curl, Azure CLI in Cloud Shell). Fill "commands" with 1-3 items:
+  {{"cmd": "a REAL, correct, SAFE read-only bash command (Linux / Azure Cloud Shell bash)",
+    "output": ["2-6 short lines of realistic example output; use placeholders like example.com,
+                10.0.0.4, <your-name>; never real secrets"]}}. Never destructive commands
+  (no rm -rf, no shutdown, no deleting resources). Steps use focus "cmd:N" while command N is
+  typed and explained (the video types it letter by letter, then shows the output).
 - "quiz": ONE quick multiple-choice question about THIS video. "slide_heading" = the question
   (short, Tamil + English terms), "slide_points" = exactly 3 short options, "answer" = 1, 2 or 3
   (the correct option). Steps: step 1 (focus "heading") reads the question and the 3 options and
@@ -58,9 +65,12 @@ when the node IS that Azure service: {icon_keys}. Use "" for anything else
 STEPS (this drives the camera zoom, so be precise):
 - Each segment has 2-5 "steps". Each step = 1-3 spoken sentences ("say").
 - "focus" = what the viewer should look at WHILE that step is spoken:
-  "heading" | "point:N" (N = 1-based slide point) | "node:ID" (a diagram node id) | "none".
+  "heading" | "point:N" (N = 1-based slide point) | "node:ID" (a diagram node id) |
+  "flow:A>B" (data travelling along the arrow from node A to node B - a glowing packet moves) |
+  "cmd:N" (terminal segments only) | "none".
 - When you talk about a slide point, focus that point. When you explain a part of the
-  diagram, focus that node, one node at a time, following the data flow.
+  diagram, focus that node, one node at a time, following the data flow. When you explain HOW
+  data moves (request goes from user to server...), use "flow:A>B" for that arrow.
 
 ACCURACY: only correct, current Azure information. No exact prices, free-tier amounts or limits;
 say "roughly" or tell students to check the official page. Never invent features.
@@ -81,7 +91,10 @@ Return ONLY JSON:
      "slide_points": ["max 4 short points"],
      "diagram": {{"nodes": [{{"id": "user", "label": "Users", "icon": "users"}}, {{"id": "web", "label": "Web Server", "icon": "vm"}}],
                  "edges": [["user", "web", "HTTPS"]]}},
-     "steps": [{{"focus": "node:user", "say": "Tamil sentence"}}, {{"focus": "node:web", "say": "Tamil sentence"}}]}},
+     "steps": [{{"focus": "node:user", "say": "Tamil sentence"}}, {{"focus": "flow:user>web", "say": "request travels..."}}, {{"focus": "node:web", "say": "Tamil sentence"}}]}},
+   {{"type": "terminal", "slide_heading": "DNS lookup பண்ணலாம்", "slide_points": [], "diagram": {{"nodes": [], "edges": []}},
+     "commands": [{{"cmd": "nslookup example.com", "output": ["Server:  10.0.0.1", "Name:    example.com", "Address: 93.184.215.14"]}}],
+     "steps": [{{"focus": "cmd:1", "say": "Tamil explanation while typing"}}, {{"focus": "none", "say": "output explained"}}]}},
    {{"type": "quiz", "slide_heading": "Question?", "slide_points": ["option", "option", "option"], "answer": 2,
      "diagram": {{"nodes": [], "edges": []}},
      "steps": [{{"focus": "heading", "say": "question + options + Pause பண்ணி யோசிங்க..."}}, {{"focus": "point:2", "say": "correct answer + why"}}]}}
@@ -100,7 +113,7 @@ Current JSON:
 Rewrite the JSON so every issue is fixed. Keep the same lesson, subtopics, style, structure,
 steps/focus format and JSON format. Do not add new risky claims. Return ONLY the corrected JSON."""
 
-FOCUS_RE = re.compile(r"^(heading|none|point:\d+|node:.+)$")
+FOCUS_RE = re.compile(r"^(heading|none|point:\d+|node:.+|flow:[^>]+>.+|cmd:\d+)$")
 
 
 def _after(unit):
@@ -118,10 +131,34 @@ def _clean_focus(focus, seg):
     if f.startswith("point:"):
         n = int(f.split(":")[1])
         return f if 1 <= n <= len(seg["slide_points"]) else "none"
+    ids = {str(n.get("id")) for n in seg["diagram"]["nodes"]}
     if f.startswith("node:"):
-        ids = {str(n.get("id")) for n in seg["diagram"]["nodes"]}
         return f if f[5:] in ids else "none"
+    if f.startswith("flow:"):
+        a, b = f[5:].split(">", 1)
+        return f"flow:{a.strip()}>{b.strip()}" if a.strip() in ids and b.strip() in ids and a.strip() != b.strip() else "none"
+    if f.startswith("cmd:"):
+        n = int(f.split(":")[1])
+        return f if 1 <= n <= len(seg.get("commands") or []) else "none"
     return f
+
+
+def _commands(raw):
+    """1-3 safe-looking commands with short outputs; anything odd is dropped."""
+    out = []
+    for c in raw or []:
+        if len(out) == 3:
+            break
+        if not isinstance(c, dict):
+            continue
+        cmd = " ".join(str(c.get("cmd") or "").split())[:70]
+        if not cmd or re.search(r"\brm\s+-rf|\bshutdown\b|\breboot\b|\bmkfs|\bdd\s+if=|\bdelete\b", cmd, re.I):
+            continue
+        lines = c.get("output") or []
+        if isinstance(lines, str):
+            lines = lines.splitlines()
+        out.append({"cmd": cmd, "output": [str(x)[:90] for x in lines if str(x).strip()][:6]})
+    return out
 
 
 def _quiz_steps(s, steps):
@@ -154,6 +191,9 @@ def _check(data):
         s["slide_points"] = [str(p) for p in (s.get("slide_points") or [])][:4]
         d = s.get("diagram") or {}
         s["diagram"] = {"nodes": d.get("nodes") or [], "edges": d.get("edges") or []}
+        s["commands"] = _commands(s.get("commands")) if s["type"] == "terminal" else []
+        if s["type"] == "terminal" and not s["commands"]:
+            s["type"] = "concept"
         steps = s.get("steps") or []
         if not steps and s.get("narration"):            # old format fallback
             steps = [{"focus": "none", "say": s["narration"]}]
