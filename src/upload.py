@@ -1,4 +1,7 @@
-"""Upload to the Azure Tamizha channel + chapters + module playlist + thumbnail."""
+"""Upload to the Azure Tamizha channel with SEO title/description, chapters, thumbnail,
+course + module playlists, and a 'next class' link added to the previous video.
+Quota per class: upload 1600 + thumbnail 50 + 2 playlist items 100 + previous-video update 51
+= about 1,800 units (5 classes/day = about 9,000 of 10,000)."""
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
@@ -7,6 +10,11 @@ from googleapiclient.http import MediaFileUpload
 from config import YT_PRIVACY, env
 
 SCOPES = ["https://www.googleapis.com/auth/youtube"]
+SEO_TAGS = ["azure tutorial in tamil", "azure in tamil", "azure tamil", "microsoft azure tamil",
+            "cloud computing tamil", "cloud computing in tamil", "azure for beginners tamil",
+            "az-900 tamil", "azure tamizha", "learn azure tamil"]
+HASHTAGS = "#AzureTamil #AzureTutorialTamil #CloudComputingTamil"
+COURSE_PLAYLIST = "Azure Tutorial in Tamil – Full Course (Beginner to Cloud Engineer)"
 
 
 def _client():
@@ -33,43 +41,98 @@ def chapters_text(chapters):
     return "\n".join(f"{_mmss(s)} {n}" for s, n in kept)
 
 
+def seo_title(unit, data):
+    topic = data.get("title_topic") or unit["lesson"]["title_en"]
+    part = f" (Part {unit['part_no']})" if unit["total_parts"] > 1 else ""
+    prefix = f"Azure Tutorial in Tamil | Class {unit['global_lesson_no']}: "
+    for suffix in (" | Cloud for Beginners", ""):
+        title = f"{prefix}{topic}{part}{suffix}"
+        if len(title) <= 100:
+            return title
+    return (prefix + topic)[:100 - len(part)] + part
+
+
+def seo_description(unit, data, chapters, prev_id, course_pl):
+    topic = data.get("title_topic") or unit["lesson"]["title_en"]
+    part = f" (Part {unit['part_no']})" if unit["total_parts"] > 1 else ""
+    lines = [f"Azure Tutorial in Tamil – Class {unit['global_lesson_no']}{part}: {topic}",
+             "Microsoft Azure & Cloud Computing-ஐ zero-ல இருந்து தமிழ்ல கத்துக்கோங்க – IT background தேவையில்லை.",
+             "", data["description"], ""]
+    if prev_id:
+        lines.append(f"▶ முந்தைய class: https://youtu.be/{prev_id}")
+    if course_pl:
+        lines.append(f"📚 Full course playlist: https://www.youtube.com/playlist?list={course_pl}")
+    chap = chapters_text(chapters)
+    if chap:
+        lines += ["", "📌 இந்த class-ல:", chap]
+    lines += ["", HASHTAGS]
+    return "\n".join(lines)[:4900]
+
+
+def _tags(data):
+    tags, size, seen = [], 0, set()
+    for t in SEO_TAGS + [str(x).lstrip("#") for x in data["tags"]]:
+        key = t.lower().strip()
+        if not key or key in seen or size + len(t) > 450:
+            continue
+        seen.add(key)
+        tags.append(t)
+        size += len(t) + 1
+    return tags
+
+
 def _quota_guard(e):
     if "quotaExceeded" in str(e) or "uploadLimitExceeded" in str(e):
         raise SystemExit("YOUTUBE DAILY LIMIT REACHED (quotaExceeded): no more uploads today. "
                          "It resets around 1:30 PM IST.") from e
 
 
-def _playlist(yt, prog, unit):
-    key = str(unit["module"]["module_no"])
+def _playlist(yt, prog, key, title, desc):
     if key in prog["playlists"]:
         return prog["playlists"][key]
-    title = f"Azure Tamil | Module {key}: {unit['module']['title']}"[:150]
     resp = yt.playlists().insert(part="snippet,status", body={
-        "snippet": {"title": title, "description": f"{unit['course_title']} - Module {key}",
-                    "defaultLanguage": "ta"},
+        "snippet": {"title": title[:150], "description": desc, "defaultLanguage": "ta"},
         "status": {"privacyStatus": "public"}}).execute()
     prog["playlists"][key] = resp["id"]
     return resp["id"]
 
 
+def _add_to_playlist(yt, pl, vid):
+    yt.playlistItems().insert(part="snippet", body={"snippet": {
+        "playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+
+
+def _link_previous(yt, prev_id, vid):
+    """Add 'next class' link to the previous video's description."""
+    items = yt.videos().list(part="snippet", id=prev_id).execute().get("items", [])
+    if not items:
+        return
+    sn = items[0]["snippet"]
+    if f"youtu.be/{vid}" in sn.get("description", ""):
+        return
+    keep = {k: sn[k] for k in ("title", "description", "tags", "categoryId",
+                               "defaultLanguage", "defaultAudioLanguage") if k in sn}
+    keep["description"] = (f"▶ அடுத்த class: https://youtu.be/{vid}\n\n" + keep.get("description", ""))[:4900]
+    yt.videos().update(part="snippet", body={"id": prev_id, "snippet": keep}).execute()
+    print(f"Previous video {prev_id} now links to this class")
+
+
 def upload(final, thumb, data, chapters, unit, prog):
     yt = _client()
-    chap = chapters_text(chapters)
-    desc = data["description"]
-    if chap:
-        desc += "\n\n📚 இந்த class-ல:\n" + chap
-    desc += ("\n\nஇந்த course-ஐ ஆரம்பத்திலிருந்து பார்க்க Playlist-ஐ follow பண்ணுங்க."
-             "\n#Azure #AzureTamil #CloudComputing #Tamil")
-    tags, size = [], 0
-    for t in data["tags"]:
-        t = str(t).lstrip("#")
-        if size + len(t) > 450:
-            break
-        tags.append(t)
-        size += len(t) + 1
-    body = {"snippet": {"title": data["video_title"][:100], "description": desc[:4900], "tags": tags,
-                        "categoryId": "27", "defaultLanguage": "ta", "defaultAudioLanguage": "ta"},
+    prev_id = prog["history"][-1]["video_id"] if prog.get("history") else None
+    course_pl = None
+    try:
+        course_pl = _playlist(yt, prog, "course", COURSE_PLAYLIST,
+                              "Microsoft Azure full course in Tamil, from zero to cloud engineer.")
+    except HttpError as e:
+        print(f"Course playlist skipped: {e}")
+
+    body = {"snippet": {"title": seo_title(unit, data),
+                        "description": seo_description(unit, data, chapters, prev_id, course_pl),
+                        "tags": _tags(data), "categoryId": "27",
+                        "defaultLanguage": "ta", "defaultAudioLanguage": "ta"},
             "status": {"privacyStatus": YT_PRIVACY, "selfDeclaredMadeForKids": False}}
+    print(f"Title: {body['snippet']['title']}")
     media = MediaFileUpload(str(final), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     request = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     response = None
@@ -82,14 +145,17 @@ def upload(final, thumb, data, chapters, unit, prog):
     vid = response["id"]
     print(f"Uploaded: https://youtu.be/{vid}")
 
-    try:
-        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/png")).execute()
-    except HttpError as e:
-        print(f"Thumbnail skipped (verify the channel phone number to enable): {e}")
-    try:
-        pl = _playlist(yt, prog, unit)
-        yt.playlistItems().insert(part="snippet", body={"snippet": {
-            "playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
-    except HttpError as e:
-        print(f"Playlist step skipped: {e}")
+    steps = [("Thumbnail", lambda: yt.thumbnails().set(
+                 videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/png")).execute()),
+             ("Course playlist", lambda: course_pl and _add_to_playlist(yt, course_pl, vid)),
+             ("Module playlist", lambda: _add_to_playlist(yt, _playlist(
+                 yt, prog, str(unit["module"]["module_no"]),
+                 f"Azure Tamil | Module {unit['module']['module_no']}: {unit['module']['title']}",
+                 f"{unit['course_title']} - Module {unit['module']['module_no']}"), vid)),
+             ("Previous-video link", lambda: prev_id and _link_previous(yt, prev_id, vid))]
+    for name, fn in steps:          # extras must never fail the upload
+        try:
+            fn()
+        except HttpError as e:
+            print(f"{name} skipped: {e}")
     return vid

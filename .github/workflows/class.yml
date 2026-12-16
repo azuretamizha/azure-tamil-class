@@ -68,6 +68,7 @@ jobs:
             output/final.mp4
             output/script.json
             output/slides/slide_title.png
+            output/thumbnail.png
           if-no-files-found: ignore
           retention-days: 7
 

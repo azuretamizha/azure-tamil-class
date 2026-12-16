@@ -7,8 +7,8 @@ from assemble import make_video
 from config import DRY_RUN, MAX_SECONDS, MIN_SECONDS, OUT
 from lesson_gen import fix, generate
 from review import code_checks, review
-from slides import build_slides
-from tts import narrate
+from slides import build_slides, thumbnail
+from tts import narrate, narrate_hook
 from utils import duration
 
 
@@ -31,9 +31,13 @@ def main():
         data = fix(data, issues)
     (OUT / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    hook = narrate_hook(data.get("hook"), OUT / "audio")
     voices = narrate(data["segments"], OUT / "audio")
     title_png, frames, end_png = build_slides(unit, data, OUT / "slides")
-    final, chapters = make_video(title_png, frames, end_png, voices, data["segments"], OUT / "slides")
+    thumb_png = thumbnail(unit, data, OUT / "slides")
+    shutil.copy(thumb_png, OUT / "thumbnail.png")
+    final, chapters = make_video(title_png, frames, end_png, voices, data["segments"], OUT / "slides",
+                                 hook=hook, hook_text=data.get("hook", ""))
 
     # Final safety gate
     ok, issue = code_checks(data)
@@ -49,7 +53,7 @@ def main():
         return
 
     from upload import upload
-    vid = upload(final, title_png, data, chapters, unit, prog)
+    vid = upload(final, thumb_png, data, chapters, unit, prog)
     progress.advance(prog, unit, data["summary_for_next_class"], vid, data["video_title"])
     progress.save(prog)
 

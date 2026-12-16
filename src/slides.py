@@ -109,10 +109,10 @@ def _chrome():
     raise RuntimeError("Chrome / Chromium not found")
 
 
-def _shot(html_text, html_path, png_path):
+def _shot(html_text, html_path, png_path, w=W, h=H):
     html_path.write_text(html_text, encoding="utf-8")
     run([_chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-         "--force-device-scale-factor=1", "--virtual-time-budget=3000", f"--window-size={W},{H}",
+         "--force-device-scale-factor=1", "--virtual-time-budget=3000", f"--window-size={w},{h}",
          f"--screenshot={png_path}", html_path.resolve().as_uri()])
     for _ in range(50):                     # some browsers write the file slightly later
         if png_path.exists() and png_path.stat().st_size > 0:
@@ -176,6 +176,49 @@ def title_slide(unit, workdir):
             f"<div class='s'>{html.escape(l['title_en'])}</div></div>")
     png = workdir / "slide_title.png"
     _shot(_page(body), workdir / "slide_title.html", png)
+    return png
+
+
+THUMB_CSS = """
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1280px; height:720px; overflow:hidden; }
+body { font-family:'Noto Sans Tamil','Noto Sans',sans-serif; color:#fff;
+       background:radial-gradient(circle at 78% 40%, #1E90FF 0%, #0078D4 30%, #0B2A4A 75%); }
+.badge { position:absolute; top:40px; left:48px; background:#FFD400; color:#0B2A4A; font-weight:900;
+         font-size:64px; padding:6px 30px; border-radius:18px; transform:rotate(-3deg);
+         box-shadow:0 8px 0 rgba(0,0,0,.35); }
+.part { position:absolute; top:58px; left:420px; font-size:40px; font-weight:800; color:#FFD400; }
+.text { position:absolute; left:48px; top:190px; width:760px; font-size:112px; font-weight:900;
+        line-height:1.12; text-shadow:0 6px 0 #062038, 0 0 30px rgba(0,0,0,.5); }
+.text span { color:#FFD400; }
+.cloud { position:absolute; right:40px; top:150px; width:420px; opacity:.95;
+         filter:drop-shadow(0 12px 20px rgba(0,0,0,.4)); }
+.strip { position:absolute; bottom:0; left:0; width:100%; height:96px; background:#FFD400; color:#0B2A4A;
+         display:flex; align-items:center; padding:0 48px; font-size:46px; font-weight:900; }
+.strip b { color:#0078D4; margin-left:16px; }
+"""
+
+CLOUD_SVG = ("<svg class='cloud' viewBox='0 0 64 44'><path d='M50 18a12 12 0 0 0-23-4A9 9 0 0 0 14 22a8 8 0 0 0 "
+             "1 16h34a10 10 0 0 0 1-20z' fill='#E6F2FB' stroke='#50E6FF' stroke-width='1.5'/>"
+             "<text x='32' y='33' font-size='11' font-weight='900' text-anchor='middle' fill='#0078D4' "
+             "font-family='Noto Sans'>AZURE</text></svg>")
+
+
+def thumbnail(unit, data, workdir):
+    """1280x720 click-worthy thumbnail: class number, 2-4 huge words, bright colours."""
+    words = data.get("thumb_text") or unit["lesson"]["title_ta"]
+    parts = words.split()
+    if len(parts) > 1:                       # last word highlighted in yellow
+        words_html = html.escape(" ".join(parts[:-1])) + " <span>" + html.escape(parts[-1]) + "</span>"
+    else:
+        words_html = "<span>" + html.escape(words) + "</span>"
+    part = f"<div class='part'>PART {unit['part_no']}</div>" if unit["total_parts"] > 1 else ""
+    body = (f"<div class='badge'>CLASS {unit['global_lesson_no']}</div>{part}"
+            f"<div class='text'>{words_html}</div>{CLOUD_SVG}"
+            f"<div class='strip'>Azure in தமிழ் <b>· Beginners</b></div>")
+    page = f"<!doctype html><html><head><meta charset='utf-8'><style>{THUMB_CSS}</style></head><body>{body}</body></html>"
+    png = workdir / "thumbnail.png"
+    _shot(page, workdir / "thumbnail.html", png, 1280, 720)
     return png
 
 

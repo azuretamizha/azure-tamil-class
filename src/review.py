@@ -30,7 +30,8 @@ def word_count(data):
 
 
 def code_checks(data):
-    text = " ".join([data["video_title"], data["description"]] +
+    text = " ".join([data["video_title"], data["description"], data.get("hook", ""),
+                     data.get("title_topic", ""), data.get("thumb_text", "")] +
                     [s["narration"] for s in data["segments"]])
     bad = OTHER_INDIC.findall(text)
     if bad:

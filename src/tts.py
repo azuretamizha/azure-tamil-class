@@ -97,6 +97,17 @@ def silence(seconds, wav):
     return wav
 
 
+def narrate_hook(text, workdir):
+    """Voice for the opening hook (spoken over the title screen). Returns (wav, seconds) or None."""
+    if not text:
+        return None
+    workdir.mkdir(parents=True, exist_ok=True)
+    raw = _synth(text, workdir / "hook")
+    wav = workdir / "hook.wav"
+    run(["ffmpeg", "-y", "-i", str(raw), "-af", f"apad=pad_dur={PAUSE}", "-ar", "44100", "-ac", "1", str(wav)])
+    return wav, duration(wav)
+
+
 def narrate(segments, workdir):
     """Returns voices[seg][step] = (wav_path, seconds)."""
     workdir.mkdir(parents=True, exist_ok=True)

@@ -5,7 +5,7 @@ import re
 from tts import silence
 from utils import duration, run
 
-TITLE_SECONDS, END_SECONDS = 4, 6
+TITLE_SECONDS, END_SECONDS = 2, 5    # title is only silent when there is no hook
 XFADE = 0.6
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-pix_fmt", "yuv420p",
        "-r", "30", "-an"]
@@ -79,8 +79,9 @@ def _step_clip(full, zoom, seconds, out):
     _still(zoom, seconds, out)
 
 
-def make_video(title_png, frames, end_png, voices, segments, workdir):
-    """Returns (final_path, chapters) where chapters = [(start_seconds, heading)]."""
+def make_video(title_png, frames, end_png, voices, segments, workdir, hook=None, hook_text=""):
+    """Returns (final_path, chapters) where chapters = [(start_seconds, heading)].
+    hook = (wav, seconds): spoken over the title screen, so the video starts talking at once."""
     clips, audio, events, chapters = [], [], [], [(0.0, "Introduction")]
     k, t = 0, 0.0
 
@@ -91,9 +92,16 @@ def make_video(title_png, frames, end_png, voices, segments, workdir):
         clips.append(out.name)
         k += 1
 
-    add_clip(_still, title_png, TITLE_SECONDS)
-    audio.append(silence(TITLE_SECONDS, workdir / "sil_title.wav"))
-    t += TITLE_SECONDS
+    if hook:
+        hook_wav, hook_secs = hook
+        add_clip(_still, title_png, hook_secs)
+        audio.append(hook_wav)
+        events += _subs(hook_text, 0.0, hook_secs)
+        t += hook_secs
+    else:
+        add_clip(_still, title_png, TITLE_SECONDS)
+        audio.append(silence(TITLE_SECONDS, workdir / "sil_title.wav"))
+        t += TITLE_SECONDS
     for seg, seg_frames, seg_voices in zip(segments, frames, voices):
         chapters.append((t, seg["slide_heading"]))
         for step, (full, zoom), (wav, secs) in zip(seg["steps"], seg_frames, seg_voices):

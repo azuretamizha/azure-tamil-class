@@ -56,6 +56,9 @@ LENGTH: 600-850 Tamil words in total across all steps (5-8 minutes spoken).
 
 Return ONLY JSON:
 {{
+ "hook": "1-2 short spoken Tamil sentences (max 30 words) said in the FIRST seconds over the title screen: what students will be able to do after this video and why it matters. Start directly with energy, no greeting. e.g. 'இந்த video முடியும்போது, உங்க phone-ல RAM ஏன் முக்கியம்னு நீங்களே explain பண்ணுவீங்க...'",
+ "title_topic": "short topic for the YouTube title, Tamil + English mix, max 40 characters, e.g. 'CPU, RAM, Storage எளிமையா'",
+ "thumb_text": "2-4 big words for the thumbnail, Tamil or Tamil+English, curiosity style, e.g. 'RAM-னா என்ன?'",
  "video_title": "Tamil + English title, max 90 characters, e.g. 'Azure Tamil Class 3 | CPU, RAM, Storage எளிமையா (Part 1)'",
  "description": "3-4 Tamil sentences: what students will learn",
  "tags": ["azure tamil", "azure in tamil", "... 8-12 tags"],
@@ -109,6 +112,9 @@ def _check(data):
     for key in ("video_title", "description", "tags", "segments", "summary_for_next_class"):
         if not data.get(key):
             raise ValueError(f"Gemini output missing '{key}'")
+    data["hook"] = str(data.get("hook") or "").strip()
+    data["title_topic"] = str(data.get("title_topic") or "").strip()[:45]
+    data["thumb_text"] = str(data.get("thumb_text") or "").strip()[:40]
     for s in data["segments"]:
         s.setdefault("type", "concept")
         s["slide_points"] = [str(p) for p in (s.get("slide_points") or [])][:4]
