@@ -22,7 +22,7 @@ def env(name, default=None, required=False):
 GEMINI_MODEL = env("GEMINI_MODEL", "gemini-3.5-flash-lite")
 TTS_ENGINE = env("TTS_ENGINE", "edge")                  # edge | gemini (GitHub repo variable)
 TTS_VOICE = env("TTS_VOICE", "ta-IN-ValluvarNeural")   # edge-tts male Tamil voice
-TTS_RATE = env("TTS_RATE", "-5%")                       # a little slower, like a teacher
+TTS_RATE = env("TTS_RATE", "+40%")                      # natural talking speed (repo variable TTS_RATE)
 GEMINI_TTS_MODEL = env("GEMINI_TTS_MODEL", "")          # empty = auto-detect a TTS model
 GEMINI_TTS_VOICE = env("GEMINI_TTS_VOICE", "Charon")    # chosen after the TTS test
 TTS_STYLE = ("Read this Tamil text aloud like a warm, friendly Tamil college professor "

@@ -81,7 +81,7 @@ STEPS (this drives the camera zoom, so be precise):
 ACCURACY: only correct, current Azure information. No exact prices, free-tier amounts or limits;
 say "roughly" or tell students to check the official page. Never invent features.
 
-LENGTH: 600-850 Tamil words in total across all steps (5-8 minutes spoken).
+LENGTH: 800-1000 Tamil words in total across all steps (5-7 minutes spoken at a natural pace).
 
 Return ONLY JSON:
 {{

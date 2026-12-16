@@ -61,6 +61,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TTS_ENGINE: ${{ vars.TTS_ENGINE }}
+          TTS_RATE: ${{ vars.TTS_RATE }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
           GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
