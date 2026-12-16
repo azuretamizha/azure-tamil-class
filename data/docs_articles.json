@@ -1,0 +1,20 @@
+{
+  "resource_group_create": {"repo": "azure-docs", "path": "azure-resource-manager/management/manage-resource-groups-portal.md", "title": "Create / manage a Resource Group in the portal"},
+  "storage_account_create": {"repo": "azure-docs", "path": "storage/common/storage-account-create.md", "title": "Create a Storage Account"},
+  "blob_upload": {"repo": "azure-docs", "path": "storage/blobs/storage-quickstart-blobs-portal.md", "title": "Create a blob container and upload a file"},
+  "file_share_create": {"repo": "azure-docs", "path": "storage/files/create-classic-file-share.md", "title": "Create an Azure file share"},
+  "vnet_create": {"repo": "azure-docs", "path": "virtual-network/quickstart-create-virtual-network.md", "title": "Create a Virtual Network"},
+  "nsg_filter_traffic": {"repo": "azure-docs", "path": "virtual-network/tutorial-filter-network-traffic.md", "title": "Filter network traffic with a Network Security Group"},
+  "load_balancer_create": {"repo": "azure-docs", "path": "load-balancer/quickstart-load-balancer-standard-public-portal.md", "title": "Create a public Load Balancer"},
+  "bastion_connect": {"repo": "azure-docs", "path": "bastion/quickstart-host-portal.md", "title": "Connect to a VM with Azure Bastion"},
+  "dns_zone_create": {"repo": "azure-docs", "path": "dns/dns-getstarted-portal.md", "title": "Create a DNS zone and record"},
+  "vm_backup": {"repo": "azure-docs", "path": "backup/quick-backup-vm-portal.md", "title": "Back up a Virtual Machine"},
+  "tags_add": {"repo": "azure-docs", "path": "azure-resource-manager/management/tag-resources-portal.md", "title": "Add tags to resources"},
+  "policy_assign": {"repo": "azure-docs", "path": "governance/policy/assign-policy-portal.md", "title": "Assign an Azure Policy"},
+  "rbac_role_assign": {"repo": "azure-docs", "path": "role-based-access-control/role-assignments-portal.md", "title": "Give a user access (RBAC role assignment)"},
+  "cost_analysis": {"repo": "azure-docs", "path": "cost-management-billing/costs/quick-acm-cost-analysis.md", "title": "See your costs with Cost Analysis"},
+  "budget_create": {"repo": "azure-docs", "path": "cost-management-billing/costs/tutorial-acm-create-budgets.md", "title": "Create a budget and cost alert"},
+  "vm_windows_create": {"repo": "azure-compute-docs", "path": "virtual-machines/windows/quick-create-portal.md", "title": "Create a Windows Virtual Machine"},
+  "vm_linux_create": {"repo": "azure-compute-docs", "path": "virtual-machines/linux/quick-create-portal.md", "title": "Create a Linux Virtual Machine"},
+  "container_instance_create": {"repo": "azure-compute-docs", "path": "container-instances/container-instances-quickstart-portal.md", "title": "Run a container with Azure Container Instances"}
+}

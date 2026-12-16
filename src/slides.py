@@ -3,6 +3,7 @@ For every spoken step two images are made: the slide with the focused part highl
 (plus a pointer), and the same slide zoomed in on that part. Diagrams use Graphviz."""
 import html
 import json
+import pathlib
 import re
 import shutil
 import time
@@ -59,6 +60,14 @@ g.edge.focus polygon {{ stroke:#FFB900; fill:#FFB900; }}
           font-size:36px; line-height:1.45; color:#E6E6E6; white-space:pre-wrap; word-break:break-all; }}
 .tbody .pr {{ color:#27C93F; }} .tbody .out {{ color:#BFD7EA; }}
 .tbody .cur {{ background:#E6E6E6; color:#E6E6E6; }}
+.pcols {{ display:flex; gap:36px; margin:26px 60px 0 60px; height:640px; }}
+.pcols ul {{ flex:0 0 36%; margin:10px 0 0 0; font-size:36px; }}
+.shotbox {{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+            background:#fff; border-radius:22px; border:2px solid #DDE6F0; padding:16px; }}
+.shotbox img.shot {{ max-width:100%; max-height:570px; object-fit:contain; border-radius:10px;
+                     box-shadow:0 8px 24px rgba(0,0,0,.18); }}
+.credit {{ margin-top:10px; font-size:20px; color:#5A6B80; }}
+img.shot.focus {{ outline:5px solid #FFB900; }}
 li.focus, h1.focus {{ background:#FFF4CE; outline:5px solid #FFB900; }}
 g.node.focus path, g.node.focus polygon, g.node.focus ellipse {{ stroke:#FFB900; stroke-width:7px; fill:#FFF4CE; }}
 body.dim img.nicon:not(.focus) {{ opacity:.28; }}
@@ -108,6 +117,7 @@ FOCUS_JS = """<script>
   var FOCUS = %s, ZOOM = %s, SCALE = %s;
   var el = null;
   if (FOCUS === 'heading') el = document.querySelector('h1');
+  else if (FOCUS === 'shot') el = document.querySelector('img.shot');
   else if (FOCUS.indexOf('point:') === 0) el = document.querySelectorAll('li')[parseInt(FOCUS.slice(6)) - 1];
   else if (FOCUS.indexOf('node:') === 0) {
     var id = FOCUS.slice(5), nodes = document.querySelectorAll('g.node');
@@ -155,7 +165,7 @@ FOCUS_JS = """<script>
   var r = el.getBoundingClientRect(), cur = document.getElementById('cursor');
   cur.style.left = Math.min(r.right - 8, %d) + 'px';
   cur.style.top = Math.min(r.top + r.height * 0.55, %d) + 'px';
-  cur.style.display = 'block';
+  if (FOCUS !== 'shot') cur.style.display = 'block';   // screenshots have their own red boxes
   if (ZOOM) {
     // scale to the size of the focused part, then move it to the centre without
     // showing empty space beyond the slide edges
@@ -290,6 +300,37 @@ def _terminal_frames(i, seg, unit, workdir):
     return frames
 
 
+def _portal_body(seg, unit, shot):
+    """Portal steps on the left, the real Microsoft Learn screenshot on the right, with credit."""
+    points = "".join(f"<li>{html.escape(p)}</li>" for p in seg["slide_points"])
+    uri = pathlib.Path(shot).resolve().as_uri()
+    return (f"<div class='top'><div class='brand'>Azure <span>Tamizha</span></div>"
+            f"<div>Lesson {unit['global_lesson_no']} · Part {unit['part_no']}</div></div>"
+            f"<div class='badge' style='background:{TYPE_COLOR['portal_steps']}'>{TYPE_LABEL['portal_steps']}</div><br>"
+            f"<h1>{html.escape(seg['slide_heading'])}</h1>"
+            f"<div class='pcols'><ul>{points}</ul><div class='shotbox'><img class='shot' src='{uri}'>"
+            f"<div class='credit'>{html.escape(seg.get('shot_credit', ''))}</div></div></div>"
+            f"<div class='foot'>{html.escape(unit['lesson']['title_en'])}</div>")
+
+
+def _portal_frames(i, seg, unit, workdir):
+    """Per step: the slide with the current point highlighted, then a zoom onto the screenshot."""
+    cache, frames = {}, []
+    first = next(st["shot"] for st in seg["steps"] if st.get("shot"))
+    for step in seg["steps"]:
+        shot = step.get("shot") or first
+        f = step["focus"] if step["focus"] == "heading" or step["focus"].startswith("point:") else "none"
+        key = (f, shot)
+        if key not in cache:
+            k, body = len(cache), _portal_body(seg, unit, shot)
+            full, zoom = workdir / f"s{i:03d}_pshot{k}_full.png", workdir / f"s{i:03d}_pshot{k}_zoom.png"
+            _shot(_page(body, f), workdir / f"s{i:03d}_pshot{k}_full.html", full)
+            _shot(_page(body, "shot", True), workdir / f"s{i:03d}_pshot{k}_zoom.html", zoom)
+            cache[key] = (full, zoom)
+        frames.append(cache[key])
+    return frames, 2 * len(cache)
+
+
 def _diagram_svg(diagram, workdir, name):
     nodes, edges = diagram.get("nodes", []), diagram.get("edges", [])
     if len(nodes) < 2:
@@ -422,6 +463,14 @@ def build_slides(unit, data, workdir):
             count += len(seg_frames)
             frames.append(seg_frames)
             continue
+        if seg.get("type") == "portal_steps" and any(st.get("shot") for st in seg["steps"]):
+            try:                                     # Phase 3: real portal screenshots
+                seg_frames, n = _portal_frames(i, seg, unit, workdir)
+                count += n
+                frames.append(seg_frames)
+                continue
+            except Exception as e:
+                print(f"Screenshot slide {i} failed ({str(e)[-200:]}); using the text slide")
         body, icons = _content_body(i, seg, unit, workdir)
         cache, seg_frames = {}, []
         for step in seg["steps"]:

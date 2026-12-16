@@ -5,6 +5,7 @@ import shutil
 import progress
 from assemble import make_video
 from config import DRY_RUN, MAX_SECONDS, MIN_SECONDS, OUT, OUTRO_TEXT
+from docs_shots import attach as attach_docs_shots
 from lesson_gen import fix, generate
 from review import code_checks, review
 from slides import build_slides, outro_slides, thumbnail
@@ -29,6 +30,11 @@ def main():
         if check == 3:
             raise SystemExit("Script not approved after 3 fixes. Nothing uploaded; same class will retry next run.")
         data = fix(data, issues)
+    try:                                       # Phase 3: real portal screenshots (never stops the class)
+        attach_docs_shots(data, OUT / "docs")
+    except Exception as e:
+        data["docs_used"] = []
+        print(f"Portal screenshots skipped ({str(e)[-300:]})")
     (OUT / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     hook = narrate_hook(data.get("hook"), OUT / "audio")

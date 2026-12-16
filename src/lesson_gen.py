@@ -5,9 +5,12 @@ import json
 import re
 
 from config import ICONS
+from docs_shots import load_articles
 from gemini import ask_json
 
 ICON_KEYS = ", ".join(sorted(ICONS))
+DOCS = load_articles()
+DOCS_LIST = "\n".join(f'    "{k}" = {v["title"]}' for k, v in DOCS.items()) or '    (none available, use "")'
 
 PROMPT = """You are a friendly, experienced Tamil college professor teaching Microsoft Azure
 to absolute beginners in a classroom. Students may have no IT background. Channel: "Azure Tamizha".
@@ -37,7 +40,10 @@ SEGMENTS - a list; each segment = one slide. Types:
 - "analogy": an everyday Tamil Nadu example
 - "architecture": a simple diagram (fill "diagram" with 3-8 nodes and edges, short labels)
 - "scenario": a FICTIONAL company (e.g. a Chennai online textile shop): their problem and the solution
-- "portal_steps": steps in the Azure portal, one step per slide point (only when it fits the lesson)
+- "portal_steps": steps in the Azure portal, one step per slide point (only when it fits the lesson).
+  Add "docs": the key of the official Microsoft Learn article that shows these exact portal steps
+  (the video then shows its real screenshots), chosen ONLY from this list, or "" if none matches:
+{docs_list}
 - "interview": one common interview question and a short answer
 - "practice": the practice task, as clear steps (ONLY if a practice task is given above)
 - "terminal": ONLY when the lesson teaches commands (Linux basics, networking commands like
@@ -95,6 +101,10 @@ Return ONLY JSON:
    {{"type": "terminal", "slide_heading": "DNS lookup பண்ணலாம்", "slide_points": [], "diagram": {{"nodes": [], "edges": []}},
      "commands": [{{"cmd": "nslookup example.com", "output": ["Server:  10.0.0.1", "Name:    example.com", "Address: 93.184.215.14"]}}],
      "steps": [{{"focus": "cmd:1", "say": "Tamil explanation while typing"}}, {{"focus": "none", "say": "output explained"}}]}},
+   {{"type": "portal_steps", "slide_heading": "Resource Group create பண்ணலாம்", "docs": "resource_group_create",
+     "slide_points": ["Search Resource groups", "Click Create", "Fill name + region", "Review + create"],
+     "diagram": {{"nodes": [], "edges": []}},
+     "steps": [{{"focus": "point:1", "say": "Tamil sentence"}}, {{"focus": "point:2", "say": "Tamil sentence"}}]}},
    {{"type": "quiz", "slide_heading": "Question?", "slide_points": ["option", "option", "option"], "answer": 2,
      "diagram": {{"nodes": [], "edges": []}},
      "steps": [{{"focus": "heading", "say": "question + options + Pause பண்ணி யோசிங்க..."}}, {{"focus": "point:2", "say": "correct answer + why"}}]}}
@@ -194,6 +204,8 @@ def _check(data):
         s["commands"] = _commands(s.get("commands")) if s["type"] == "terminal" else []
         if s["type"] == "terminal" and not s["commands"]:
             s["type"] = "concept"
+        docs = str(s.get("docs") or "").strip()
+        s["docs"] = docs if s["type"] == "portal_steps" and docs in DOCS else ""
         steps = s.get("steps") or []
         if not steps and s.get("narration"):            # old format fallback
             steps = [{"focus": "none", "say": s["narration"]}]
@@ -222,7 +234,7 @@ def generate(unit):
         lesson_no=unit["global_lesson_no"], lesson_title=f"{l['title_en']} / {l['title_ta']}",
         part_no=unit["part_no"], total_parts=unit["total_parts"],
         subtopics=", ".join(unit["subtopics"]), previous_summary=unit["previous_summary"],
-        after=_after(unit), practice=practice, icon_keys=ICON_KEYS)
+        after=_after(unit), practice=practice, icon_keys=ICON_KEYS, docs_list=DOCS_LIST)
     return _check(ask_json(prompt, temperature=0.7))
 
 

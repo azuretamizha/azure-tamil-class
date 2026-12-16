@@ -8,6 +8,7 @@ from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 from config import YT_PRIVACY, env
+from docs_shots import credit_lines
 
 SCOPES = ["https://www.googleapis.com/auth/youtube"]
 SEO_TAGS = ["azure tutorial in tamil", "azure in tamil", "azure tamil", "microsoft azure tamil",
@@ -58,6 +59,9 @@ def seo_description(unit, data, chapters, prev_id, course_pl):
     lines = [f"Azure Tutorial in Tamil – Class {unit['global_lesson_no']}{part}: {topic}",
              "Microsoft Azure & Cloud Computing-ஐ zero-ல இருந்து தமிழ்ல கத்துக்கோங்க – IT background தேவையில்லை.",
              "", data["description"], ""]
+    credit = credit_lines(data)                # CC BY 4.0 attribution for portal screenshots
+    if credit:
+        lines += credit + [""]
     if prev_id:
         lines.append(f"▶ முந்தைய class: https://youtu.be/{prev_id}")
     if course_pl:
