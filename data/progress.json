@@ -1,7 +1,7 @@
 {
-  "lesson_index": 2,
+  "lesson_index": 3,
   "part": 1,
-  "last_summary": "In this video, we covered the fundamental IPO (Input-Process-Output) cycle of a computer, explained physical hardware with everyday analogies, distinguished between System Software and Application Software, and illustrated how all layers collaborate. In the next lesson, we will dive deep into CPU, RAM, and Storage.",
+  "last_summary": "We learned CPU as the main processor, RAM as temporary working memory, and Storage as permanent storage with everyday kitchen and office desk analogies.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -19,6 +19,12 @@
       "part": 1,
       "title": "Azure Tamil Class 2 | Computer-னா என்ன? Hardware vs Software எளிமையா!",
       "video_id": "ylG8aeX-FU0"
+    },
+    {
+      "lesson_index": 2,
+      "part": 1,
+      "title": "Azure Tamizha | Class 3 | CPU, RAM, Storage எளிமையா புரிஞ்சுக்கலாம் (Part 1)",
+      "video_id": "2OdiafvNqK0"
     }
   ]
 }
