@@ -1,7 +1,7 @@
 {
-  "lesson_index": 3,
+  "lesson_index": 4,
   "part": 1,
-  "last_summary": "We learned CPU as the main processor, RAM as temporary working memory, and Storage as permanent storage with everyday kitchen and office desk analogies.",
+  "last_summary": "Students learned the fundamental role of an Operating System as a hardware manager, the core differences between Windows, Linux, and macOS, how desktop OS differs from server OS, and why Linux dominates cloud servers. Next lesson covers Files, Folders, and Applications.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -25,6 +25,12 @@
       "part": 1,
       "title": "Azure Tamizha | Class 3 | CPU, RAM, Storage எளிமையா புரிஞ்சுக்கலாம் (Part 1)",
       "video_id": "2OdiafvNqK0"
+    },
+    {
+      "lesson_index": 3,
+      "part": 1,
+      "title": "Azure Tamil Class 4 | Operating Systems: Windows vs Linux என்ன வித்தியாசம்?",
+      "video_id": "Z0Y0woC1N9A"
     }
   ]
 }
