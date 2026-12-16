@@ -1,10 +1,11 @@
 {
-  "lesson_index": 1,
+  "lesson_index": 2,
   "part": 1,
-  "last_summary": "We introduced the Azure Tamizha course, demystified cloud computing using the rental house analogy, explained the daily responsibilities of a Cloud Engineer, outlined the career roadmap, and set expectations for hands-on practice. Students are now ready to build their computer fundamentals.",
+  "last_summary": "In this video, we covered the fundamental IPO (Input-Process-Output) cycle of a computer, explained physical hardware with everyday analogies, distinguished between System Software and Application Software, and illustrated how all layers collaborate. In the next lesson, we will dive deep into CPU, RAM, and Storage.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
-    "0": "PLdjRjQd2RBcI"
+    "0": "PLdjRjQd2RBcI",
+    "1": "PLOcXdSGWTQMw"
   },
   "history": [
     {
@@ -12,6 +13,12 @@
       "part": 1,
       "title": "Azure Tamil Class 1 | Course Roadmap & Cloud Careers | இந்த Course யாருக்கு?",
       "video_id": "12UpsIVqplw"
+    },
+    {
+      "lesson_index": 1,
+      "part": 1,
+      "title": "Azure Tamil Class 2 | Computer-னா என்ன? Hardware vs Software எளிமையா!",
+      "video_id": "ylG8aeX-FU0"
     }
   ]
 }
