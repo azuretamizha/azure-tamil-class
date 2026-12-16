@@ -52,6 +52,7 @@ GitHub → **Actions** → **Azure Tamil Class** → **Run workflow**
 | Fine-grained token `cron-job-trigger-azure` | about **December 2027** | Make a new token (section 6), update the `Authorization` header in cron-job.org |
 | Gemini model name | when Google retires a model | Set repo variable `GEMINI_MODEL` to a current model (Settings → Secrets and variables → Actions → Variables) |
 | YouTube API quota | 10,000 units/day, each class ≈ 1,700 | Keep 5 classes/day or fewer |
+| Voice speed | when the voice sounds too slow / too fast | Repo variable `TTS_RATE` (default `+40%`), e.g. `+35%` slower, `+45%` faster. No code change needed |
 
 ---
 
@@ -132,7 +133,7 @@ Before **any** change: create a tag first, e.g. `git tag backup-before-<name>` +
 | `data/docs_articles.json` | Allowed Microsoft Learn articles for screenshots |
 
 **Secrets** (GitHub → Settings → Secrets and variables → Actions): `GEMINI_API_KEY`, `YT_CLIENT_ID`,
-`YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. **Variables:** `GEMINI_MODEL`, `TTS_ENGINE`, `GEMINI_TTS_VOICE`.
+`YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. **Variables:** `GEMINI_MODEL`, `TTS_ENGINE`, `GEMINI_TTS_VOICE`, `TTS_RATE`.
 
 ---
 
