@@ -1,7 +1,17 @@
 {
-  "lesson_index": 0,
+  "lesson_index": 1,
   "part": 1,
-  "last_summary": "",
-  "playlists": {},
-  "history": []
+  "last_summary": "We introduced the Azure Tamizha course, demystified cloud computing using the rental house analogy, explained the daily responsibilities of a Cloud Engineer, outlined the career roadmap, and set expectations for hands-on practice. Students are now ready to build their computer fundamentals.",
+  "playlists": {
+    "course": "PLazhv3zX8r8M",
+    "0": "PLdjRjQd2RBcI"
+  },
+  "history": [
+    {
+      "lesson_index": 0,
+      "part": 1,
+      "title": "Azure Tamil Class 1 | Course Roadmap & Cloud Careers | இந்த Course யாருக்கு?",
+      "video_id": "12UpsIVqplw"
+    }
+  ]
 }
