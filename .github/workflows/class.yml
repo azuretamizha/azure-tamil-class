@@ -80,6 +80,9 @@ jobs:
           git add data/
           if ! git diff --cached --quiet; then
             git commit -m "Update course progress"
-            git pull --rebase
-            git push
+            for i in 1 2 3 4 5; do
+              git pull --rebase && git push && exit 0
+              echo "Push attempt $i failed, retrying in 15s"; sleep 15
+            done
+            exit 1
           fi

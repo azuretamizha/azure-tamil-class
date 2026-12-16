@@ -124,7 +124,7 @@ def upload(final, thumb, data, chapters, unit, prog):
     try:
         course_pl = _playlist(yt, prog, "course", COURSE_PLAYLIST,
                               "Microsoft Azure full course in Tamil, from zero to cloud engineer.")
-    except HttpError as e:
+    except Exception as e:
         print(f"Course playlist skipped: {e}")
 
     body = {"snippet": {"title": seo_title(unit, data),
@@ -153,9 +153,9 @@ def upload(final, thumb, data, chapters, unit, prog):
                  f"Azure Tamil | Module {unit['module']['module_no']}: {unit['module']['title']}",
                  f"{unit['course_title']} - Module {unit['module']['module_no']}"), vid)),
              ("Previous-video link", lambda: prev_id and _link_previous(yt, prev_id, vid))]
-    for name, fn in steps:          # extras must never fail the upload
+    for name, fn in steps:          # extras must never fail the upload (or progress is not saved)
         try:
             fn()
-        except HttpError as e:
+        except Exception as e:
             print(f"{name} skipped: {e}")
     return vid

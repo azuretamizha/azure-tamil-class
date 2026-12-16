@@ -47,32 +47,55 @@ def _subs(text, start, seconds):
     t, events = start, []
     for c in chunks:
         d = seconds * len(c) / total
-        clean = c.replace("{", "(").replace("}", ")").replace("\n", " ")
+        clean = c.replace("\\", "/").replace("{", "(").replace("}", ")").replace("\n", " ")
         events.append(f"Dialogue: 0,{_ts(t)},{_ts(t + d)},Default,,0,0,0,,{clean}")
         t += d
     return events
 
 
+FPS = 30
+
+
+def _snap(seconds):
+    """Length rounded to whole video frames, so every clip and its audio are exactly equal."""
+    return max(1, round(seconds * FPS)) / FPS
+
+
+def _list_line(path):
+    """One line of an FFmpeg concat list: absolute path, quotes escaped."""
+    p = path.resolve().as_posix().replace("'", "'\\''")
+    return f"file '{p}'\n"
+
+
+def _fit_audio(wav, seconds, out):
+    """Pad/trim a voice file to exactly `seconds`, same format for every piece (44.1 kHz mono)."""
+    run(["ffmpeg", "-y", "-i", str(wav), "-af", "apad", "-t", f"{seconds:.4f}",
+         "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(out)])
+    return out
+
+
 def _still(png, seconds, out):
-    run(["ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-t", f"{seconds:.3f}", "-i", str(png),
-         "-vf", NORM, "-t", f"{seconds:.3f}"] + ENC + [str(out)])
+    n = round(seconds * FPS)
+    run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-t", f"{seconds + 0.5:.3f}",
+         "-i", str(png), "-vf", NORM, "-frames:v", str(n)] + ENC + [str(out)])
 
 
 def _step_clip(full, zoom, seconds, out):
     """Highlighted slide first, then a smooth zoom onto the focused part."""
     if zoom is None or seconds < 2.4:
         return _still(full, seconds, out)
+    n = round(seconds * FPS)
     a = min(max(seconds * 0.3, 1.0), 2.5)          # time on the full slide
-    b = seconds - a + XFADE
+    b = seconds - a + XFADE + 0.5                  # a little extra; output is cut to n frames
     for transition in ("zoomin", "fade"):
         try:
             run(["ffmpeg", "-y",
-                 "-loop", "1", "-framerate", "30", "-t", f"{a:.3f}", "-i", str(full),
-                 "-loop", "1", "-framerate", "30", "-t", f"{b:.3f}", "-i", str(zoom),
+                 "-loop", "1", "-framerate", str(FPS), "-t", f"{a:.3f}", "-i", str(full),
+                 "-loop", "1", "-framerate", str(FPS), "-t", f"{b:.3f}", "-i", str(zoom),
                  "-filter_complex",
                  f"[0:v]{NORM}[a];[1:v]{NORM}[b];"
                  f"[a][b]xfade=transition={transition}:duration={XFADE}:offset={a - XFADE:.3f}[v]",
-                 "-map", "[v]", "-t", f"{seconds:.3f}"] + ENC + [str(out)])
+                 "-map", "[v]", "-frames:v", str(n)] + ENC + [str(out)])
             return
         except RuntimeError as e:
             print(f"xfade {transition} failed: {str(e)[-300:]}")
@@ -82,39 +105,44 @@ def _step_clip(full, zoom, seconds, out):
 def make_video(title_png, frames, end_png, voices, segments, workdir, hook=None, hook_text=""):
     """Returns (final_path, chapters) where chapters = [(start_seconds, heading)].
     hook = (wav, seconds): spoken over the title screen, so the video starts talking at once."""
+    workdir.mkdir(parents=True, exist_ok=True)
     clips, audio, events, chapters = [], [], [], [(0.0, "Introduction")]
     k, t = 0, 0.0
 
-    def add_clip(builder, *args):
-        nonlocal k
-        out = workdir / f"clip_{k:04d}.mp4"
-        builder(*args, out)
-        clips.append(out.name)
+    def add_piece(builder, png_args, wav, seconds, text):
+        """One clip + its audio, both exactly the same (frame-snapped) length -> no drift."""
+        nonlocal k, t, events
+        secs = _snap(seconds)
+        clip = workdir / f"clip_{k:04d}.mp4"
+        builder(*png_args, secs, clip)
+        if wav is None:
+            piece_wav = silence(secs, workdir / f"aud_{k:04d}.wav")
+        else:
+            piece_wav = _fit_audio(wav, secs, workdir / f"aud_{k:04d}.wav")
+        clips.append(clip)
+        audio.append(piece_wav)
+        if text:
+            events += _subs(text, t, secs)
+        t += secs
         k += 1
 
     if hook:
         hook_wav, hook_secs = hook
-        add_clip(_still, title_png, hook_secs)
-        audio.append(hook_wav)
-        events += _subs(hook_text, 0.0, hook_secs)
-        t += hook_secs
+        add_piece(_still, (title_png,), hook_wav, hook_secs, hook_text)
     else:
-        add_clip(_still, title_png, TITLE_SECONDS)
-        audio.append(silence(TITLE_SECONDS, workdir / "sil_title.wav"))
-        t += TITLE_SECONDS
+        add_piece(_still, (title_png,), None, TITLE_SECONDS, "")
     for seg, seg_frames, seg_voices in zip(segments, frames, voices):
         chapters.append((t, seg["slide_heading"]))
         for step, (full, zoom), (wav, secs) in zip(seg["steps"], seg_frames, seg_voices):
-            add_clip(_step_clip, full, zoom, secs)
-            audio.append(wav)
-            events += _subs(step["say"], t, secs)
-            t += secs
-    add_clip(_still, end_png, END_SECONDS)
-    audio.append(silence(END_SECONDS, workdir / "sil_end.wav"))
+            add_piece(_step_clip, (full, zoom), wav, secs, step["say"])
+    add_piece(_still, (end_png,), None, END_SECONDS, "")
 
-    (workdir / "clips.txt").write_text("".join(f"file '{n}'\n" for n in clips), encoding="utf-8")
+    missing = [p for p in clips + audio if not p.exists()]
+    if missing:
+        raise RuntimeError(f"Missing media before joining: {[str(p) for p in missing[:5]]}")
+    (workdir / "clips.txt").write_text("".join(_list_line(c) for c in clips), encoding="utf-8")
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "clips.txt", "-c", "copy", "video.mp4"], cwd=workdir)
-    (workdir / "audio.txt").write_text("".join(f"file '{a.name}'\n" for a in audio), encoding="utf-8")
+    (workdir / "audio.txt").write_text("".join(_list_line(a) for a in audio), encoding="utf-8")
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "audio.txt", "-c", "copy", "audio.wav"], cwd=workdir)
     (workdir / "subs.ass").write_text(ASS_HEADER + "\n".join(events) + "\n", encoding="utf-8")
 
