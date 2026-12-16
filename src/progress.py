@@ -51,6 +51,8 @@ def current_unit(syl, prog):
         "next_subtopics": parts[p] if p < len(parts) else None,
         "next_lesson": nxt_lesson,
         "previous_summary": prog.get("last_summary") or "This is the very first class.",
+        # practice task only in the last part of a lesson
+        "practice_task": lesson.get("practice_task") if p == len(parts) else None,
     }
 
 

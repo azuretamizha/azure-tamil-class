@@ -32,8 +32,8 @@ def main():
     (OUT / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     voices = narrate(data["segments"], OUT / "audio")
-    title_png, slide_pngs, end_png = build_slides(unit, data, OUT / "slides")
-    final, chapters = make_video(title_png, slide_pngs, end_png, voices, data["segments"], OUT / "slides")
+    title_png, frames, end_png = build_slides(unit, data, OUT / "slides")
+    final, chapters = make_video(title_png, frames, end_png, voices, data["segments"], OUT / "slides")
 
     # Final safety gate
     ok, issue = code_checks(data)

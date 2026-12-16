@@ -1,203 +1,352 @@
-# Microsoft Azure Zero-to-Job Ready Complete Course in Tamil
+# Azure Tamizha – Zero to Cloud Engineer (Microsoft Azure in Tamil)
 
 
-**30 lessons, 51 videos** (about 11 days at 5 videos/day)
+**47 lessons, 64 videos** (about 13 days at 5 videos/day)
 
 
-## Module 1: Computer & Networking Basics for Cloud
+## Module 0: Welcome
 
-### Lesson 1: What is a Server and Operating System? / சர்வர் மற்றும் ஆப்பரேட்டிங் சிஸ்டம் என்றால் என்ன?  (1 part(s))
-- Introduction to regular laptops vs enterprise servers
-- What is an Operating System (OS)
-- Windows Server vs Linux OS basics
-- Why servers run 24/7 without monitors
-
-### Lesson 2: Understanding CPU, RAM, and Storage / CPU, RAM மற்றும் ஸ்டோரேஜ் புரிந்துகொள்ளுதல்  (1 part(s))
-- Role of CPU (Processor) in processing data
-- RAM (Memory) and why it matters for applications
-- Storage types: HDD, SSD, and block storage
-- How hardware sizing affects performance and cost
-
-### Lesson 3: IP Addresses, Subnets, and Gateways / IP முகவரிகள், சப்நெட்டுகள் மற்றும் கேட்வேக்கள்  (2 part(s))
-- What is an IP Address and why devices need one
-- Public IP vs Private IP addresses
-- What is a Gateway and routing traffic
-- Basic subnetting concepts explained simply
-
-### Lesson 4: DNS (Domain Name System) and Ports / DNS மற்றும் போர்ட்டுகள் (Ports)  (1 part(s))
-- How DNS works (translating google.com to an IP)
-- What are network ports and protocols
-- Common ports: Port 80 (HTTP), 443 (HTTPS), 22 (SSH), 3389 (RDP)
-- Basic troubleshooting of network connectivity
-
-### Lesson 5: Introduction to Virtualization / விர்ச்சுவலைசேஷன் (Virtualization) அறிமுகம்  (1 part(s))
-- What is virtualization and why it changed IT
-- Type 1 and Type 2 Hypervisors
-- What is a Virtual Machine (VM)
-- Benefits of virtualization: cost savings and flexibility
+### Lesson 1: Welcome: Course Roadmap and Cloud Careers / இந்த Course யாருக்கு? Cloud Engineer ஆக என்ன தேவை?  (1 part(s))
+- Who this course is for (no IT background needed)
+- What a Cloud Engineer does in a normal work day
+- Jobs and career paths in cloud
+- What you need: a laptop, internet and daily practice
+- How to follow this course: in order, practise, ask doubts in comments
 
 
-## Module 2: Cloud Computing Fundamentals
+## Module 1: Computer Basics from Zero
 
-### Lesson 6: What is Cloud Computing? / கிளவுட் கம்ப்யூட்டிங் என்றால் என்ன?  (1 part(s))
-- Definition of Cloud Computing (NIST model)
-- Traditional On-Premises IT challenges (CapEx vs OpEx)
-- Advantages of cloud: Agility, Elasticity, Economies of Scale
-- Real-world cloud examples (Gmail, Netflix, Google Drive)
+### Lesson 2: What is a Computer? Hardware vs Software / Computer-னா என்ன? Hardware vs Software  (1 part(s))
+- Input, process, output – the basic idea of a computer
+- Hardware with everyday examples
+- Software: system software vs application software
+- How hardware and software work together
 
-### Lesson 7: Cloud Service Models: IaaS, PaaS, and SaaS / கிளவுட் சர்வீஸ் மாதிரிகள்: IaaS, PaaS மற்றும் SaaS  (2 part(s))
-- Infrastructure as a Service (IaaS) explained with examples
-- Platform as a Service (PaaS) explained with examples
-- Software as a Service (SaaS) explained with examples
-- Analogy of building a house vs renting vs staying in a hotel
+### Lesson 3: CPU, RAM and Storage Made Simple / CPU, RAM, Storage – எளிமையா புரிஞ்சுக்கலாம்  (1 part(s))
+- CPU – the brain (the cook in a kitchen)
+- RAM – the working table
+- Storage – HDD vs SSD (the store room)
+- Why more CPU and RAM make apps faster
+- Units: KB, MB, GB, TB
 
-### Lesson 8: Cloud Deployment Models: Public, Private, and Hybrid / கிளவுட் வரிசைப்படுத்தல் மாதிரிகள்: Public, Private மற்றும் Hybrid  (1 part(s))
-- Public Cloud characteristics and providers
-- Private Cloud characteristics and use cases
-- Hybrid Cloud and Multi-Cloud architectures
-- Choosing the right deployment model for business needs
+### Lesson 4: Operating Systems: Windows vs Linux / Operating System – Windows, Linux என்ன வித்தியாசம்?  (1 part(s))
+- What an Operating System does
+- Windows, Linux and macOS
+- Desktop OS vs Server OS
+- Why most servers run Linux
 
-### Lesson 9: Shared Responsibility Model / பொறுப்பு பகிர்வு மாதிரி (Shared Responsibility Model)  (1 part(s))
-- What is the Shared Responsibility Model
-- What Microsoft handles (Datacenters, physical security)
-- What you handle (Data, access control, configuration)
-- How responsibility shifts across IaaS, PaaS, and SaaS
+### Lesson 5: Files, Folders and Applications / Files, Folders, Apps – ஒரு App எப்படி ஓடுது?  (1 part(s))
+- Files and folders
+- File extensions (.txt, .jpg, .exe)
+- Installing an application
+- What happens when you open an app (storage to RAM to CPU)
 
-### Lesson 10: Cloud Pricing and Economics / கிளவுட் விலை நிர்ணயம் மற்றும் பொருளாதாரம்  (1 part(s))
-- Capital Expenditure (CapEx) vs Operational Expenditure (OpEx)
-- Pay-as-you-go pricing model in Azure
-- Cost optimization principles in cloud
-- Estimating costs using cloud calculators
-
-
-## Module 3: Azure Fundamentals (AZ-900 Level)
-
-### Lesson 11: Introduction to Microsoft Azure and Global Infrastructure / Microsoft Azure மற்றும் அதன் உலகளாவிய உள்கட்டமைப்பு அறிமுகம்  (2 part(s))
-- What is Microsoft Azure and its market position
-- Azure Regions and how data residency works
-- Availability Zones (AZs) for high availability
-- Azure Region Pairs and disaster recovery
-
-### Lesson 12: Azure Management Hierarchy: Subscriptions and Management Groups / Azure மேலாண்மை அடுக்கு: சப்ஸ்கிரிப்ஷன்கள் மற்றும் மேலாண்மை குழுக்கள்  (1 part(s))
-- Management Groups overview
-- Azure Subscriptions (Free, Pay-As-You-Go, Enterprise)
-- Subscription limits and boundaries
-- Organizing cloud resources effectively
-
-### Lesson 13: Resource Groups and Azure Portal Basics / ரிசோர்ஸ் குழுக்கள் மற்றும் Azure போர்ட்டல் அடிப்படைகள்  (2 part(s))
-- What is an Azure Resource Group and naming conventions
-- Hands-on navigation of Azure Portal
-- Introduction to Azure Cloud Shell (Bash & PowerShell)
-- Azure CLI and ARM Templates / Bicep overview
-
-### Lesson 14: Identity Services: Microsoft Entra ID / அடையாள சேவைகள்: Microsoft Entra ID (Azure AD)  (2 part(s))
-- What is Microsoft Entra ID (formerly Azure AD)
-- Tenants, Users, and Groups creation
-- Guest users and external identities
-- Self-service password reset (SSPR)
-
-### Lesson 15: Security, Governance, and Compliance in Azure / பாதுகாப்பு, ஆளுகை மற்றும் இணக்கம் (Security, Governance & Compliance)  (2 part(s))
-- Authentication vs Authorization
-- Multi-Factor Authentication (MFA) and Conditional Access
-- Role-Based Access Control (RBAC) introduction
-- Azure Policy for enforcing compliance and guardrails
-- Microsoft Defender for Cloud and Microsoft Sentinel overview
-
-### Lesson 16: Cost Management and Azure Advisor / செலவு மேலாண்மை மற்றும் Azure Advisor  (1 part(s))
-- Azure Cost Management and Billing dashboard
-- Creating Budgets and Cost Alerts
-- Tagging resources for cost tracking
-- Azure Advisor recommendations (Security, Performance, Cost)
+### Lesson 6: Linux Basic Commands for Beginners / Linux Basic Commands – பயப்படாம கத்துக்கலாம்  (2 part(s))
+- Terminal and shell – what they are
+- Moving around: pwd, ls, cd
+- Working with files: mkdir, touch, cp, mv, rm, cat
+- sudo and installing software with apt
+- Checking the system: top, df, free
+- **Practice:** Open WSL on Windows (or any free online Linux terminal) and try pwd, ls, mkdir test, cd test, touch a.txt, ls.
 
 
-## Module 4: Core Azure Services in Depth
+## Module 2: Internet and Networking Basics
 
-### Lesson 17: Azure Virtual Machines (Compute) / Azure விர்ச்சுவல் மெஷின்கள் (கம்ப்யூட்)  (3 part(s))
-- What is an Azure Virtual Machine and VM sizes (Series)
-- Creating a Windows and Linux VM step-by-step
-- Attaching Managed Disks (OS and Data disks)
-- Connecting to VMs via RDP (Windows) and SSH (Linux)
-- VM Availability Sets and Update/Fault domains
+### Lesson 7: How Does the Internet Work? / Internet எப்படி வேலை செய்யுது?  (1 part(s))
+- Network vs Internet
+- Client and server
+- Browser, website and web server
+- What happens when you open a website (simple flow)
 
-### Lesson 18: Azure Storage Accounts / Azure ஸ்டோரேஜ் கணக்குகள்  (2 part(s))
-- Introduction to Azure Storage Accounts
-- Storage types: Blob Storage, Azure Files, Queues, Tables
-- Storage Redundancy: LRS, ZRS, GRS, RA-GRS
-- Blob Access Tiers: Hot, Cool, and Archive
-- Storage security: Access keys, SAS tokens, and public access
+### Lesson 8: What is a Server and a Data Center? / Server-னா என்ன? Data Center-னா என்ன?  (1 part(s))
+- Server vs a normal computer
+- Types of servers: web, database, file
+- Data center: power, cooling, security
+- Problems of running your own servers
 
-### Lesson 19: Azure Virtual Networks (VNet) / Azure விர்ச்சுவல் நெட்வொர்க்குகள் (VNet)  (2 part(s))
-- What is Azure Virtual Network (VNet)
-- Subnets and IP addressing inside Azure VNets
-- Network Security Groups (NSGs) - Inbound and Outbound rules
-- Connecting VNets using VNet Peering
-- Connecting on-prem to Azure using VPN Gateway
+### Lesson 9: IP Address Explained / IP Address – வீட்டு முகவரி மாதிரி  (1 part(s))
+- What an IP address is
+- IPv4 format (four numbers)
+- Public IP vs Private IP
+- How to see your own IP address
+- **Practice:** Run ipconfig on Windows (or ip a on Linux) and find your private IP address.
 
-### Lesson 20: Azure Load Balancer and Application Gateway / Azure Load Balancer மற்றும் Application Gateway  (2 part(s))
-- Why we need Load Balancing in the cloud
-- Azure Load Balancer (Layer 4 - TCP/UDP)
-- Azure Application Gateway (Layer 7 - HTTP/HTTPS, WAF)
-- Azure Content Delivery Network (CDN) basics
+### Lesson 10: DNS and Domain Names / DNS – Phone Contacts மாதிரி  (1 part(s))
+- What a domain name is
+- What DNS does
+- DNS lookup step by step
+- Using nslookup
+- **Practice:** Run nslookup google.com and see the IP address it returns.
 
-### Lesson 21: Azure App Service (PaaS Web Hosting) / Azure App Service (வெப் ஹோஸ்டிங்)  (2 part(s))
-- Introduction to Azure App Service (PaaS for Web Apps)
-- Understanding App Service Plans (Free, Basic, Standard, Premium)
-- Deploying a sample web application (Node.js, Python, or .NET)
-- Scaling App Service up (vertical) and out (horizontal)
+### Lesson 11: Ports and Protocols: HTTP, HTTPS, SSH, RDP / Ports & Protocols – HTTP, HTTPS, SSH, RDP  (1 part(s))
+- What a port is (door numbers in a building)
+- What a protocol is
+- Common ports: HTTP 80, HTTPS 443, SSH 22, RDP 3389
+- Why HTTPS matters
 
-### Lesson 22: Azure Databases: Azure SQL and Cosmos DB / Azure டேட்டாபேஸ்கள்: Azure SQL மற்றும் Cosmos DB  (2 part(s))
-- Relational vs Non-Relational databases in the cloud
-- Azure SQL Database (DTUs, vCores, Serverless)
-- Azure Cosmos DB (Globally distributed NoSQL database)
-- Connecting applications to Azure databases securely
-
-### Lesson 23: Monitoring, Backup, and Disaster Recovery / கண்காணிப்பு, பேக்கப் மற்றும் பேரிடர் மீட்பு  (2 part(s))
-- Azure Monitor, Metrics, and Activity Logs
-- Log Analytics workspaces and Kusto Query Language (KQL) basics
-- Azure Backup for VMs and data
-- Azure Site Recovery (ASR) for disaster recovery
+### Lesson 12: Router, Firewall and Subnet / Router, Firewall, Subnet – எளிமையா  (2 part(s))
+- Router and switch – what each does
+- Firewall: allow and deny rules
+- What a subnet is
+- CIDR basics (/24, /16)
+- Private IP ranges
 
 
-## Module 5: Administrator Practical Skills (AZ-104 Concepts)
+## Module 3: Virtualization and Cloud Concepts
 
-### Lesson 24: Advanced Identity and Access Management (RBAC & PIM) / மேம்பட்ட அடையாள மற்றும் அணுகல் மேலாண்மை (RBAC & PIM)  (2 part(s))
-- Built-in roles vs Custom RBAC roles in Azure
-- Granting permissions at subscription, resource group, and resource scopes
-- Privileged Identity Management (PIM) for just-in-time access
-- Auditing access and reviewing role assignments
+### Lesson 13: Virtualization / Virtualization – ஒரே Computer-ல பல Computer  (1 part(s))
+- The problem: one app per physical server
+- Hypervisor
+- Virtual Machine
+- Benefits of virtualization
 
-### Lesson 25: Governance: Azure Policies, Initiatives, and Locks / ஆளுகை: Azure Polices, Initiatives மற்றும் Locks  (2 part(s))
-- Writing and assigning Azure Policies (JSON structure basics)
-- Azure Initiatives (Policy sets)
-- Resource Locks (CanNotDelete vs ReadOnly)
-- Enforcing governance across multiple subscriptions
+### Lesson 14: What is Cloud Computing? / Cloud Computing-னா என்ன? (வாடகை வீடு vs சொந்த வீடு)  (1 part(s))
+- On-premises vs cloud
+- A simple definition of cloud computing
+- Cloud providers: Azure, AWS, Google Cloud
+- Cloud apps you already use every day
 
-### Lesson 26: Virtual Networking Operations (Peering, VPN, and DNS) / விர்ச்சுவல் நெட்வொர்க் செயல்பாடுகள் (Peering, VPN மற்றும் DNS)  (2 part(s))
-- VNet Peering troubleshooting and transitive routing
-- Site-to-Site and Point-to-Site VPN configurations
-- Azure Private DNS zones and custom domain mapping
-- Troubleshooting network connectivity using Connection Troubleshooter and Network Watcher
+### Lesson 15: Benefits of Cloud / Cloud-ன் நன்மைகள் – Scalability, High Availability, Pay-as-you-go  (1 part(s))
+- Scalability and elasticity
+- High availability and reliability
+- Pay-as-you-go
+- Global reach
+- Security and manageability
 
-### Lesson 27: Storage Administration and Security / ஸ்டோரேஜ் நிர்வாகம் மற்றும் பாதுகாப்பு  (2 part(s))
-- Configuring Storage Account firewalls and private endpoints
-- Using Azure Storage Explorer for data management
-- Implementing Blob Lifecycle Management rules (moving to cool/archive automatically)
-- Shared Access Signatures (SAS) and stored access policies
+### Lesson 16: IaaS, PaaS and SaaS / IaaS, PaaS, SaaS – Pizza Example-ல புரிஞ்சுக்கலாம்  (2 part(s))
+- IaaS with examples
+- PaaS with examples
+- SaaS with examples
+- Who manages what in each model
+- Choosing the right model
 
-### Lesson 28: Virtual Machine Administration and Automation / விர்ச்சுவல் மெஷின் நிர்வாகம் மற்றும் ஆட்டோமேஷன்  (2 part(s))
-- Custom Script Extensions and VM configuration management
-- Managing VM snapshots and creating custom VM images
-- Automating Azure tasks with PowerShell and Azure CLI
-- Introduction to Azure Automation Runbooks
+### Lesson 17: Public, Private and Hybrid Cloud / Public, Private, Hybrid Cloud – எது எப்போ?  (1 part(s))
+- Public cloud
+- Private cloud
+- Hybrid cloud
+- Multi-cloud
+- When to use which
 
-### Lesson 29: Backup, Recovery, and Update Management / பேக்கப், மீட்பு மற்றும் அப்டேட் மேலாண்மை  (2 part(s))
-- Recovery Services Vault vs Backup Vault configuration
-- Configuring backup policies and retention settings
-- Restoring files and full VMs from backups
-- Managing updates and patching for Azure VMs
+### Lesson 18: Shared Responsibility Model / Shared Responsibility – யாரு எதுக்கு பொறுப்பு?  (1 part(s))
+- The idea of shared responsibility
+- On-premises vs IaaS vs PaaS vs SaaS
+- What is always the customer's job (data, accounts, access)
+- Real examples
 
-### Lesson 30: Job-Ready Cloud Engineer Roadmap & Interview Prep / வேலைக்குத் தயாராகும் கிளவுட் இன்ஜினியர் வழிகாட்டி & நேர்காணல் தயாரிப்பு  (2 part(s))
-- Building an IT/Cloud resume with zero prior IT experience
-- Top 20 Azure Administrator interview questions and answers
-- Certification roadmap: AZ-900 -> AZ-104 -> DevOps/Architect
-- How to showcase hands-on projects on GitHub/LinkedIn
+### Lesson 19: CapEx vs OpEx and Cloud Pricing Basics / CapEx vs OpEx – Cloud Cost எப்படி கணக்கிடுறாங்க?  (1 part(s))
+- CapEx – buying up front
+- OpEx – paying as you use
+- Consumption-based pricing
+- What affects cloud cost
+- Basic ways to save money
+
+
+## Module 4: Getting Started with Azure
+
+### Lesson 20: Introduction to Microsoft Azure / Microsoft Azure அறிமுகம் – AWS, GCP-ஓட ஒப்பீடு  (1 part(s))
+- What Microsoft Azure is
+- Main service categories (compute, storage, networking, databases, identity)
+- Azure vs AWS vs Google Cloud
+- Azure jobs in the market
+
+### Lesson 21: Create Your Free Azure Account Safely / Azure Free Account Create பண்றது எப்படி? (Safe-ஆ)  (1 part(s))
+- What the free account offers (check the official page for current details)
+- Sign-up steps
+- Why card verification is asked
+- Staying safe: budgets, alerts and deleting unused resources
+- **Practice:** Create your free Azure account and set a small monthly budget with an email alert in Cost Management.
+
+### Lesson 22: Azure Portal Tour / Azure Portal Tour – எங்க என்ன இருக்கு?  (1 part(s))
+- Signing in to the portal
+- Home page, search bar and menu
+- All resources and dashboards
+- Cloud Shell button and settings
+- **Practice:** Sign in to portal.azure.com, search for 'Resource groups' and pin it to your dashboard.
+
+### Lesson 23: Regions and Availability Zones / Regions & Availability Zones – Azure உலகம் முழுக்க  (1 part(s))
+- What a region is
+- Region pairs
+- Availability Zones
+- Choosing a region: distance, rules, cost
+
+### Lesson 24: Azure Hierarchy: Management Groups, Subscriptions, Resource Groups / Management Group, Subscription, Resource Group – Azure அமைப்பு  (2 part(s))
+- Resource
+- Resource Group
+- Subscription
+- Management Group
+- Organizing a company with this hierarchy
+- **Practice:** Create a resource group named rg-practice in a region near you.
+
+### Lesson 25: Azure Resource Manager, Tags and Cloud Shell / Resource Manager, Tags, Cloud Shell – முதல் Command  (1 part(s))
+- Azure Resource Manager (ARM) – what it does
+- Tags for organizing resources
+- Cloud Shell: Bash and PowerShell
+- A first Azure CLI command: az group list
+- **Practice:** Open Cloud Shell, run az group list, then add a tag env=practice to your resource group.
+
+
+## Module 5: Compute
+
+### Lesson 26: Azure Virtual Machines – Concept / Azure Virtual Machine – Concept புரிஞ்சுக்கலாம்  (1 part(s))
+- What an Azure VM is
+- When to use a VM
+- Parts of a VM: disk, network card, IP, NSG
+- What decides VM cost (size, OS, running hours)
+
+### Lesson 27: Create a VM and Connect with SSH and RDP / VM Create பண்ணி SSH / RDP-ல Connect பண்ணலாம்  (2 part(s))
+- Portal steps to create a Linux VM
+- What changes for a Windows VM
+- Connecting with SSH
+- Connecting with RDP
+- Stop (deallocate) and delete to save money
+- **Practice:** Create a small Linux VM, connect with SSH, run pwd and ls, then delete the VM.
+
+### Lesson 28: VM Sizes, Disks, Availability Sets and Scale Sets / VM Sizes, Disks, Availability Sets, Scale Sets  (2 part(s))
+- VM size families
+- Managed disk types
+- Availability Sets
+- Availability Zones for VMs
+- Virtual Machine Scale Sets
+
+### Lesson 29: Azure App Service / Azure App Service – Server இல்லாம Website  (2 part(s))
+- PaaS web hosting idea
+- App Service plan
+- Creating and deploying a simple web app
+- Scaling and custom domain basics
+- **Practice:** Create a web app on the free tier of App Service and open its default URL.
+
+### Lesson 30: Containers and Azure Functions – Introduction / Containers & Azure Functions – ஒரு அறிமுகம்  (1 part(s))
+- What a container is (vs a VM)
+- Docker – the basic idea
+- Azure Container Instances and AKS – overview
+- Serverless and Azure Functions
+
+
+## Module 6: Storage and Databases
+
+### Lesson 31: Azure Storage Account / Azure Storage Account – Blob, Files, Queue, Table  (2 part(s))
+- What a storage account is
+- Blob storage
+- Azure Files
+- Queue and Table storage
+- Uploading a file
+- **Practice:** Create a storage account, make a blob container and upload one image.
+
+### Lesson 32: Storage Redundancy and Access Tiers / Storage Redundancy & Access Tiers – Data பத்திரம்  (1 part(s))
+- LRS
+- ZRS
+- GRS and GZRS
+- Hot, Cool, Cold and Archive tiers
+
+### Lesson 33: Azure SQL Database and Cosmos DB / Azure SQL & Cosmos DB – Database அறிமுகம்  (2 part(s))
+- What a database is (tables, rows)
+- Relational vs NoSQL
+- Azure SQL Database
+- Azure Cosmos DB
+- Choosing between them
+
+
+## Module 7: Azure Networking
+
+### Lesson 34: Virtual Network and Subnets / Virtual Network & Subnets – Azure-ல உங்க Network  (2 part(s))
+- What a Virtual Network (VNet) is
+- Address space
+- Subnets
+- Private communication between resources
+- Public IP addresses
+- **Practice:** Create a VNet 10.0.0.0/16 with two subnets: web (10.0.1.0/24) and db (10.0.2.0/24).
+
+### Lesson 35: Network Security Groups / NSG – உங்க Network-க்கு Security Guard  (1 part(s))
+- What an NSG does
+- Inbound and outbound rules
+- Rule priority
+- Attaching an NSG to a subnet or network card
+- **Practice:** Add an NSG rule that allows SSH (port 22) only from your own public IP.
+
+### Lesson 36: Load Balancer vs Application Gateway / Load Balancer vs Application Gateway – எது எப்போ?  (2 part(s))
+- Why we need load balancing
+- Azure Load Balancer (layer 4)
+- Application Gateway (layer 7) and WAF
+- Comparing them with examples
+
+### Lesson 37: VNet Peering, VPN Gateway and Azure DNS / VNet Peering, VPN Gateway, Azure DNS  (2 part(s))
+- VNet peering
+- VPN Gateway: site-to-site and point-to-site
+- ExpressRoute – overview
+- Azure DNS and Private DNS
+
+
+## Module 8: Identity, Security and Governance
+
+### Lesson 38: Microsoft Entra ID / Microsoft Entra ID (பழைய பெயர் Azure AD) – Users & Groups  (2 part(s))
+- What identity means in the cloud
+- Microsoft Entra ID (formerly Azure Active Directory)
+- Users and groups
+- Tenants vs subscriptions
+- **Practice:** Create a test user and a group in Microsoft Entra ID and add the user to the group.
+
+### Lesson 39: Authentication, Authorization and MFA / Authentication vs Authorization, MFA – Login பாதுகாப்பு  (1 part(s))
+- Authentication vs authorization
+- Multi-factor authentication (MFA)
+- Conditional Access – the idea
+- Single Sign-On (SSO)
+
+### Lesson 40: Role-Based Access Control (RBAC) / RBAC – யாருக்கு என்ன Access?  (2 part(s))
+- Security principal, role and scope
+- Built-in roles: Owner, Contributor, Reader
+- Assigning roles at different scopes
+- Least privilege
+- **Practice:** Give your test user the Reader role on rg-practice and check what they can see.
+
+### Lesson 41: Azure Policy and Resource Locks / Azure Policy & Locks – Rules போடலாம்  (1 part(s))
+- Azure Policy
+- Initiatives
+- Resource locks: Delete and ReadOnly
+- Using tags for governance
+- **Practice:** Add a Delete lock on rg-practice and try deleting it to see the lock work.
+
+### Lesson 42: Key Vault and Defender for Cloud / Key Vault & Defender for Cloud – Secrets பாதுகாப்பு  (1 part(s))
+- Secrets, keys and certificates
+- Azure Key Vault
+- Microsoft Defender for Cloud and secure score
+- Security best practices for beginners
+
+
+## Module 9: Cost, Monitoring and Backup
+
+### Lesson 43: Cost Management, Pricing Calculator and Budgets / Cost Management, Pricing Calculator, Budgets – Bill Control  (1 part(s))
+- Azure Pricing Calculator
+- Total cost of ownership – the idea
+- Cost analysis in Cost Management
+- Budgets and alerts
+- Azure Advisor cost recommendations
+- **Practice:** Use the Pricing Calculator to estimate one small Linux VM running all month.
+
+### Lesson 44: Azure Monitor and Alerts / Azure Monitor & Alerts – பிரச்சனை வரும் முன்னாடியே தெரியும்  (2 part(s))
+- Metrics vs logs
+- Azure Monitor
+- Log Analytics workspace
+- Alerts and action groups
+
+### Lesson 45: Azure Backup and Site Recovery / Azure Backup & Site Recovery – Data தொலையாம  (2 part(s))
+- Why backup matters
+- Recovery Services vault
+- Backing up a VM
+- Azure Site Recovery – disaster recovery idea
+- RPO and RTO
+
+
+## Module 10: Career
+
+### Lesson 46: AZ-900 Exam Guide / AZ-900 Exam – எப்படி Prepare பண்ணலாம்?  (1 part(s))
+- What the AZ-900 certification is
+- Main exam areas (check the official study guide)
+- Free preparation with Microsoft Learn
+- Exam-day tips
+
+### Lesson 47: AZ-104 Roadmap, Projects, Resume and Interviews / AZ-104 Roadmap, Projects, Resume, Interview – அடுத்த Step  (2 part(s))
+- What AZ-104 covers
+- Hands-on project ideas for your portfolio
+- Resume and LinkedIn tips
+- Common interview questions
+- Your next steps after this course

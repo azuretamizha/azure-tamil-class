@@ -1,29 +1,95 @@
-"""Male Tamil voice, one audio file per slide."""
+"""Tamil voice for every spoken step. Engine: edge (edge-tts) or gemini (Gemini TTS).
+Fallback order: chosen engine -> edge-tts male -> gTTS (last resort)."""
 import asyncio
+import time
+import wave
 
 import edge_tts
 from gtts import gTTS
 
-from config import TTS_RATE, TTS_VOICE
+from config import (GEMINI_TTS_MODEL, GEMINI_TTS_VOICE, TTS_ENGINE, TTS_RATE, TTS_STYLE,
+                    TTS_VOICE, env)
 from utils import duration, run
 
-PAUSE = 0.6  # seconds of silence after each slide, like a teacher pausing
+PAUSE = 0.35  # silence after each step, like a teacher breathing between sentences
+_tts_model = None
 
 
-async def _edge(text, path):
-    await edge_tts.Communicate(text, TTS_VOICE, rate=TTS_RATE).save(str(path))
+# ---------- edge-tts ----------
+async def _edge_async(text, path, voice, rate):
+    await edge_tts.Communicate(text, voice, rate=rate).save(str(path))
 
 
-def _synth(text, mp3):
+def edge(text, path, voice=TTS_VOICE, rate=TTS_RATE):
     for attempt in range(3):
         try:
-            asyncio.run(_edge(text, mp3))
-            if mp3.exists() and mp3.stat().st_size > 0:
-                return
+            asyncio.run(_edge_async(text, path, voice, rate))
+            if path.exists() and path.stat().st_size > 0:
+                return path
         except Exception as e:
             print(f"edge-tts attempt {attempt + 1} failed: {e}")
-    print("edge-tts failed; using gTTS backup (female voice)")
-    gTTS(text=text, lang="ta").save(str(mp3))
+            time.sleep(3)
+    raise RuntimeError("edge-tts failed")
+
+
+# ---------- Gemini TTS ----------
+def gemini_tts_models():
+    from google import genai
+    client = genai.Client(api_key=env("GEMINI_API_KEY", required=True))
+    return [m.name.replace("models/", "") for m in client.models.list() if "tts" in m.name.lower()]
+
+
+def gemini(text, path, voice=GEMINI_TTS_VOICE, model=None, style=TTS_STYLE):
+    """Writes a 24 kHz mono WAV. Raises on failure."""
+    global _tts_model
+    from google import genai
+    from google.genai import types
+    if model is None:
+        if _tts_model is None:
+            _tts_model = GEMINI_TTS_MODEL or (gemini_tts_models() or [None])[0]
+            if not _tts_model:
+                raise RuntimeError("No Gemini TTS model available for this key")
+            print(f"Gemini TTS model: {_tts_model}")
+        model = _tts_model
+    client = genai.Client(api_key=env("GEMINI_API_KEY", required=True))
+    last = None
+    for attempt in range(4):
+        try:
+            resp = client.models.generate_content(
+                model=model, contents=style + text,
+                config=types.GenerateContentConfig(
+                    response_modalities=["AUDIO"],
+                    speech_config=types.SpeechConfig(voice_config=types.VoiceConfig(
+                        prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice)))))
+            pcm = resp.candidates[0].content.parts[0].inline_data.data
+            with wave.open(str(path), "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(24000)
+                w.writeframes(pcm)
+            return path
+        except Exception as e:
+            last = e
+            wait = 40 if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e) else 8
+            print(f"Gemini TTS attempt {attempt + 1} failed: {e} (waiting {wait}s)")
+            time.sleep(wait)
+    raise RuntimeError(f"Gemini TTS failed: {last}")
+
+
+# ---------- pipeline ----------
+def _synth(text, raw_base):
+    if TTS_ENGINE == "gemini":
+        try:
+            return gemini(text, raw_base.with_suffix(".gem.wav"))
+        except Exception as e:
+            print(f"Gemini TTS unavailable ({e}); using edge-tts male voice")
+    try:
+        return edge(text, raw_base.with_suffix(".mp3"))
+    except Exception as e:
+        print(f"edge-tts failed ({e}); using gTTS backup (female voice)")
+        p = raw_base.with_suffix(".gtts.mp3")
+        gTTS(text=text, lang="ta").save(str(p))
+        return p
 
 
 def silence(seconds, wav):
@@ -32,13 +98,16 @@ def silence(seconds, wav):
 
 
 def narrate(segments, workdir):
-    """Returns list of (wav_path, seconds), one per segment."""
+    """Returns voices[seg][step] = (wav_path, seconds)."""
     workdir.mkdir(parents=True, exist_ok=True)
-    out = []
+    voices = []
     for i, seg in enumerate(segments, 1):
-        mp3, wav = workdir / f"voice_{i:03d}.mp3", workdir / f"voice_{i:03d}.wav"
-        _synth(seg["narration"], mp3)
-        run(["ffmpeg", "-y", "-i", str(mp3), "-af", f"apad=pad_dur={PAUSE}",
-             "-ar", "44100", "-ac", "1", str(wav)])
-        out.append((wav, duration(wav)))
-    return out
+        seg_voices = []
+        for j, step in enumerate(seg["steps"], 1):
+            raw = _synth(step["say"], workdir / f"v{i:03d}_{j:02d}")
+            wav = workdir / f"v{i:03d}_{j:02d}.wav"
+            run(["ffmpeg", "-y", "-i", str(raw), "-af", f"apad=pad_dur={PAUSE}",
+                 "-ar", "44100", "-ac", "1", str(wav)])
+            seg_voices.append((wav, duration(wav)))
+        voices.append(seg_voices)
+    return voices

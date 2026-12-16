@@ -1,528 +1,231 @@
 {
-  "course_title": "Microsoft Azure Zero-to-Job Ready Complete Course in Tamil",
+  "course_title": "Azure Tamizha – Zero to Cloud Engineer (Microsoft Azure in Tamil)",
   "modules": [
-    {
-      "module_no": 1,
-      "title": "Computer & Networking Basics for Cloud",
-      "lessons": [
-        {
-          "lesson_no": 1,
-          "title_en": "What is a Server and Operating System?",
-          "title_ta": "சர்வர் மற்றும் ஆப்பரேட்டிங் சிஸ்டம் என்றால் என்ன?",
-          "objectives": [
-            "Understand physical vs. virtual computers",
-            "Learn what a server is in IT context",
-            "Understand Windows and Linux OS roles"
-          ],
-          "subtopics": [
-            "Introduction to regular laptops vs enterprise servers",
-            "What is an Operating System (OS)",
-            "Windows Server vs Linux OS basics",
-            "Why servers run 24/7 without monitors"
-          ],
-          "parts": 1
-        },
-        {
-          "lesson_no": 2,
-          "title_en": "Understanding CPU, RAM, and Storage",
-          "title_ta": "CPU, RAM மற்றும் ஸ்டோரேஜ் புரிந்துகொள்ளுதல்",
-          "objectives": [
-            "Define compute power",
-            "Understand memory allocation",
-            "Learn SSD, HDD, and cloud disk types"
-          ],
-          "subtopics": [
-            "Role of CPU (Processor) in processing data",
-            "RAM (Memory) and why it matters for applications",
-            "Storage types: HDD, SSD, and block storage",
-            "How hardware sizing affects performance and cost"
-          ],
-          "parts": 1
-        },
-        {
-          "lesson_no": 3,
-          "title_en": "IP Addresses, Subnets, and Gateways",
-          "title_ta": "IP முகவரிகள், சப்நெட்டுகள் மற்றும் கேட்வேக்கள்",
-          "objectives": [
-            "Understand how computers talk to each other over networks",
-            "Learn IPv4 addressing basics",
-            "Understand private vs public IP addresses"
-          ],
-          "subtopics": [
-            "What is an IP Address and why devices need one",
-            "Public IP vs Private IP addresses",
-            "What is a Gateway and routing traffic",
-            "Basic subnetting concepts explained simply"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 4,
-          "title_en": "DNS (Domain Name System) and Ports",
-          "title_ta": "DNS மற்றும் போர்ட்டுகள் (Ports)",
-          "objectives": [
-            "Understand how website names translate to IPs",
-            "Learn common network ports like HTTP, HTTPS, and SSH"
-          ],
-          "subtopics": [
-            "How DNS works (translating google.com to an IP)",
-            "What are network ports and protocols",
-            "Common ports: Port 80 (HTTP), 443 (HTTPS), 22 (SSH), 3389 (RDP)",
-            "Basic troubleshooting of network connectivity"
-          ],
-          "parts": 1
-        },
-        {
-          "lesson_no": 5,
-          "title_en": "Introduction to Virtualization",
-          "title_ta": "விர்ச்சுவலைசேஷன் (Virtualization) அறிமுகம்",
-          "objectives": [
-            "Understand hypervisors",
-            "Learn how multiple virtual machines run on one physical server"
-          ],
-          "subtopics": [
-            "What is virtualization and why it changed IT",
-            "Type 1 and Type 2 Hypervisors",
-            "What is a Virtual Machine (VM)",
-            "Benefits of virtualization: cost savings and flexibility"
-          ],
-          "parts": 1
-        }
-      ]
-    },
-    {
-      "module_no": 2,
-      "title": "Cloud Computing Fundamentals",
-      "lessons": [
-        {
-          "lesson_no": 6,
-          "title_en": "What is Cloud Computing?",
-          "title_ta": "கிளவுட் கம்ப்யூட்டிங் என்றால் என்ன?",
-          "objectives": [
-            "Define cloud computing",
-            "Compare traditional on-premises IT with cloud IT"
-          ],
-          "subtopics": [
-            "Definition of Cloud Computing (NIST model)",
-            "Traditional On-Premises IT challenges (CapEx vs OpEx)",
-            "Advantages of cloud: Agility, Elasticity, Economies of Scale",
-            "Real-world cloud examples (Gmail, Netflix, Google Drive)"
-          ],
-          "parts": 1
-        },
-        {
-          "lesson_no": 7,
-          "title_en": "Cloud Service Models: IaaS, PaaS, and SaaS",
-          "title_ta": "கிளவுட் சர்வீஸ் மாதிரிகள்: IaaS, PaaS மற்றும் SaaS",
-          "objectives": [
-            "Understand Infrastructure as a Service",
-            "Understand Platform as a Service",
-            "Understand Software as a Service"
-          ],
-          "subtopics": [
-            "Infrastructure as a Service (IaaS) explained with examples",
-            "Platform as a Service (PaaS) explained with examples",
-            "Software as a Service (SaaS) explained with examples",
-            "Analogy of building a house vs renting vs staying in a hotel"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 8,
-          "title_en": "Cloud Deployment Models: Public, Private, and Hybrid",
-          "title_ta": "கிளவுட் வரிசைப்படுத்தல் மாதிரிகள்: Public, Private மற்றும் Hybrid",
-          "objectives": [
-            "Differentiate public, private, and hybrid clouds",
-            "Learn when to use multi-cloud strategies"
-          ],
-          "subtopics": [
-            "Public Cloud characteristics and providers",
-            "Private Cloud characteristics and use cases",
-            "Hybrid Cloud and Multi-Cloud architectures",
-            "Choosing the right deployment model for business needs"
-          ],
-          "parts": 1
-        },
-        {
-          "lesson_no": 9,
-          "title_en": "Shared Responsibility Model",
-          "title_ta": "பொறுப்பு பகிர்வு மாதிரி (Shared Responsibility Model)",
-          "objectives": [
-            "Understand security and management division between cloud provider and customer",
-            "Identify customer responsibilities across IaaS, PaaS, and SaaS"
-          ],
-          "subtopics": [
-            "What is the Shared Responsibility Model",
-            "What Microsoft handles (Datacenters, physical security)",
-            "What you handle (Data, access control, configuration)",
-            "How responsibility shifts across IaaS, PaaS, and SaaS"
-          ],
-          "parts": 1
-        },
-        {
-          "lesson_no": 10,
-          "title_en": "Cloud Pricing and Economics",
-          "title_ta": "கிளவுட் விலை நிர்ணயம் மற்றும் பொருளாதாரம்",
-          "objectives": [
-            "Learn Capex vs Opex financial models",
-            "Understand consumption-based pricing"
-          ],
-          "subtopics": [
-            "Capital Expenditure (CapEx) vs Operational Expenditure (OpEx)",
-            "Pay-as-you-go pricing model in Azure",
-            "Cost optimization principles in cloud",
-            "Estimating costs using cloud calculators"
-          ],
-          "parts": 1
-        }
-      ]
-    },
-    {
-      "module_no": 3,
-      "title": "Azure Fundamentals (AZ-900 Level)",
-      "lessons": [
-        {
-          "lesson_no": 11,
-          "title_en": "Introduction to Microsoft Azure and Global Infrastructure",
-          "title_ta": "Microsoft Azure மற்றும் அதன் உலகளாவிய உள்கட்டமைப்பு அறிமுகம்",
-          "objectives": [
-            "Understand Azure global footprint",
-            "Learn Regions, Region Pairs, and Availability Zones"
-          ],
-          "subtopics": [
-            "What is Microsoft Azure and its market position",
-            "Azure Regions and how data residency works",
-            "Availability Zones (AZs) for high availability",
-            "Azure Region Pairs and disaster recovery"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 12,
-          "title_en": "Azure Management Hierarchy: Subscriptions and Management Groups",
-          "title_ta": "Azure மேலாண்மை அடுக்கு: சப்ஸ்கிரிப்ஷன்கள் மற்றும் மேலாண்மை குழுக்கள்",
-          "objectives": [
-            "Understand management scope hierarchy",
-            "Learn how billing and governance cascade down"
-          ],
-          "subtopics": [
-            "Management Groups overview",
-            "Azure Subscriptions (Free, Pay-As-You-Go, Enterprise)",
-            "Subscription limits and boundaries",
-            "Organizing cloud resources effectively"
-          ],
-          "parts": 1
-        },
-        {
-          "lesson_no": 13,
-          "title_en": "Resource Groups and Azure Portal Basics",
-          "title_ta": "ரிசோர்ஸ் குழுக்கள் மற்றும் Azure போர்ட்டல் அடிப்படைகள்",
-          "objectives": [
-            "Learn what an Azure Resource Group is",
-            "Navigate the Azure Portal dashboard",
-            "Use Azure CLI and Cloud Shell basics"
-          ],
-          "subtopics": [
-            "What is an Azure Resource Group and naming conventions",
-            "Hands-on navigation of Azure Portal",
-            "Introduction to Azure Cloud Shell (Bash & PowerShell)",
-            "Azure CLI and ARM Templates / Bicep overview"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 14,
-          "title_en": "Identity Services: Microsoft Entra ID",
-          "title_ta": "அடையாள சேவைகள்: Microsoft Entra ID (Azure AD)",
-          "objectives": [
-            "Understand cloud identity concepts",
-            "Learn Microsoft Entra ID tenants, users, and groups"
-          ],
-          "subtopics": [
-            "What is Microsoft Entra ID (formerly Azure AD)",
-            "Tenants, Users, and Groups creation",
-            "Guest users and external identities",
-            "Self-service password reset (SSPR)"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 15,
-          "title_en": "Security, Governance, and Compliance in Azure",
-          "title_ta": "பாதுகாப்பு, ஆளுகை மற்றும் இணக்கம் (Security, Governance & Compliance)",
-          "objectives": [
-            "Learn Multi-Factor Authentication (MFA) and Conditional Access",
-            "Understand Azure Policy and RBAC basics",
-            "Explore Microsoft Defender for Cloud"
-          ],
-          "subtopics": [
-            "Authentication vs Authorization",
-            "Multi-Factor Authentication (MFA) and Conditional Access",
-            "Role-Based Access Control (RBAC) introduction",
-            "Azure Policy for enforcing compliance and guardrails",
-            "Microsoft Defender for Cloud and Microsoft Sentinel overview"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 16,
-          "title_en": "Cost Management and Azure Advisor",
-          "title_ta": "செலவு மேலாண்மை மற்றும் Azure Advisor",
-          "objectives": [
-            "Use Azure Cost Management tools",
-            "Set up budgets and alerts",
-            "Use Azure Advisor for recommendations"
-          ],
-          "subtopics": [
-            "Azure Cost Management and Billing dashboard",
-            "Creating Budgets and Cost Alerts",
-            "Tagging resources for cost tracking",
-            "Azure Advisor recommendations (Security, Performance, Cost)"
-          ],
-          "parts": 1
-        }
-      ]
-    },
-    {
-      "module_no": 4,
-      "title": "Core Azure Services in Depth",
-      "lessons": [
-        {
-          "lesson_no": 17,
-          "title_en": "Azure Virtual Machines (Compute)",
-          "title_ta": "Azure விர்ச்சுவல் மெஷின்கள் (கம்ப்யூட்)",
-          "objectives": [
-            "Create and configure a Windows/Linux Virtual Machine",
-            "Understand VM sizes, disks, and networking attachments"
-          ],
-          "subtopics": [
-            "What is an Azure Virtual Machine and VM sizes (Series)",
-            "Creating a Windows and Linux VM step-by-step",
-            "Attaching Managed Disks (OS and Data disks)",
-            "Connecting to VMs via RDP (Windows) and SSH (Linux)",
-            "VM Availability Sets and Update/Fault domains"
-          ],
-          "parts": 3
-        },
-        {
-          "lesson_no": 18,
-          "title_en": "Azure Storage Accounts",
-          "title_ta": "Azure ஸ்டோரேஜ் கணக்குகள்",
-          "objectives": [
-            "Understand Azure Storage types (Blob, File, Queue, Table)",
-            "Configure storage redundancy (LRS, GRS, ZRS)",
-            "Manage blob storage tiers (Hot, Cool, Archive)"
-          ],
-          "subtopics": [
-            "Introduction to Azure Storage Accounts",
-            "Storage types: Blob Storage, Azure Files, Queues, Tables",
-            "Storage Redundancy: LRS, ZRS, GRS, RA-GRS",
-            "Blob Access Tiers: Hot, Cool, and Archive",
-            "Storage security: Access keys, SAS tokens, and public access"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 19,
-          "title_en": "Azure Virtual Networks (VNet)",
-          "title_ta": "Azure விர்ச்சுவல் நெட்வொர்க்குகள் (VNet)",
-          "objectives": [
-            "Design an Azure Virtual Network",
-            "Configure subnets, Network Security Groups (NSGs), and Public IPs"
-          ],
-          "subtopics": [
-            "What is Azure Virtual Network (VNet)",
-            "Subnets and IP addressing inside Azure VNets",
-            "Network Security Groups (NSGs) - Inbound and Outbound rules",
-            "Connecting VNets using VNet Peering",
-            "Connecting on-prem to Azure using VPN Gateway"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 20,
-          "title_en": "Azure Load Balancer and Application Gateway",
-          "title_ta": "Azure Load Balancer மற்றும் Application Gateway",
-          "objectives": [
-            "Distribute incoming network traffic across VMs",
-            "Understand Layer 4 vs Layer 7 load balancing"
-          ],
-          "subtopics": [
-            "Why we need Load Balancing in the cloud",
-            "Azure Load Balancer (Layer 4 - TCP/UDP)",
-            "Azure Application Gateway (Layer 7 - HTTP/HTTPS, WAF)",
-            "Azure Content Delivery Network (CDN) basics"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 21,
-          "title_en": "Azure App Service (PaaS Web Hosting)",
-          "title_ta": "Azure App Service (வெப் ஹோஸ்டிங்)",
-          "objectives": [
-            "Deploy web apps without managing servers using App Service",
-            "Understand App Service Plans"
-          ],
-          "subtopics": [
-            "Introduction to Azure App Service (PaaS for Web Apps)",
-            "Understanding App Service Plans (Free, Basic, Standard, Premium)",
-            "Deploying a sample web application (Node.js, Python, or .NET)",
-            "Scaling App Service up (vertical) and out (horizontal)"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 22,
-          "title_en": "Azure Databases: Azure SQL and Cosmos DB",
-          "title_ta": "Azure டேட்டாபேஸ்கள்: Azure SQL மற்றும் Cosmos DB",
-          "objectives": [
-            "Deploy and manage relational databases with Azure SQL",
-            "Understand NoSQL databases with Azure Cosmos DB"
-          ],
-          "subtopics": [
-            "Relational vs Non-Relational databases in the cloud",
-            "Azure SQL Database (DTUs, vCores, Serverless)",
-            "Azure Cosmos DB (Globally distributed NoSQL database)",
-            "Connecting applications to Azure databases securely"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 23,
-          "title_en": "Monitoring, Backup, and Disaster Recovery",
-          "title_ta": "கண்காணிப்பு, பேக்கப் மற்றும் பேரிடர் மீட்பு",
-          "objectives": [
-            "Monitor health and logs using Azure Monitor and Log Analytics",
-            "Configure Azure Backup and Azure Site Recovery"
-          ],
-          "subtopics": [
-            "Azure Monitor, Metrics, and Activity Logs",
-            "Log Analytics workspaces and Kusto Query Language (KQL) basics",
-            "Azure Backup for VMs and data",
-            "Azure Site Recovery (ASR) for disaster recovery"
-          ],
-          "parts": 2
-        }
-      ]
-    },
-    {
-      "module_no": 5,
-      "title": "Administrator Practical Skills (AZ-104 Concepts)",
-      "lessons": [
-        {
-          "lesson_no": 24,
-          "title_en": "Advanced Identity and Access Management (RBAC & PIM)",
-          "title_ta": "மேம்பட்ட அடையாள மற்றும் அணுகல் மேலாண்மை (RBAC & PIM)",
-          "objectives": [
-            "Assign custom roles using RBAC",
-            "Understand Privileged Identity Management (PIM)"
-          ],
-          "subtopics": [
-            "Built-in roles vs Custom RBAC roles in Azure",
-            "Granting permissions at subscription, resource group, and resource scopes",
-            "Privileged Identity Management (PIM) for just-in-time access",
-            "Auditing access and reviewing role assignments"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 25,
-          "title_en": "Governance: Azure Policies, Initiatives, and Locks",
-          "title_ta": "ஆளுகை: Azure Polices, Initiatives மற்றும் Locks",
-          "objectives": [
-            "Create and assign custom Azure policies",
-            "Use resource locks to prevent accidental deletion"
-          ],
-          "subtopics": [
-            "Writing and assigning Azure Policies (JSON structure basics)",
-            "Azure Initiatives (Policy sets)",
-            "Resource Locks (CanNotDelete vs ReadOnly)",
-            "Enforcing governance across multiple subscriptions"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 26,
-          "title_en": "Virtual Networking Operations (Peering, VPN, and DNS)",
-          "title_ta": "விர்ச்சுவல் நெட்வொர்க் செயல்பாடுகள் (Peering, VPN மற்றும் DNS)",
-          "objectives": [
-            "Configure complex VNet topologies",
-            "Set up Azure Private DNS zones"
-          ],
-          "subtopics": [
-            "VNet Peering troubleshooting and transitive routing",
-            "Site-to-Site and Point-to-Site VPN configurations",
-            "Azure Private DNS zones and custom domain mapping",
-            "Troubleshooting network connectivity using Connection Troubleshooter and Network Watcher"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 27,
-          "title_en": "Storage Administration and Security",
-          "title_ta": "ஸ்டோரேஜ் நிர்வாகம் மற்றும் பாதுகாப்பு",
-          "objectives": [
-            "Manage Storage Account firewalls and virtual networks",
-            "Use Azure Storage Explorer and lifecycle management"
-          ],
-          "subtopics": [
-            "Configuring Storage Account firewalls and private endpoints",
-            "Using Azure Storage Explorer for data management",
-            "Implementing Blob Lifecycle Management rules (moving to cool/archive automatically)",
-            "Shared Access Signatures (SAS) and stored access policies"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 28,
-          "title_en": "Virtual Machine Administration and Automation",
-          "title_ta": "விர்ச்சுவல் மெஷின் நிர்வாகம் மற்றும் ஆட்டோமேஷன்",
-          "objectives": [
-            "Manage VM extensions and custom scripts",
-            "Automate tasks using PowerShell and Azure CLI scripts"
-          ],
-          "subtopics": [
-            "Custom Script Extensions and VM configuration management",
-            "Managing VM snapshots and creating custom VM images",
-            "Automating Azure tasks with PowerShell and Azure CLI",
-            "Introduction to Azure Automation Runbooks"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 29,
-          "title_en": "Backup, Recovery, and Update Management",
-          "title_ta": "பேக்கப், மீட்பு மற்றும் அப்டேட் மேலாண்மை",
-          "objectives": [
-            "Configure Azure Backup Vaults and Recovery Services Vaults",
-            "Manage OS updates for Windows and Linux VMs"
-          ],
-          "subtopics": [
-            "Recovery Services Vault vs Backup Vault configuration",
-            "Configuring backup policies and retention settings",
-            "Restoring files and full VMs from backups",
-            "Managing updates and patching for Azure VMs"
-          ],
-          "parts": 2
-        },
-        {
-          "lesson_no": 30,
-          "title_en": "Job-Ready Cloud Engineer Roadmap & Interview Prep",
-          "title_ta": "வேலைக்குத் தயாராகும் கிளவுட் இன்ஜினியர் வழிகாட்டி & நேர்காணல் தயாரிப்பு",
-          "objectives": [
-            "Prepare a cloud resume",
-            "Understand typical Azure Administrator interview questions",
-            "Plan certifications (AZ-900, AZ-104)"
-          ],
-          "subtopics": [
-            "Building an IT/Cloud resume with zero prior IT experience",
-            "Top 20 Azure Administrator interview questions and answers",
-            "Certification roadmap: AZ-900 -> AZ-104 -> DevOps/Architect",
-            "How to showcase hands-on projects on GitHub/LinkedIn"
-          ],
-          "parts": 2
-        }
-      ]
-    }
+    {"module_no": 0, "title": "Welcome", "lessons": [
+      {"lesson_no": 1, "title_en": "Welcome: Course Roadmap and Cloud Careers", "title_ta": "இந்த Course யாருக்கு? Cloud Engineer ஆக என்ன தேவை?",
+       "objectives": ["Understand the full course path", "Know what a cloud engineer does"],
+       "subtopics": ["Who this course is for (no IT background needed)", "What a Cloud Engineer does in a normal work day", "Jobs and career paths in cloud", "What you need: a laptop, internet and daily practice", "How to follow this course: in order, practise, ask doubts in comments"],
+       "parts": 1}
+    ]},
+    {"module_no": 1, "title": "Computer Basics from Zero", "lessons": [
+      {"lesson_no": 2, "title_en": "What is a Computer? Hardware vs Software", "title_ta": "Computer-னா என்ன? Hardware vs Software",
+       "objectives": ["Explain input, process, output", "Tell hardware from software"],
+       "subtopics": ["Input, process, output – the basic idea of a computer", "Hardware with everyday examples", "Software: system software vs application software", "How hardware and software work together"],
+       "parts": 1},
+      {"lesson_no": 3, "title_en": "CPU, RAM and Storage Made Simple", "title_ta": "CPU, RAM, Storage – எளிமையா புரிஞ்சுக்கலாம்",
+       "objectives": ["Explain CPU, RAM and storage with an analogy"],
+       "subtopics": ["CPU – the brain (the cook in a kitchen)", "RAM – the working table", "Storage – HDD vs SSD (the store room)", "Why more CPU and RAM make apps faster", "Units: KB, MB, GB, TB"],
+       "parts": 1},
+      {"lesson_no": 4, "title_en": "Operating Systems: Windows vs Linux", "title_ta": "Operating System – Windows, Linux என்ன வித்தியாசம்?",
+       "objectives": ["Explain what an OS does", "Know why servers mostly run Linux"],
+       "subtopics": ["What an Operating System does", "Windows, Linux and macOS", "Desktop OS vs Server OS", "Why most servers run Linux"],
+       "parts": 1},
+      {"lesson_no": 5, "title_en": "Files, Folders and Applications", "title_ta": "Files, Folders, Apps – ஒரு App எப்படி ஓடுது?",
+       "objectives": ["Understand files and how an app runs"],
+       "subtopics": ["Files and folders", "File extensions (.txt, .jpg, .exe)", "Installing an application", "What happens when you open an app (storage to RAM to CPU)"],
+       "parts": 1},
+      {"lesson_no": 6, "title_en": "Linux Basic Commands for Beginners", "title_ta": "Linux Basic Commands – பயப்படாம கத்துக்கலாம்",
+       "objectives": ["Use basic Linux commands confidently"],
+       "subtopics": ["Terminal and shell – what they are", "Moving around: pwd, ls, cd", "Working with files: mkdir, touch, cp, mv, rm, cat", "sudo and installing software with apt", "Checking the system: top, df, free"],
+       "parts": 2,
+       "practice_task": "Open WSL on Windows (or any free online Linux terminal) and try pwd, ls, mkdir test, cd test, touch a.txt, ls."}
+    ]},
+    {"module_no": 2, "title": "Internet and Networking Basics", "lessons": [
+      {"lesson_no": 7, "title_en": "How Does the Internet Work?", "title_ta": "Internet எப்படி வேலை செய்யுது?",
+       "objectives": ["Explain client, server and website"],
+       "subtopics": ["Network vs Internet", "Client and server", "Browser, website and web server", "What happens when you open a website (simple flow)"],
+       "parts": 1},
+      {"lesson_no": 8, "title_en": "What is a Server and a Data Center?", "title_ta": "Server-னா என்ன? Data Center-னா என்ன?",
+       "objectives": ["Explain servers and data centers"],
+       "subtopics": ["Server vs a normal computer", "Types of servers: web, database, file", "Data center: power, cooling, security", "Problems of running your own servers"],
+       "parts": 1},
+      {"lesson_no": 9, "title_en": "IP Address Explained", "title_ta": "IP Address – வீட்டு முகவரி மாதிரி",
+       "objectives": ["Explain IP addresses and public vs private"],
+       "subtopics": ["What an IP address is", "IPv4 format (four numbers)", "Public IP vs Private IP", "How to see your own IP address"],
+       "parts": 1,
+       "practice_task": "Run ipconfig on Windows (or ip a on Linux) and find your private IP address."},
+      {"lesson_no": 10, "title_en": "DNS and Domain Names", "title_ta": "DNS – Phone Contacts மாதிரி",
+       "objectives": ["Explain how DNS turns names into IPs"],
+       "subtopics": ["What a domain name is", "What DNS does", "DNS lookup step by step", "Using nslookup"],
+       "parts": 1,
+       "practice_task": "Run nslookup google.com and see the IP address it returns."},
+      {"lesson_no": 11, "title_en": "Ports and Protocols: HTTP, HTTPS, SSH, RDP", "title_ta": "Ports & Protocols – HTTP, HTTPS, SSH, RDP",
+       "objectives": ["Know common ports and why HTTPS matters"],
+       "subtopics": ["What a port is (door numbers in a building)", "What a protocol is", "Common ports: HTTP 80, HTTPS 443, SSH 22, RDP 3389", "Why HTTPS matters"],
+       "parts": 1},
+      {"lesson_no": 12, "title_en": "Router, Firewall and Subnet", "title_ta": "Router, Firewall, Subnet – எளிமையா",
+       "objectives": ["Explain routers, firewalls and subnets"],
+       "subtopics": ["Router and switch – what each does", "Firewall: allow and deny rules", "What a subnet is", "CIDR basics (/24, /16)", "Private IP ranges"],
+       "parts": 2}
+    ]},
+    {"module_no": 3, "title": "Virtualization and Cloud Concepts", "lessons": [
+      {"lesson_no": 13, "title_en": "Virtualization", "title_ta": "Virtualization – ஒரே Computer-ல பல Computer",
+       "objectives": ["Explain hypervisors and virtual machines"],
+       "subtopics": ["The problem: one app per physical server", "Hypervisor", "Virtual Machine", "Benefits of virtualization"],
+       "parts": 1},
+      {"lesson_no": 14, "title_en": "What is Cloud Computing?", "title_ta": "Cloud Computing-னா என்ன? (வாடகை வீடு vs சொந்த வீடு)",
+       "objectives": ["Define cloud computing"],
+       "subtopics": ["On-premises vs cloud", "A simple definition of cloud computing", "Cloud providers: Azure, AWS, Google Cloud", "Cloud apps you already use every day"],
+       "parts": 1},
+      {"lesson_no": 15, "title_en": "Benefits of Cloud", "title_ta": "Cloud-ன் நன்மைகள் – Scalability, High Availability, Pay-as-you-go",
+       "objectives": ["Explain the main cloud benefits"],
+       "subtopics": ["Scalability and elasticity", "High availability and reliability", "Pay-as-you-go", "Global reach", "Security and manageability"],
+       "parts": 1},
+      {"lesson_no": 16, "title_en": "IaaS, PaaS and SaaS", "title_ta": "IaaS, PaaS, SaaS – Pizza Example-ல புரிஞ்சுக்கலாம்",
+       "objectives": ["Compare the three service models"],
+       "subtopics": ["IaaS with examples", "PaaS with examples", "SaaS with examples", "Who manages what in each model", "Choosing the right model"],
+       "parts": 2},
+      {"lesson_no": 17, "title_en": "Public, Private and Hybrid Cloud", "title_ta": "Public, Private, Hybrid Cloud – எது எப்போ?",
+       "objectives": ["Compare deployment models"],
+       "subtopics": ["Public cloud", "Private cloud", "Hybrid cloud", "Multi-cloud", "When to use which"],
+       "parts": 1},
+      {"lesson_no": 18, "title_en": "Shared Responsibility Model", "title_ta": "Shared Responsibility – யாரு எதுக்கு பொறுப்பு?",
+       "objectives": ["Explain responsibilities in IaaS, PaaS, SaaS"],
+       "subtopics": ["The idea of shared responsibility", "On-premises vs IaaS vs PaaS vs SaaS", "What is always the customer's job (data, accounts, access)", "Real examples"],
+       "parts": 1},
+      {"lesson_no": 19, "title_en": "CapEx vs OpEx and Cloud Pricing Basics", "title_ta": "CapEx vs OpEx – Cloud Cost எப்படி கணக்கிடுறாங்க?",
+       "objectives": ["Explain CapEx, OpEx and what drives cloud cost"],
+       "subtopics": ["CapEx – buying up front", "OpEx – paying as you use", "Consumption-based pricing", "What affects cloud cost", "Basic ways to save money"],
+       "parts": 1}
+    ]},
+    {"module_no": 4, "title": "Getting Started with Azure", "lessons": [
+      {"lesson_no": 20, "title_en": "Introduction to Microsoft Azure", "title_ta": "Microsoft Azure அறிமுகம் – AWS, GCP-ஓட ஒப்பீடு",
+       "objectives": ["Describe Azure and its main service categories"],
+       "subtopics": ["What Microsoft Azure is", "Main service categories (compute, storage, networking, databases, identity)", "Azure vs AWS vs Google Cloud", "Azure jobs in the market"],
+       "parts": 1},
+      {"lesson_no": 21, "title_en": "Create Your Free Azure Account Safely", "title_ta": "Azure Free Account Create பண்றது எப்படி? (Safe-ஆ)",
+       "objectives": ["Sign up and protect yourself from surprise bills"],
+       "subtopics": ["What the free account offers (check the official page for current details)", "Sign-up steps", "Why card verification is asked", "Staying safe: budgets, alerts and deleting unused resources"],
+       "parts": 1,
+       "practice_task": "Create your free Azure account and set a small monthly budget with an email alert in Cost Management."},
+      {"lesson_no": 22, "title_en": "Azure Portal Tour", "title_ta": "Azure Portal Tour – எங்க என்ன இருக்கு?",
+       "objectives": ["Navigate the Azure portal"],
+       "subtopics": ["Signing in to the portal", "Home page, search bar and menu", "All resources and dashboards", "Cloud Shell button and settings"],
+       "parts": 1,
+       "practice_task": "Sign in to portal.azure.com, search for 'Resource groups' and pin it to your dashboard."},
+      {"lesson_no": 23, "title_en": "Regions and Availability Zones", "title_ta": "Regions & Availability Zones – Azure உலகம் முழுக்க",
+       "objectives": ["Explain regions, region pairs and zones"],
+       "subtopics": ["What a region is", "Region pairs", "Availability Zones", "Choosing a region: distance, rules, cost"],
+       "parts": 1},
+      {"lesson_no": 24, "title_en": "Azure Hierarchy: Management Groups, Subscriptions, Resource Groups", "title_ta": "Management Group, Subscription, Resource Group – Azure அமைப்பு",
+       "objectives": ["Explain the Azure organization hierarchy"],
+       "subtopics": ["Resource", "Resource Group", "Subscription", "Management Group", "Organizing a company with this hierarchy"],
+       "parts": 2,
+       "practice_task": "Create a resource group named rg-practice in a region near you."},
+      {"lesson_no": 25, "title_en": "Azure Resource Manager, Tags and Cloud Shell", "title_ta": "Resource Manager, Tags, Cloud Shell – முதல் Command",
+       "objectives": ["Use tags and run a first Azure CLI command"],
+       "subtopics": ["Azure Resource Manager (ARM) – what it does", "Tags for organizing resources", "Cloud Shell: Bash and PowerShell", "A first Azure CLI command: az group list"],
+       "parts": 1,
+       "practice_task": "Open Cloud Shell, run az group list, then add a tag env=practice to your resource group."}
+    ]},
+    {"module_no": 5, "title": "Compute", "lessons": [
+      {"lesson_no": 26, "title_en": "Azure Virtual Machines – Concept", "title_ta": "Azure Virtual Machine – Concept புரிஞ்சுக்கலாம்",
+       "objectives": ["Explain what makes up an Azure VM"],
+       "subtopics": ["What an Azure VM is", "When to use a VM", "Parts of a VM: disk, network card, IP, NSG", "What decides VM cost (size, OS, running hours)"],
+       "parts": 1},
+      {"lesson_no": 27, "title_en": "Create a VM and Connect with SSH and RDP", "title_ta": "VM Create பண்ணி SSH / RDP-ல Connect பண்ணலாம்",
+       "objectives": ["Create a VM and connect to it"],
+       "subtopics": ["Portal steps to create a Linux VM", "What changes for a Windows VM", "Connecting with SSH", "Connecting with RDP", "Stop (deallocate) and delete to save money"],
+       "parts": 2,
+       "practice_task": "Create a small Linux VM, connect with SSH, run pwd and ls, then delete the VM."},
+      {"lesson_no": 28, "title_en": "VM Sizes, Disks, Availability Sets and Scale Sets", "title_ta": "VM Sizes, Disks, Availability Sets, Scale Sets",
+       "objectives": ["Choose VM sizes and design for availability"],
+       "subtopics": ["VM size families", "Managed disk types", "Availability Sets", "Availability Zones for VMs", "Virtual Machine Scale Sets"],
+       "parts": 2},
+      {"lesson_no": 29, "title_en": "Azure App Service", "title_ta": "Azure App Service – Server இல்லாம Website",
+       "objectives": ["Host a web app with App Service"],
+       "subtopics": ["PaaS web hosting idea", "App Service plan", "Creating and deploying a simple web app", "Scaling and custom domain basics"],
+       "parts": 2,
+       "practice_task": "Create a web app on the free tier of App Service and open its default URL."},
+      {"lesson_no": 30, "title_en": "Containers and Azure Functions – Introduction", "title_ta": "Containers & Azure Functions – ஒரு அறிமுகம்",
+       "objectives": ["Compare containers, VMs and serverless"],
+       "subtopics": ["What a container is (vs a VM)", "Docker – the basic idea", "Azure Container Instances and AKS – overview", "Serverless and Azure Functions"],
+       "parts": 1}
+    ]},
+    {"module_no": 6, "title": "Storage and Databases", "lessons": [
+      {"lesson_no": 31, "title_en": "Azure Storage Account", "title_ta": "Azure Storage Account – Blob, Files, Queue, Table",
+       "objectives": ["Create a storage account and use Blob storage"],
+       "subtopics": ["What a storage account is", "Blob storage", "Azure Files", "Queue and Table storage", "Uploading a file"],
+       "parts": 2,
+       "practice_task": "Create a storage account, make a blob container and upload one image."},
+      {"lesson_no": 32, "title_en": "Storage Redundancy and Access Tiers", "title_ta": "Storage Redundancy & Access Tiers – Data பத்திரம்",
+       "objectives": ["Choose redundancy and access tiers"],
+       "subtopics": ["LRS", "ZRS", "GRS and GZRS", "Hot, Cool, Cold and Archive tiers"],
+       "parts": 1},
+      {"lesson_no": 33, "title_en": "Azure SQL Database and Cosmos DB", "title_ta": "Azure SQL & Cosmos DB – Database அறிமுகம்",
+       "objectives": ["Compare relational and NoSQL databases in Azure"],
+       "subtopics": ["What a database is (tables, rows)", "Relational vs NoSQL", "Azure SQL Database", "Azure Cosmos DB", "Choosing between them"],
+       "parts": 2}
+    ]},
+    {"module_no": 7, "title": "Azure Networking", "lessons": [
+      {"lesson_no": 34, "title_en": "Virtual Network and Subnets", "title_ta": "Virtual Network & Subnets – Azure-ல உங்க Network",
+       "objectives": ["Design a VNet with subnets"],
+       "subtopics": ["What a Virtual Network (VNet) is", "Address space", "Subnets", "Private communication between resources", "Public IP addresses"],
+       "parts": 2,
+       "practice_task": "Create a VNet 10.0.0.0/16 with two subnets: web (10.0.1.0/24) and db (10.0.2.0/24)."},
+      {"lesson_no": 35, "title_en": "Network Security Groups", "title_ta": "NSG – உங்க Network-க்கு Security Guard",
+       "objectives": ["Write NSG rules"],
+       "subtopics": ["What an NSG does", "Inbound and outbound rules", "Rule priority", "Attaching an NSG to a subnet or network card"],
+       "parts": 1,
+       "practice_task": "Add an NSG rule that allows SSH (port 22) only from your own public IP."},
+      {"lesson_no": 36, "title_en": "Load Balancer vs Application Gateway", "title_ta": "Load Balancer vs Application Gateway – எது எப்போ?",
+       "objectives": ["Choose the right load balancing service"],
+       "subtopics": ["Why we need load balancing", "Azure Load Balancer (layer 4)", "Application Gateway (layer 7) and WAF", "Comparing them with examples"],
+       "parts": 2},
+      {"lesson_no": 37, "title_en": "VNet Peering, VPN Gateway and Azure DNS", "title_ta": "VNet Peering, VPN Gateway, Azure DNS",
+       "objectives": ["Connect networks and use Azure DNS"],
+       "subtopics": ["VNet peering", "VPN Gateway: site-to-site and point-to-site", "ExpressRoute – overview", "Azure DNS and Private DNS"],
+       "parts": 2}
+    ]},
+    {"module_no": 8, "title": "Identity, Security and Governance", "lessons": [
+      {"lesson_no": 38, "title_en": "Microsoft Entra ID", "title_ta": "Microsoft Entra ID (பழைய பெயர் Azure AD) – Users & Groups",
+       "objectives": ["Manage users and groups in Entra ID"],
+       "subtopics": ["What identity means in the cloud", "Microsoft Entra ID (formerly Azure Active Directory)", "Users and groups", "Tenants vs subscriptions"],
+       "parts": 2,
+       "practice_task": "Create a test user and a group in Microsoft Entra ID and add the user to the group."},
+      {"lesson_no": 39, "title_en": "Authentication, Authorization and MFA", "title_ta": "Authentication vs Authorization, MFA – Login பாதுகாப்பு",
+       "objectives": ["Explain AuthN, AuthZ and MFA"],
+       "subtopics": ["Authentication vs authorization", "Multi-factor authentication (MFA)", "Conditional Access – the idea", "Single Sign-On (SSO)"],
+       "parts": 1},
+      {"lesson_no": 40, "title_en": "Role-Based Access Control (RBAC)", "title_ta": "RBAC – யாருக்கு என்ன Access?",
+       "objectives": ["Assign roles with least privilege"],
+       "subtopics": ["Security principal, role and scope", "Built-in roles: Owner, Contributor, Reader", "Assigning roles at different scopes", "Least privilege"],
+       "parts": 2,
+       "practice_task": "Give your test user the Reader role on rg-practice and check what they can see."},
+      {"lesson_no": 41, "title_en": "Azure Policy and Resource Locks", "title_ta": "Azure Policy & Locks – Rules போடலாம்",
+       "objectives": ["Enforce rules with Policy and Locks"],
+       "subtopics": ["Azure Policy", "Initiatives", "Resource locks: Delete and ReadOnly", "Using tags for governance"],
+       "parts": 1,
+       "practice_task": "Add a Delete lock on rg-practice and try deleting it to see the lock work."},
+      {"lesson_no": 42, "title_en": "Key Vault and Defender for Cloud", "title_ta": "Key Vault & Defender for Cloud – Secrets பாதுகாப்பு",
+       "objectives": ["Store secrets safely and read the secure score"],
+       "subtopics": ["Secrets, keys and certificates", "Azure Key Vault", "Microsoft Defender for Cloud and secure score", "Security best practices for beginners"],
+       "parts": 1}
+    ]},
+    {"module_no": 9, "title": "Cost, Monitoring and Backup", "lessons": [
+      {"lesson_no": 43, "title_en": "Cost Management, Pricing Calculator and Budgets", "title_ta": "Cost Management, Pricing Calculator, Budgets – Bill Control",
+       "objectives": ["Estimate and control Azure cost"],
+       "subtopics": ["Azure Pricing Calculator", "Total cost of ownership – the idea", "Cost analysis in Cost Management", "Budgets and alerts", "Azure Advisor cost recommendations"],
+       "parts": 1,
+       "practice_task": "Use the Pricing Calculator to estimate one small Linux VM running all month."},
+      {"lesson_no": 44, "title_en": "Azure Monitor and Alerts", "title_ta": "Azure Monitor & Alerts – பிரச்சனை வரும் முன்னாடியே தெரியும்",
+       "objectives": ["Use metrics, logs and alerts"],
+       "subtopics": ["Metrics vs logs", "Azure Monitor", "Log Analytics workspace", "Alerts and action groups"],
+       "parts": 2},
+      {"lesson_no": 45, "title_en": "Azure Backup and Site Recovery", "title_ta": "Azure Backup & Site Recovery – Data தொலையாம",
+       "objectives": ["Plan backup and disaster recovery"],
+       "subtopics": ["Why backup matters", "Recovery Services vault", "Backing up a VM", "Azure Site Recovery – disaster recovery idea", "RPO and RTO"],
+       "parts": 2}
+    ]},
+    {"module_no": 10, "title": "Career", "lessons": [
+      {"lesson_no": 46, "title_en": "AZ-900 Exam Guide", "title_ta": "AZ-900 Exam – எப்படி Prepare பண்ணலாம்?",
+       "objectives": ["Plan AZ-900 preparation"],
+       "subtopics": ["What the AZ-900 certification is", "Main exam areas (check the official study guide)", "Free preparation with Microsoft Learn", "Exam-day tips"],
+       "parts": 1},
+      {"lesson_no": 47, "title_en": "AZ-104 Roadmap, Projects, Resume and Interviews", "title_ta": "AZ-104 Roadmap, Projects, Resume, Interview – அடுத்த Step",
+       "objectives": ["Plan the next steps to a cloud job"],
+       "subtopics": ["What AZ-104 covers", "Hands-on project ideas for your portfolio", "Resume and LinkedIn tips", "Common interview questions", "Your next steps after this course"],
+       "parts": 2}
+    ]}
   ]
 }
