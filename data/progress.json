@@ -1,11 +1,12 @@
 {
-  "lesson_index": 6,
+  "lesson_index": 7,
   "part": 1,
-  "last_summary": "Students learned how to use sudo for administrative privileges, install software packages using apt, and monitor system resources using free and df commands.",
+  "last_summary": "Students learned the basics of Network vs Internet, Client and Server roles, and the request-response flow of opening a website. Next class covers Servers and Data Centers.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
-    "1": "PLOcXdSGWTQMw"
+    "1": "PLOcXdSGWTQMw",
+    "2": "PLI2RAvwgynyQ"
   },
   "history": [
     {
@@ -49,6 +50,12 @@
       "part": 2,
       "title": "Azure Tamizha | Linux Basic Commands Part 2 - sudo, apt, top, df, free (Tamil)",
       "video_id": "Xvjcni44eas"
+    },
+    {
+      "lesson_index": 6,
+      "part": 1,
+      "title": "Azure Tamizha | Internet எப்படி வேலை செய்யுது? (Part 1)",
+      "video_id": "KiMQLxiKVfY"
     }
   ]
 }
