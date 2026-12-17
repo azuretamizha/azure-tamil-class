@@ -1,7 +1,7 @@
 {
   "lesson_index": 5,
-  "part": 1,
-  "last_summary": "Students learned files, folders, file extensions, and the fundamental data flow from Storage to RAM to CPU when running applications. The next class introduces Linux Basic Commands for Beginners.",
+  "part": 2,
+  "last_summary": "Students learned basic Linux navigation (pwd, ls, cd) and file manipulation commands (mkdir, touch, cp, mv, rm, cat). The next class will cover sudo, installing software with apt, and system monitoring commands like top, df, and free.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -37,6 +37,12 @@
       "part": 1,
       "title": "Azure Tamizha | Files, Folders and Apps – ஒரு App எப்படி ஓடுது? (Lesson 5)",
       "video_id": "ySJsLxYwOgA"
+    },
+    {
+      "lesson_index": 5,
+      "part": 1,
+      "title": "Azure Tamizha | Linux Basic Commands for Beginners Part 1 (Tamil)",
+      "video_id": "BkmbzizzzOM"
     }
   ]
 }
