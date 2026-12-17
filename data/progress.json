@@ -1,7 +1,7 @@
 {
-  "lesson_index": 5,
-  "part": 2,
-  "last_summary": "Students learned basic Linux navigation (pwd, ls, cd) and file manipulation commands (mkdir, touch, cp, mv, rm, cat). The next class will cover sudo, installing software with apt, and system monitoring commands like top, df, and free.",
+  "lesson_index": 6,
+  "part": 1,
+  "last_summary": "Students learned how to use sudo for administrative privileges, install software packages using apt, and monitor system resources using free and df commands.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -43,6 +43,12 @@
       "part": 1,
       "title": "Azure Tamizha | Linux Basic Commands for Beginners Part 1 (Tamil)",
       "video_id": "BkmbzizzzOM"
+    },
+    {
+      "lesson_index": 5,
+      "part": 2,
+      "title": "Azure Tamizha | Linux Basic Commands Part 2 - sudo, apt, top, df, free (Tamil)",
+      "video_id": "Xvjcni44eas"
     }
   ]
 }
