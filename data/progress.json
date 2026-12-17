@@ -1,7 +1,7 @@
 {
-  "lesson_index": 8,
+  "lesson_index": 9,
   "part": 1,
-  "last_summary": "Students learned what a server is, how it differs from a personal computer, types of servers (web, DB, file), and the essentials of a data center (power, cooling, security) along with on-premise challenges. Next class introduces IP addresses and how computers locate each other.",
+  "last_summary": "Students learned what an IP address is, understood the IPv4 format with its 0-255 range per octet, differentiated between Public and Private IP addresses, and saw how to inspect their IP address using commands. In the next class, they will learn about DNS and Domain Names.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -62,6 +62,12 @@
       "part": 1,
       "title": "Azure Tamil Class 8 | Server & Data Center எளிமையா புரிஞ்சுக்கலாம்! (Part 1)",
       "video_id": "A1m4TkxnQK4"
+    },
+    {
+      "lesson_index": 8,
+      "part": 1,
+      "title": "Azure Tamil Class 9 | IP Address என்றால் என்ன? | Public vs Private IP",
+      "video_id": "XUSFvlNTTfE"
     }
   ]
 }
