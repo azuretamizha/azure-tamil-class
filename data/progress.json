@@ -1,7 +1,7 @@
 {
-  "lesson_index": 7,
+  "lesson_index": 8,
   "part": 1,
-  "last_summary": "Students learned the basics of Network vs Internet, Client and Server roles, and the request-response flow of opening a website. Next class covers Servers and Data Centers.",
+  "last_summary": "Students learned what a server is, how it differs from a personal computer, types of servers (web, DB, file), and the essentials of a data center (power, cooling, security) along with on-premise challenges. Next class introduces IP addresses and how computers locate each other.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -56,6 +56,12 @@
       "part": 1,
       "title": "Azure Tamizha | Internet எப்படி வேலை செய்யுது? (Part 1)",
       "video_id": "KiMQLxiKVfY"
+    },
+    {
+      "lesson_index": 7,
+      "part": 1,
+      "title": "Azure Tamil Class 8 | Server & Data Center எளிமையா புரிஞ்சுக்கலாம்! (Part 1)",
+      "video_id": "A1m4TkxnQK4"
     }
   ]
 }
