@@ -1,7 +1,7 @@
 {
-  "lesson_index": 9,
+  "lesson_index": 10,
   "part": 1,
-  "last_summary": "Students learned what an IP address is, understood the IPv4 format with its 0-255 range per octet, differentiated between Public and Private IP addresses, and saw how to inspect their IP address using commands. In the next class, they will learn about DNS and Domain Names.",
+  "last_summary": "Students learned about Domain Names and how DNS acts like a phonebook to translate names to IP addresses. They also practiced using the nslookup command. In the next class, they will learn about Ports and Protocols such as HTTP, HTTPS, SSH, and RDP.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -68,6 +68,12 @@
       "part": 1,
       "title": "Azure Tamil Class 9 | IP Address என்றால் என்ன? | Public vs Private IP",
       "video_id": "XUSFvlNTTfE"
+    },
+    {
+      "lesson_index": 9,
+      "part": 1,
+      "title": "Azure Tamil Class 10 | DNS and Domain Names | DNS Phone Contacts மாதிரி (Part 1)",
+      "video_id": "CKexZOTE8Wg"
     }
   ]
 }
