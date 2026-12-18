@@ -1,7 +1,7 @@
 {
-  "lesson_index": 10,
+  "lesson_index": 11,
   "part": 1,
-  "last_summary": "Students learned about Domain Names and how DNS acts like a phonebook to translate names to IP addresses. They also practiced using the nslookup command. In the next class, they will learn about Ports and Protocols such as HTTP, HTTPS, SSH, and RDP.",
+  "last_summary": "Students learned about ports as door numbers and protocols as rules, focusing on HTTP 80, HTTPS 443, SSH 22, and RDP 3389 in Azure networking. In the next class, they will learn about Routers, Firewalls, and Subnets.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -74,6 +74,12 @@
       "part": 1,
       "title": "Azure Tamil Class 10 | DNS and Domain Names | DNS Phone Contacts மாதிரி (Part 1)",
       "video_id": "CKexZOTE8Wg"
+    },
+    {
+      "lesson_index": 10,
+      "part": 1,
+      "title": "Azure Tamizha | Module 2 Lesson 11 | Ports and Protocols in Tamil (HTTP, HTTPS, SSH, RDP)",
+      "video_id": "MOGlnsi5Gtk"
     }
   ]
 }
