@@ -1,7 +1,7 @@
 {
   "lesson_index": 11,
-  "part": 1,
-  "last_summary": "Students learned about ports as door numbers and protocols as rules, focusing on HTTP 80, HTTPS 443, SSH 22, and RDP 3389 in Azure networking. In the next class, they will learn about Routers, Firewalls, and Subnets.",
+  "part": 2,
+  "last_summary": "In this video, students learned the fundamental differences between Switches and Routers, how Firewalls enforce Allow and Deny rules to secure network boundaries, and the concept of Subnets for segmenting environments like Web and Database tiers. In the next part, they will learn about CIDR notation (/24, /16) and Private IP address ranges.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -80,6 +80,12 @@
       "part": 1,
       "title": "Azure Tamizha | Module 2 Lesson 11 | Ports and Protocols in Tamil (HTTP, HTTPS, SSH, RDP)",
       "video_id": "MOGlnsi5Gtk"
+    },
+    {
+      "lesson_index": 11,
+      "part": 1,
+      "title": "Azure Tamil Class 12 | Router, Firewall, Subnet எளிமையா (Part 1)",
+      "video_id": "RJbf9fQ6N-c"
     }
   ]
 }
