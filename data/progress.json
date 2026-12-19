@@ -1,7 +1,7 @@
 {
-  "lesson_index": 11,
-  "part": 2,
-  "last_summary": "In this video, students learned the fundamental differences between Switches and Routers, how Firewalls enforce Allow and Deny rules to secure network boundaries, and the concept of Subnets for segmenting environments like Web and Database tiers. In the next part, they will learn about CIDR notation (/24, /16) and Private IP address ranges.",
+  "lesson_index": 12,
+  "part": 1,
+  "last_summary": "Students learned CIDR notation (/24, /16) for subnet sizing and explored Private IP address ranges in Azure networking. Next, they will learn about Virtualization.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -86,6 +86,12 @@
       "part": 1,
       "title": "Azure Tamil Class 12 | Router, Firewall, Subnet எளிமையா (Part 1)",
       "video_id": "RJbf9fQ6N-c"
+    },
+    {
+      "lesson_index": 11,
+      "part": 2,
+      "title": "Azure Tamizha | CIDR, /24, /16 & Private IP Ranges எளிமையா (Part 2)",
+      "video_id": "ER5tIMuLQoI"
     }
   ]
 }
