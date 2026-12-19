@@ -1,12 +1,13 @@
 {
-  "lesson_index": 12,
+  "lesson_index": 13,
   "part": 1,
-  "last_summary": "Students learned CIDR notation (/24, /16) for subnet sizing and explored Private IP address ranges in Azure networking. Next, they will learn about Virtualization.",
+  "last_summary": "Students learned about virtualization, the problem of one app per physical server, how a hypervisor works, and the core benefits of virtual machines. Next lesson will introduce cloud computing concepts.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
     "1": "PLOcXdSGWTQMw",
-    "2": "PLI2RAvwgynyQ"
+    "2": "PLI2RAvwgynyQ",
+    "3": "PLV-VUnZA6h_I"
   },
   "history": [
     {
@@ -92,6 +93,12 @@
       "part": 2,
       "title": "Azure Tamizha | CIDR, /24, /16 & Private IP Ranges எளிமையா (Part 2)",
       "video_id": "ER5tIMuLQoI"
+    },
+    {
+      "lesson_index": 12,
+      "part": 1,
+      "title": "Azure Tamizha | Virtualization - ஒரே Computer-ல பல Computer (Part 1)",
+      "video_id": "KswPUh7MQNE"
     }
   ]
 }
