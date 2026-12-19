@@ -1,7 +1,7 @@
 {
-  "lesson_index": 14,
+  "lesson_index": 15,
   "part": 1,
-  "last_summary": "Students learned the basics of cloud computing, compared on-premises infrastructure with cloud using the rented house analogy, explored major cloud providers like Azure and AWS, and recognized everyday cloud applications.",
+  "last_summary": "Students learned the major benefits of cloud computing including Scalability, Elasticity, High Availability, Pay-as-you-go, Global Reach, and Security with relatable examples. They also understood the business value of shifting from CapEx to OpEx.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -105,6 +105,12 @@
       "part": 1,
       "title": "Azure Tamizha | What is Cloud Computing? (வாடகை வீடு vs சொந்த வீடு) - Lesson 14",
       "video_id": "TKuY5c-J8MM"
+    },
+    {
+      "lesson_index": 14,
+      "part": 1,
+      "title": "Azure Tamil Class 15 | Benefits of Cloud – Scalability, HA, Pay-as-you-go",
+      "video_id": "x4k2O1A3J00"
     }
   ]
 }
