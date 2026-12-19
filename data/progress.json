@@ -1,7 +1,7 @@
 {
-  "lesson_index": 13,
+  "lesson_index": 14,
   "part": 1,
-  "last_summary": "Students learned about virtualization, the problem of one app per physical server, how a hypervisor works, and the core benefits of virtual machines. Next lesson will introduce cloud computing concepts.",
+  "last_summary": "Students learned the basics of cloud computing, compared on-premises infrastructure with cloud using the rented house analogy, explored major cloud providers like Azure and AWS, and recognized everyday cloud applications.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -99,6 +99,12 @@
       "part": 1,
       "title": "Azure Tamizha | Virtualization - ஒரே Computer-ல பல Computer (Part 1)",
       "video_id": "KswPUh7MQNE"
+    },
+    {
+      "lesson_index": 13,
+      "part": 1,
+      "title": "Azure Tamizha | What is Cloud Computing? (வாடகை வீடு vs சொந்த வீடு) - Lesson 14",
+      "video_id": "TKuY5c-J8MM"
     }
   ]
 }
