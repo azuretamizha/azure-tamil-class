@@ -1,7 +1,7 @@
 {
-  "lesson_index": 16,
+  "lesson_index": 17,
   "part": 1,
-  "last_summary": "Students learned the shared responsibility model across IaaS, PaaS, and SaaS, and how to choose the right cloud service model based on business needs.",
+  "last_summary": "Students learned about Public, Private, Hybrid, and Multi-Cloud deployment models with real-world scenarios and when to choose each. Next class covers deep dive into Shared Responsibility Model.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -123,6 +123,12 @@
       "part": 2,
       "title": "Azure Tamizha | IaaS, PaaS, SaaS Shared Responsibility in Tamil",
       "video_id": "DZ6mToPj8Ic"
+    },
+    {
+      "lesson_index": 16,
+      "part": 1,
+      "title": "Azure Tamizha Class 17 | Public, Private, Hybrid Cloud – எது எப்போ?",
+      "video_id": "dpOEFHOrc84"
     }
   ]
 }
