@@ -1,7 +1,7 @@
 {
   "lesson_index": 15,
-  "part": 1,
-  "last_summary": "Students learned the major benefits of cloud computing including Scalability, Elasticity, High Availability, Pay-as-you-go, Global Reach, and Security with relatable examples. They also understood the business value of shifting from CapEx to OpEx.",
+  "part": 2,
+  "last_summary": "Students learned the definitions and everyday analogies of IaaS, PaaS, and SaaS cloud service models using the pizza example. The next part of the lesson will cover shared responsibility and how to choose the right model.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -111,6 +111,12 @@
       "part": 1,
       "title": "Azure Tamil Class 15 | Benefits of Cloud – Scalability, HA, Pay-as-you-go",
       "video_id": "x4k2O1A3J00"
+    },
+    {
+      "lesson_index": 15,
+      "part": 1,
+      "title": "Azure Tamizha | IaaS, PaaS, SaaS - Pizza Example-ல புரிஞ்சுக்கலாம் (Part 1)",
+      "video_id": "WW0DdliD2XY"
     }
   ]
 }
