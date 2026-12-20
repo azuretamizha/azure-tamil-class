@@ -1,7 +1,7 @@
 {
-  "lesson_index": 15,
-  "part": 2,
-  "last_summary": "Students learned the definitions and everyday analogies of IaaS, PaaS, and SaaS cloud service models using the pizza example. The next part of the lesson will cover shared responsibility and how to choose the right model.",
+  "lesson_index": 16,
+  "part": 1,
+  "last_summary": "Students learned the shared responsibility model across IaaS, PaaS, and SaaS, and how to choose the right cloud service model based on business needs.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -117,6 +117,12 @@
       "part": 1,
       "title": "Azure Tamizha | IaaS, PaaS, SaaS - Pizza Example-ல புரிஞ்சுக்கலாம் (Part 1)",
       "video_id": "WW0DdliD2XY"
+    },
+    {
+      "lesson_index": 15,
+      "part": 2,
+      "title": "Azure Tamizha | IaaS, PaaS, SaaS Shared Responsibility in Tamil",
+      "video_id": "DZ6mToPj8Ic"
     }
   ]
 }
