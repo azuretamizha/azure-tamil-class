@@ -1,7 +1,7 @@
 {
-  "lesson_index": 17,
+  "lesson_index": 18,
   "part": 1,
-  "last_summary": "Students learned about Public, Private, Hybrid, and Multi-Cloud deployment models with real-world scenarios and when to choose each. Next class covers deep dive into Shared Responsibility Model.",
+  "last_summary": "Students learned the Shared Responsibility Model across On-premises, IaaS, PaaS, and SaaS, understanding that data and identity management are always the customer's responsibility. Next class covers CapEx vs OpEx and Cloud Pricing Basics.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -129,6 +129,12 @@
       "part": 1,
       "title": "Azure Tamizha Class 17 | Public, Private, Hybrid Cloud – எது எப்போ?",
       "video_id": "dpOEFHOrc84"
+    },
+    {
+      "lesson_index": 17,
+      "part": 1,
+      "title": "Shared Responsibility Model in Azure | Azure Tamizha Class 18",
+      "video_id": "j4VeFVieXNY"
     }
   ]
 }
