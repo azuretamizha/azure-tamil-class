@@ -1,7 +1,7 @@
 {
-  "lesson_index": 21,
+  "lesson_index": 22,
   "part": 1,
-  "last_summary": "Students learned how to create a safe Microsoft Azure free account, understood why card verification is needed, and practiced setting up budget alerts to avoid unexpected costs.",
+  "last_summary": "Students learned how to navigate the Azure Portal, use the search bar, manage resources, and access Cloud Shell. Next class will cover Regions and Availability Zones.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -154,6 +154,12 @@
       "part": 1,
       "title": "Azure Tamizha | Create Your Free Azure Account Safely (Part 1)",
       "video_id": "CrSW-xa2VBU"
+    },
+    {
+      "lesson_index": 21,
+      "part": 1,
+      "title": "Azure Tamizha | Azure Portal Tour - எங்க என்ன இருக்கு? (Lesson 22)",
+      "video_id": "kMxOPVIk1qQ"
     }
   ]
 }
