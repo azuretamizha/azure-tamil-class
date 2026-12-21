@@ -1,7 +1,7 @@
 {
-  "lesson_index": 20,
+  "lesson_index": 21,
   "part": 1,
-  "last_summary": "Students learned the basics of Microsoft Azure, its main service categories like compute, storage, and networking, compared it with AWS and Google Cloud, and understood current market job opportunities.",
+  "last_summary": "Students learned how to create a safe Microsoft Azure free account, understood why card verification is needed, and practiced setting up budget alerts to avoid unexpected costs.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -148,6 +148,12 @@
       "part": 1,
       "title": "Introduction to Microsoft Azure | Azure Tamizha Class 20 (Part 1)",
       "video_id": "PQv_b4hrDtk"
+    },
+    {
+      "lesson_index": 20,
+      "part": 1,
+      "title": "Azure Tamizha | Create Your Free Azure Account Safely (Part 1)",
+      "video_id": "CrSW-xa2VBU"
     }
   ]
 }
