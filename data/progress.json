@@ -1,7 +1,7 @@
 {
-  "lesson_index": 18,
+  "lesson_index": 19,
   "part": 1,
-  "last_summary": "Students learned the Shared Responsibility Model across On-premises, IaaS, PaaS, and SaaS, understanding that data and identity management are always the customer's responsibility. Next class covers CapEx vs OpEx and Cloud Pricing Basics.",
+  "last_summary": "Students learned the difference between CapEx (upfront investment) and OpEx (pay-as-you-go consumption model), along with cloud pricing factors and cost-saving techniques. Next class will cover Introduction to Microsoft Azure.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -135,6 +135,12 @@
       "part": 1,
       "title": "Shared Responsibility Model in Azure | Azure Tamizha Class 18",
       "video_id": "j4VeFVieXNY"
+    },
+    {
+      "lesson_index": 18,
+      "part": 1,
+      "title": "Azure Tamil Class 19 | CapEx vs OpEx & Cloud Pricing Basics (Part 1)",
+      "video_id": "uTmd6D4BXN8"
     }
   ]
 }
