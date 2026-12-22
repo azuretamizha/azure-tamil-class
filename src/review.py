@@ -68,4 +68,13 @@ def review(data, unit):
     result = ask_json(PROMPT.format(lesson=unit["lesson"]["title_en"],
                                     subtopics=", ".join(unit["subtopics"]), script=script),
                       temperature=0.1)
-    return bool(result.get("approved")), result.get("issues", "")
+    if isinstance(result, list):                       # some models wrap the object in [ ... ]
+        result = next((r for r in result if isinstance(r, dict)), {})
+    if not isinstance(result, dict):
+        result = {}
+    issues = result.get("issues", "")
+    if isinstance(issues, list):                       # "issues" may come back as a list
+        issues = "; ".join(str(i) for i in issues)
+    if not result:                                     # unusable answer = not approved, so a fix round runs
+        return False, "Reviewer returned no usable result; re-check the script."
+    return bool(result.get("approved")), str(issues or "")
