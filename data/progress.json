@@ -1,7 +1,7 @@
 {
   "lesson_index": 23,
-  "part": 1,
-  "last_summary": "Students learned about Azure Regions, Availability Zones, Region Pairs, and how to choose a region based on distance, compliance, and cost. Next class will cover Azure Hierarchy: Management Groups, Subscriptions, and Resource Groups.",
+  "part": 2,
+  "last_summary": "Students learned about Azure Resources as individual services, Resource Groups as logical management containers, and Subscriptions as billing and access boundaries. Next class will complete the hierarchy by covering Management Groups and enterprise organization.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -166,6 +166,12 @@
       "part": 1,
       "title": "Azure Tamizha | Regions and Availability Zones - Azure உலகம் முழுக்க (Part 1)",
       "video_id": "NHN54j0e0Ek"
+    },
+    {
+      "lesson_index": 23,
+      "part": 1,
+      "title": "Azure Tamil Class 24 | Resource, Resource Group, Subscription எளிமையா (Part 1)",
+      "video_id": "2MwP9NKCID0"
     }
   ]
 }
