@@ -132,6 +132,27 @@ def _link_previous(yt, prev_id, vid):
     print(f"Previous video {prev_id} now links to this class")
 
 
+def find_existing(unit, prog):
+    """Safety net against duplicates: if the channel already has this Class N / Part P
+    (uploaded by a run whose progress save failed), return its video id. About 2 quota units."""
+    yt = _client()
+    ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    items = yt.playlistItems().list(part="snippet", playlistId=uploads, maxResults=50).execute().get("items", [])
+    known = {h.get("video_id") for h in prog.get("history", [])}
+    n = unit["global_lesson_no"]
+    part = f" (Part {unit['part_no']})" if unit["total_parts"] > 1 else ""
+    desc_mark = f"Azure Tutorial in Tamil – Class {n}{part}:"
+    for it in items:
+        sn = it["snippet"]
+        vid = sn["resourceId"]["videoId"]
+        title = sn.get("title", "")
+        same_title = title.startswith(f"Azure Tutorial in Tamil | Class {n}: ") and (not part or part in title)
+        if vid not in known and (sn.get("description", "").startswith(desc_mark) or same_title):
+            return vid, title
+    return None, None
+
+
 def upload(final, thumb, data, chapters, unit, prog):
     yt = _client()
     prev_id = prog["history"][-1]["video_id"] if prog.get("history") else None

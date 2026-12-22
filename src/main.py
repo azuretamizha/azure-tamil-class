@@ -21,6 +21,21 @@ def main():
     print(f"=== Lesson {unit['global_lesson_no']}: {unit['lesson']['title_en']} "
           f"| Part {unit['part_no']}/{unit['total_parts']} | {unit['subtopics']}")
 
+    if not DRY_RUN:                            # never upload the same class twice
+        try:
+            from upload import find_existing
+            vid, title = find_existing(unit, prog)
+        except Exception as e:
+            vid = None
+            print(f"Duplicate check skipped ({str(e)[-300:]})")
+        if vid:
+            print(f"ALREADY UPLOADED: https://youtu.be/{vid} ({title}). Recording it in progress, no new upload.")
+            summary = "Students learned about " + ", ".join(map(str, unit["subtopics"])) + "."
+            progress.advance(prog, unit, summary, vid, title)
+            progress.save(prog)
+            return
+        print(f"No existing upload for Class {unit['global_lesson_no']} Part {unit['part_no']}")
+
     data = generate(unit)
     for check in range(4):                     # 1 review + up to 3 fixes
         ok, issues = review(data, unit)
