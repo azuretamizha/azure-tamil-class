@@ -1,7 +1,7 @@
 {
-  "lesson_index": 23,
-  "part": 2,
-  "last_summary": "Students learned about Azure Resources as individual services, Resource Groups as logical management containers, and Subscriptions as billing and access boundaries. Next class will complete the hierarchy by covering Management Groups and enterprise organization.",
+  "lesson_index": 24,
+  "part": 1,
+  "last_summary": "Students learned about Azure Management Groups and how enterprise organizations structure their subscriptions and resources. Next class will cover Azure Resource Manager (ARM), Tags, and Cloud Shell.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -172,6 +172,12 @@
       "part": 1,
       "title": "Azure Tamil Class 24 | Resource, Resource Group, Subscription எளிமையா (Part 1)",
       "video_id": "2MwP9NKCID0"
+    },
+    {
+      "lesson_index": 23,
+      "part": 2,
+      "title": "Azure Tamizha | Azure Management Groups & Enterprise Organization (Part 2)",
+      "video_id": "ZAJciP4ci1M"
     }
   ]
 }
