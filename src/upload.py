@@ -2,6 +2,8 @@
 course + module playlists, and a 'next class' link added to the previous video.
 Quota per class: upload 1600 + thumbnail 50 + 2 playlist items 100 + previous-video update 51
 = about 1,800 units (5 classes/day = about 9,000 of 10,000)."""
+import re
+
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
@@ -42,8 +44,17 @@ def chapters_text(chapters):
     return "\n".join(f"{_mmss(s)} {n}" for s, n in kept)
 
 
-def seo_title(unit, data):
+PART_RE = re.compile(r"\s*\(?\bpart[\s-]*\d+\)?", re.I)
+
+
+def _topic(unit, data):
+    """Topic text without any 'Part N' Gemini added; the code adds the part number itself."""
     topic = data.get("title_topic") or unit["lesson"]["title_en"]
+    return PART_RE.sub("", topic).strip(" -|:") or unit["lesson"]["title_en"]
+
+
+def seo_title(unit, data):
+    topic = _topic(unit, data)
     part = f" (Part {unit['part_no']})" if unit["total_parts"] > 1 else ""
     prefix = f"Azure Tutorial in Tamil | Class {unit['global_lesson_no']}: "
     for suffix in (" | Cloud for Beginners", ""):
@@ -54,7 +65,7 @@ def seo_title(unit, data):
 
 
 def seo_description(unit, data, chapters, prev_id, course_pl):
-    topic = data.get("title_topic") or unit["lesson"]["title_en"]
+    topic = _topic(unit, data)
     part = f" (Part {unit['part_no']})" if unit["total_parts"] > 1 else ""
     lines = [f"Azure Tutorial in Tamil – Class {unit['global_lesson_no']}{part}: {topic}",
              "Microsoft Azure & Cloud Computing-ஐ zero-ல இருந்து தமிழ்ல கத்துக்கோங்க – IT background தேவையில்லை.",
