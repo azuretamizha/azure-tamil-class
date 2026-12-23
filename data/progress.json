@@ -1,7 +1,7 @@
 {
   "lesson_index": 27,
-  "part": 1,
-  "last_summary": "Students learned how to connect to Windows VMs using RDP and how to stop/deallocate VMs to avoid unnecessary Azure billing. Next class covers VM sizes, managed disks, availability sets, and scale sets.",
+  "part": 2,
+  "last_summary": "Students learned about Azure VM size families, managed disk performance tiers, and how Availability Sets protect applications from hardware failures. The next class will cover Availability Zones and Virtual Machine Scale Sets.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -203,6 +203,12 @@
       "part": 2,
       "title": "Azure Tamizha Class 27 | Create a VM and Connect with SSH and RDP (Part 2)",
       "video_id": "b1wDdNHSgT4"
+    },
+    {
+      "lesson_index": 27,
+      "part": 1,
+      "title": "Azure Tamil Class 28 | VM Sizes, Disks, Availability Sets (Part 1)",
+      "video_id": "LjU_4UNonQE"
     }
   ]
 }
