@@ -1,14 +1,15 @@
 {
-  "lesson_index": 25,
+  "lesson_index": 26,
   "part": 1,
-  "last_summary": "Students learned about Azure Resource Manager (ARM), organizing resources using Tags, and running basic commands in Azure Cloud Shell using Azure CLI. Next class will cover Azure Virtual Machines concepts.",
+  "last_summary": "Students learned Azure Virtual Machines concepts, internal components like disks and network cards, and cost factors. The next class will cover creating a VM and connecting via SSH and RDP.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
     "1": "PLOcXdSGWTQMw",
     "2": "PLI2RAvwgynyQ",
     "3": "PLV-VUnZA6h_I",
-    "4": "PLdQPddrZAadY"
+    "4": "PLdQPddrZAadY",
+    "5": "PLbKkOdrrnBu0"
   },
   "history": [
     {
@@ -184,6 +185,12 @@
       "part": 1,
       "title": "Azure Tamizha | Azure Resource Manager, Tags & Cloud Shell (Lesson 25)",
       "video_id": "k8jzs4h1K5c"
+    },
+    {
+      "lesson_index": 25,
+      "part": 1,
+      "title": "Azure Tamizha | Azure Virtual Machines - Concept புரிஞ்சுக்கலாம் (Part 1)",
+      "video_id": "6ccDh1aDt4I"
     }
   ]
 }
