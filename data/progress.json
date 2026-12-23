@@ -1,7 +1,7 @@
 {
   "lesson_index": 26,
-  "part": 1,
-  "last_summary": "Students learned Azure Virtual Machines concepts, internal components like disks and network cards, and cost factors. The next class will cover creating a VM and connecting via SSH and RDP.",
+  "part": 2,
+  "last_summary": "Students learned how to create a Linux Virtual Machine in the Azure portal, understood the differences for a Windows VM, and successfully connected to the Linux VM using SSH in the terminal.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -191,6 +191,12 @@
       "part": 1,
       "title": "Azure Tamizha | Azure Virtual Machines - Concept புரிஞ்சுக்கலாம் (Part 1)",
       "video_id": "6ccDh1aDt4I"
+    },
+    {
+      "lesson_index": 26,
+      "part": 1,
+      "title": "Azure Tamizha | Module 5: Create a VM and Connect with SSH (Part 1)",
+      "video_id": "1AauvBGfpsM"
     }
   ]
 }
