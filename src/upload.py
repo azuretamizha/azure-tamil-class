@@ -3,6 +3,7 @@ course + module playlists, and a 'next class' link added to the previous video.
 Quota per class: upload 1600 + thumbnail 50 + 2 playlist items 100 + previous-video update 51
 = about 1,800 units (5 classes/day = about 9,000 of 10,000)."""
 import re
+import time
 
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -112,9 +113,96 @@ def _playlist(yt, prog, key, title, desc):
     return resp["id"]
 
 
-def _add_to_playlist(yt, pl, vid):
-    yt.playlistItems().insert(part="snippet", body={"snippet": {
-        "playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+PL_WAITS = [10, 30, 60]                # waits between playlist-add tries (4 tries in all)
+
+
+def _is_quota(e):
+    return any(k in str(e) for k in ("quotaExceeded", "dailyLimitExceeded", "uploadLimitExceeded"))
+
+
+def _in_playlist(yt, pl, vid):
+    r = yt.playlistItems().list(part="id", playlistId=pl, videoId=vid, maxResults=1).execute()
+    return bool(r.get("items"))
+
+
+def _add_to_playlist(yt, pl, vid, position=None):
+    """Add with retries. Before each retry it checks the video is not already there (an earlier
+    try may have worked even though it reported an error), so it never adds twice."""
+    last = None
+    for i in range(len(PL_WAITS) + 1):
+        try:
+            if i and _in_playlist(yt, pl, vid):
+                return
+            snippet = {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": vid}}
+            if position is not None:
+                snippet["position"] = position
+            yt.playlistItems().insert(part="snippet", body={"snippet": snippet}).execute()
+            return
+        except Exception as e:
+            last = e
+            if _is_quota(e):                       # will not clear until tomorrow: no point retrying
+                raise
+            if "manualSortRequired" in str(e):     # playlist not on manual order: add at the end
+                position = None
+            if i < len(PL_WAITS):
+                print(f"Playlist add failed ({str(e)[:200]}); retrying in {PL_WAITS[i]}s")
+                time.sleep(PL_WAITS[i])
+    raise last
+
+
+def _add_in_order(yt, pl, vid, prog):
+    """Add a video missed by an earlier run, placed just before the next class already there."""
+    if _in_playlist(yt, pl, vid):
+        return
+    hist = [h.get("video_id") for h in prog.get("history", [])]
+    later = set(hist[hist.index(vid) + 1:]) if vid in hist else set()
+    position, page = None, None
+    while later:
+        r = yt.playlistItems().list(part="snippet", playlistId=pl, maxResults=50, pageToken=page).execute()
+        hits = [it["snippet"]["position"] for it in r.get("items", [])
+                if it["snippet"]["resourceId"]["videoId"] in later]
+        if hits:
+            position = min(hits)
+            break
+        page = r.get("nextPageToken")
+        if not page:
+            break
+    _add_to_playlist(yt, pl, vid, position)
+
+
+def _retry_pending(yt, prog):
+    """Playlist adds that failed in earlier runs: do them first, so the order stays right."""
+    pending, still = prog.get("pending_playlist", []), []
+    for n, p in enumerate(pending):
+        try:
+            _add_in_order(yt, p["playlist"], p["video_id"], prog)
+            print(f"Pending playlist add done: {p['video_id']} -> {p.get('name', p['playlist'])}")
+        except Exception as e:
+            print(f"Pending playlist add still failing ({p['video_id']}): {str(e)[:200]}")
+            still.append(p)
+            if _is_quota(e):
+                still += pending[n + 1:]
+                break
+    if still:
+        prog["pending_playlist"] = still
+    else:
+        prog.pop("pending_playlist", None)
+
+
+def _playlist_step(yt, prog, name, get_pl, vid):
+    """Add `vid` to a playlist; if it still fails, remember it so the next run adds it."""
+    try:
+        pl = get_pl()
+    except Exception as e:
+        print(f"{name} skipped (could not get playlist): {e}")
+        return
+    if not pl:
+        return
+    try:
+        _add_to_playlist(yt, pl, vid)
+    except Exception as e:
+        print(f"{name} add failed; saved as pending for the next run: {str(e)[:200]}")
+        prog.setdefault("pending_playlist", []).append({"video_id": vid, "playlist": pl, "name": name})
 
 
 def _link_previous(yt, prev_id, vid):
@@ -162,6 +250,8 @@ def upload(final, thumb, data, chapters, unit, prog):
                               "Microsoft Azure full course in Tamil, from zero to cloud engineer.")
     except Exception as e:
         print(f"Course playlist skipped: {e}")
+    if prog.get("pending_playlist"):
+        _retry_pending(yt, prog)
 
     body = {"snippet": {"title": seo_title(unit, data),
                         "description": seo_description(unit, data, chapters, prev_id, course_pl),
@@ -181,13 +271,13 @@ def upload(final, thumb, data, chapters, unit, prog):
     vid = response["id"]
     print(f"Uploaded: https://youtu.be/{vid}")
 
+    _playlist_step(yt, prog, "Course playlist", lambda: course_pl, vid)
+    _playlist_step(yt, prog, "Module playlist", lambda: _playlist(
+        yt, prog, str(unit["module"]["module_no"]),
+        f"Azure Tamil | Module {unit['module']['module_no']}: {unit['module']['title']}",
+        f"{unit['course_title']} - Module {unit['module']['module_no']}"), vid)
     steps = [("Thumbnail", lambda: yt.thumbnails().set(
                  videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/png")).execute()),
-             ("Course playlist", lambda: course_pl and _add_to_playlist(yt, course_pl, vid)),
-             ("Module playlist", lambda: _add_to_playlist(yt, _playlist(
-                 yt, prog, str(unit["module"]["module_no"]),
-                 f"Azure Tamil | Module {unit['module']['module_no']}: {unit['module']['title']}",
-                 f"{unit['course_title']} - Module {unit['module']['module_no']}"), vid)),
              ("Previous-video link", lambda: prev_id and _link_previous(yt, prev_id, vid))]
     for name, fn in steps:          # extras must never fail the upload (or progress is not saved)
         try:

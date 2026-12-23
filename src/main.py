@@ -4,10 +4,10 @@ import shutil
 
 import progress
 from assemble import make_video
-from config import DRY_RUN, MAX_SECONDS, MIN_SECONDS, OUT, OUTRO_TEXT
+from config import DRY_RUN, MAX_SECONDS, MAX_WORDS, MIN_SECONDS, OUT, OUTRO_TEXT
 from docs_shots import attach as attach_docs_shots
 from lesson_gen import fix, generate
-from review import code_checks, review
+from review import code_checks, review, word_count
 from slides import build_slides, outro_slides, thumbnail
 from tts import narrate, narrate_hook, narrate_outro
 from utils import duration
@@ -36,12 +36,48 @@ def main():
             return
         print(f"No existing upload for Class {unit['global_lesson_no']} Part {unit['part_no']}")
 
+    split_done = False
+    while True:
+        try:
+            data, final, chapters, thumb_png = make_class(unit, prog)
+            break
+        except TooLong as e:
+            if split_done or not progress.split_current(syl, prog, unit):
+                why = "already split once this run" if split_done else "this part has only one subtopic"
+                raise SystemExit(f"BLOCKED: class too long ({e}) and cannot split ({why}). "
+                                 "Nothing uploaded; same class will retry next run.")
+            split_done = True
+            unit = progress.current_unit(syl, prog)
+            print(f"TOO LONG ({e}) -> split into more parts. Now making "
+                  f"Part {unit['part_no']}/{unit['total_parts']}: {unit['subtopics']}")
+
+    if DRY_RUN:
+        print("DRY RUN: upload skipped, progress not changed. Download the video from Artifacts.")
+        return
+
+    from upload import upload
+    vid = upload(final, thumb_png, data, chapters, unit, prog)
+    progress.advance(prog, unit, data["summary_for_next_class"], vid, data["video_title"])
+    progress.save(prog)
+
+
+class TooLong(Exception):
+    """The class does not fit in one video; main() splits the part and tries again."""
+
+
+def make_class(unit, prog):
+    """Script -> review -> voice -> slides -> checked video. Raises TooLong if it does not fit."""
+    shutil.rmtree(OUT, ignore_errors=True)     # clean start (also after a split)
+    OUT.mkdir(parents=True)
     data = generate(unit)
     for check in range(4):                     # 1 review + up to 3 fixes
         ok, issues = review(data, unit)
         print(f"--- Review {check + 1}: approved={ok} {issues}")
         if ok:
             break
+        words = word_count(data)
+        if check >= 1 and words > MAX_WORDS:   # still too long after one shortening attempt
+            raise TooLong(f"narration still {words} words after {check} fix(es); limit {MAX_WORDS}")
         if check == 3:
             raise SystemExit("Script not approved after 3 fixes. Nothing uploaded; same class will retry next run.")
         data = fix(data, issues)
@@ -73,18 +109,12 @@ def main():
     if not ok:
         raise SystemExit(f"BLOCKED: {issue} Nothing uploaded.")
     length = duration(final)
-    if not MIN_SECONDS <= length <= MAX_SECONDS:
+    if length > MAX_SECONDS:
+        raise TooLong(f"video is {length / 60:.1f} min; limit {MAX_SECONDS // 60} min")
+    if length < MIN_SECONDS:
         raise SystemExit(f"BLOCKED: video is {length / 60:.1f} min (allowed 3-15). Nothing uploaded.")
     shutil.copy(final, OUT / "final.mp4")
-
-    if DRY_RUN:
-        print("DRY RUN: upload skipped, progress not changed. Download the video from Artifacts.")
-        return
-
-    from upload import upload
-    vid = upload(final, thumb_png, data, chapters, unit, prog)
-    progress.advance(prog, unit, data["summary_for_next_class"], vid, data["video_title"])
-    progress.save(prog)
+    return data, final, chapters, thumb_png
 
 
 if __name__ == "__main__":

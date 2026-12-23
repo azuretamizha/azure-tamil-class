@@ -31,13 +31,35 @@ def _chunks(items, n):
     return out
 
 
+def _parts(lesson, prog, idx):
+    """Subtopics per part: an automatic split (saved in progress) wins over the syllabus plan."""
+    saved = prog.get("splits", {}).get(str(idx))
+    return saved if saved else _chunks(lesson["subtopics"], int(lesson.get("parts", 1)))
+
+
+def split_current(syl, prog, unit):
+    """Video too long: split the current part's subtopics into two parts (same order).
+    Returns False when the part has only one subtopic and cannot be split."""
+    if len(unit["subtopics"]) < 2:
+        return False
+    idx = prog["lesson_index"]
+    lesson = _flat(syl)[idx][1]
+    parts = [list(p) for p in _parts(lesson, prog, idx)]
+    p = unit["part_no"]
+    chunk = parts[p - 1]
+    half = (len(chunk) + 1) // 2
+    parts[p - 1:p] = [chunk[:half], chunk[half:]]
+    prog.setdefault("splits", {})[str(idx)] = parts
+    return True
+
+
 def current_unit(syl, prog):
     lessons = _flat(syl)
     idx = prog["lesson_index"]
     if idx >= len(lessons):
         raise SystemExit("COURSE COMPLETE - all lessons uploaded. Nothing to do.")
     module, lesson = lessons[idx]
-    parts = _chunks(lesson["subtopics"], int(lesson.get("parts", 1)))
+    parts = _parts(lesson, prog, idx)
     p = min(prog["part"], len(parts))
     nxt_lesson = lessons[idx + 1][1] if idx + 1 < len(lessons) else None
     return {
