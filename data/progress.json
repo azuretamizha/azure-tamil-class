@@ -1,7 +1,7 @@
 {
-  "lesson_index": 24,
+  "lesson_index": 25,
   "part": 1,
-  "last_summary": "Students learned about Azure Management Groups and how enterprise organizations structure their subscriptions and resources. Next class will cover Azure Resource Manager (ARM), Tags, and Cloud Shell.",
+  "last_summary": "Students learned about Azure Resource Manager (ARM), organizing resources using Tags, and running basic commands in Azure Cloud Shell using Azure CLI. Next class will cover Azure Virtual Machines concepts.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -178,6 +178,12 @@
       "part": 2,
       "title": "Azure Tamizha | Azure Management Groups & Enterprise Organization (Part 2)",
       "video_id": "ZAJciP4ci1M"
+    },
+    {
+      "lesson_index": 24,
+      "part": 1,
+      "title": "Azure Tamizha | Azure Resource Manager, Tags & Cloud Shell (Lesson 25)",
+      "video_id": "k8jzs4h1K5c"
     }
   ]
 }
