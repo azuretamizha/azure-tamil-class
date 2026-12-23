@@ -42,10 +42,19 @@ def main():
             data, final, chapters, thumb_png = make_class(unit, prog)
             break
         except TooLong as e:
-            if split_done or not progress.split_current(syl, prog, unit):
-                why = "already split once this run" if split_done else "this part has only one subtopic"
-                raise SystemExit(f"BLOCKED: class too long ({e}) and cannot split ({why}). "
-                                 "Nothing uploaded; same class will retry next run.")
+            if not progress.split_current(syl, prog, unit):
+                raise SystemExit(f"BLOCKED: class too long ({e}) and cannot split (this part has only one "
+                                 "subtopic). Nothing uploaded; same class will retry next run.")
+            if split_done:                     # still too long after one split: save the new split, stop here
+                nxt = progress.current_unit(syl, prog)
+                msg = (f"STILL TOO LONG ({e}) -> split again. Next run makes Part "
+                       f"{nxt['part_no']}/{nxt['total_parts']}: {nxt['subtopics']}. Nothing uploaded this run.")
+                if DRY_RUN:
+                    print(f"DRY RUN: {msg} (split not saved)")
+                    return
+                progress.save(prog)            # the workflow commits it; the run ends as success
+                print(msg)
+                return
             split_done = True
             unit = progress.current_unit(syl, prog)
             print(f"TOO LONG ({e}) -> split into more parts. Now making "
