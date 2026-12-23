@@ -1,7 +1,7 @@
 {
-  "lesson_index": 27,
-  "part": 2,
-  "last_summary": "Students learned about Azure VM size families, managed disk performance tiers, and how Availability Sets protect applications from hardware failures. The next class will cover Availability Zones and Virtual Machine Scale Sets.",
+  "lesson_index": 28,
+  "part": 1,
+  "last_summary": "Students learned about Azure Availability Zones for multi-datacenter redundancy and Virtual Machine Scale Sets (VMSS) for horizontal auto-scaling based on traffic metrics. The next lesson will introduce Platform as a Service (PaaS) with Azure App Service.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -209,6 +209,12 @@
       "part": 1,
       "title": "Azure Tamil Class 28 | VM Sizes, Disks, Availability Sets (Part 1)",
       "video_id": "LjU_4UNonQE"
+    },
+    {
+      "lesson_index": 27,
+      "part": 2,
+      "title": "Azure Tamil Class 28 | Availability Zones & Scale Sets (Part 2)",
+      "video_id": "Ghd_wrWjiKY"
     }
   ]
 }
