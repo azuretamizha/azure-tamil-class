@@ -1,7 +1,7 @@
 {
   "lesson_index": 30,
-  "part": 1,
-  "last_summary": "Students learned about containers, Docker, Azure Container Instances (ACI), Azure Kubernetes Service (AKS), and Serverless Azure Functions. The next class will introduce Azure Storage Account.",
+  "part": 2,
+  "last_summary": "Students learned about Azure Storage Account fundamentals, Blob storage with containers, and Azure Files. The next class will cover Queue and Table storage, and file upload.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -9,7 +9,8 @@
     "2": "PLI2RAvwgynyQ",
     "3": "PLV-VUnZA6h_I",
     "4": "PLdQPddrZAadY",
-    "5": "PLbKkOdrrnBu0"
+    "5": "PLbKkOdrrnBu0",
+    "6": "PLfPLl__4bAsQ"
   },
   "history": [
     {
@@ -233,6 +234,12 @@
       "part": 1,
       "title": "Azure Tamizha | Containers and Azure Functions Introduction (Module 5)",
       "video_id": "9MUYtsSH_Mw"
+    },
+    {
+      "lesson_index": 30,
+      "part": 1,
+      "title": "Azure Storage Account - Blob, Files (Part 1) | Azure Tamizha in Tamil",
+      "video_id": "XBRoXAkoqqo"
     }
   ]
 }
