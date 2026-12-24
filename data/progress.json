@@ -1,7 +1,7 @@
 {
-  "lesson_index": 29,
+  "lesson_index": 30,
   "part": 1,
-  "last_summary": "Students learned how to create and deploy web apps on Azure App Service, explored scaling concepts (Scale Up and Scale Out), and understood custom domain basics. The next class will introduce Containers and Azure Functions.",
+  "last_summary": "Students learned about containers, Docker, Azure Container Instances (ACI), Azure Kubernetes Service (AKS), and Serverless Azure Functions. The next class will introduce Azure Storage Account.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -227,6 +227,12 @@
       "part": 2,
       "title": "Azure App Service Deploy, Scale & Custom Domain | Azure Tamizha Lesson 29 Part 2",
       "video_id": "ceAZTbb3rqI"
+    },
+    {
+      "lesson_index": 29,
+      "part": 1,
+      "title": "Azure Tamizha | Containers and Azure Functions Introduction (Module 5)",
+      "video_id": "9MUYtsSH_Mw"
     }
   ]
 }
