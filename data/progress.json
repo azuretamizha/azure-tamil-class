@@ -1,7 +1,7 @@
 {
   "lesson_index": 28,
-  "part": 1,
-  "last_summary": "Students learned about Azure Availability Zones for multi-datacenter redundancy and Virtual Machine Scale Sets (VMSS) for horizontal auto-scaling based on traffic metrics. The next lesson will introduce Platform as a Service (PaaS) with Azure App Service.",
+  "part": 2,
+  "last_summary": "Students learned about PaaS web hosting with Azure App Service and understood the purpose of App Service Plans. The next part will cover creating and deploying a simple web app, scaling, and custom domain basics.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -215,6 +215,12 @@
       "part": 2,
       "title": "Azure Tamil Class 28 | Availability Zones & Scale Sets (Part 2)",
       "video_id": "Ghd_wrWjiKY"
+    },
+    {
+      "lesson_index": 28,
+      "part": 1,
+      "title": "Azure App Service / Azure App Service – Server இல்லாம Website (Part 1) | Azure Tamizha",
+      "video_id": "6gYC3vzZNyw"
     }
   ]
 }
