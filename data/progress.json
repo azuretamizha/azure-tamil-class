@@ -1,7 +1,7 @@
 {
-  "lesson_index": 28,
-  "part": 2,
-  "last_summary": "Students learned about PaaS web hosting with Azure App Service and understood the purpose of App Service Plans. The next part will cover creating and deploying a simple web app, scaling, and custom domain basics.",
+  "lesson_index": 29,
+  "part": 1,
+  "last_summary": "Students learned how to create and deploy web apps on Azure App Service, explored scaling concepts (Scale Up and Scale Out), and understood custom domain basics. The next class will introduce Containers and Azure Functions.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -221,6 +221,12 @@
       "part": 1,
       "title": "Azure App Service / Azure App Service – Server இல்லாம Website (Part 1) | Azure Tamizha",
       "video_id": "6gYC3vzZNyw"
+    },
+    {
+      "lesson_index": 28,
+      "part": 2,
+      "title": "Azure App Service Deploy, Scale & Custom Domain | Azure Tamizha Lesson 29 Part 2",
+      "video_id": "ceAZTbb3rqI"
     }
   ]
 }
