@@ -1,7 +1,7 @@
 {
-  "lesson_index": 31,
+  "lesson_index": 32,
   "part": 1,
-  "last_summary": "Students learned about Azure Queue Storage for messaging, Azure Table Storage for NoSQL data, and practical file uploading to Blob containers via the Azure Portal.",
+  "last_summary": "Students learned about Azure Storage Redundancy options (LRS, ZRS, GRS, GZRS) and Access Tiers (Hot, Cool, Cold, Archive) to optimize data durability and costs.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -246,6 +246,12 @@
       "part": 2,
       "title": "Azure Tamizha | Module 6 Storage - Part 2 (Queue, Table & Upload)",
       "video_id": "O6wnRzz_Mms"
+    },
+    {
+      "lesson_index": 31,
+      "part": 1,
+      "title": "Azure Tamizha | Storage Redundancy and Access Tiers in Tamil (Class 32)",
+      "video_id": "VByVbZ8jMuI"
     }
   ]
 }
