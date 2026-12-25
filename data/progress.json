@@ -1,7 +1,7 @@
 {
-  "lesson_index": 32,
-  "part": 2,
-  "last_summary": "Students learned the basics of databases, the difference between Relational and NoSQL structures, and explored Azure SQL Database features and use cases.",
+  "lesson_index": 33,
+  "part": 1,
+  "last_summary": "Students learned about Azure Cosmos DB as a globally distributed NoSQL database, understood schema-less data structures, and learned how to choose between Azure SQL Database and Cosmos DB based on application needs.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -258,6 +258,12 @@
       "part": 1,
       "title": "Azure SQL Database and Cosmos DB Tamil | Database அறிமுகம் (Part 1)",
       "video_id": "n-4F1tJIsbA"
+    },
+    {
+      "lesson_index": 32,
+      "part": 2,
+      "title": "Azure Cosmos DB & When to Choose | Azure Tamizha Class 33 Part 2",
+      "video_id": "lRYlzuPSUDc"
     }
   ]
 }
