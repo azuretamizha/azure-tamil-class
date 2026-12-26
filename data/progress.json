@@ -1,7 +1,7 @@
 {
-  "lesson_index": 33,
-  "part": 2,
-  "last_summary": "Students learned the basics of Azure Virtual Networks, Address Spaces, and how to logically divide networks using Subnets with real-world examples.",
+  "lesson_index": 34,
+  "part": 1,
+  "last_summary": "Students learned about Private IP for internal VNet communication and Public IP for internet access. Next class will cover Network Security Groups (NSG) for traffic filtering.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -271,6 +271,12 @@
       "part": 1,
       "title": "Azure Tamizha | Virtual Network and Subnets - Azure-ல உங்க Network (Part 1)",
       "video_id": "iq7B8rLHuuU"
+    },
+    {
+      "lesson_index": 33,
+      "part": 2,
+      "title": "Azure Tamizha | Virtual Network & Subnets Part 2 - Private & Public IP in Tamil",
+      "video_id": "qo5cVMQP-5E"
     }
   ]
 }
