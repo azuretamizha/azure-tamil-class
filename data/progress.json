@@ -1,7 +1,7 @@
 {
-  "lesson_index": 35,
-  "part": 2,
-  "last_summary": "Students learned about the need for load balancing and how Azure Load Balancer operates at Layer 4 (Transport layer) using IP and port mapping. The next class will cover Application Gateway (Layer 7) and Web Application Firewall (WAF).",
+  "lesson_index": 36,
+  "part": 1,
+  "last_summary": "Students learned Azure Application Gateway (Layer 7 load balancing) and WAF for HTTP traffic management and web security, and compared L4 vs L7 services. The next class covers VNet Peering, VPN Gateway, and Azure DNS.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -289,6 +289,12 @@
       "part": 1,
       "title": "Azure Tamizha | Module 7 Lesson 36 - Load Balancer vs Application Gateway Part 1",
       "video_id": "rDD37OvjM9A"
+    },
+    {
+      "lesson_index": 35,
+      "part": 2,
+      "title": "Azure Tamizha | Module 7 - Application Gateway & WAF (Part 2)",
+      "video_id": "Xm6N-XTSb0Q"
     }
   ]
 }
