@@ -1,7 +1,7 @@
 {
   "lesson_index": 33,
-  "part": 1,
-  "last_summary": "Students learned about Azure Cosmos DB as a globally distributed NoSQL database, understood schema-less data structures, and learned how to choose between Azure SQL Database and Cosmos DB based on application needs.",
+  "part": 2,
+  "last_summary": "Students learned the basics of Azure Virtual Networks, Address Spaces, and how to logically divide networks using Subnets with real-world examples.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -10,7 +10,8 @@
     "3": "PLV-VUnZA6h_I",
     "4": "PLdQPddrZAadY",
     "5": "PLbKkOdrrnBu0",
-    "6": "PLfPLl__4bAsQ"
+    "6": "PLfPLl__4bAsQ",
+    "7": "PLe1n-dkFPOso"
   },
   "history": [
     {
@@ -264,6 +265,12 @@
       "part": 2,
       "title": "Azure Cosmos DB & When to Choose | Azure Tamizha Class 33 Part 2",
       "video_id": "lRYlzuPSUDc"
+    },
+    {
+      "lesson_index": 33,
+      "part": 1,
+      "title": "Azure Tamizha | Virtual Network and Subnets - Azure-ல உங்க Network (Part 1)",
+      "video_id": "iq7B8rLHuuU"
     }
   ]
 }
