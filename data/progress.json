@@ -1,7 +1,7 @@
 {
-  "lesson_index": 34,
+  "lesson_index": 35,
   "part": 1,
-  "last_summary": "Students learned about Private IP for internal VNet communication and Public IP for internet access. Next class will cover Network Security Groups (NSG) for traffic filtering.",
+  "last_summary": "Students learned about Network Security Groups (NSG), Inbound and Outbound rules, rule priorities, and how to attach NSGs to subnets or NICs. Next class will cover Load Balancer and Application Gateway.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -277,6 +277,12 @@
       "part": 2,
       "title": "Azure Tamizha | Virtual Network & Subnets Part 2 - Private & Public IP in Tamil",
       "video_id": "qo5cVMQP-5E"
+    },
+    {
+      "lesson_index": 34,
+      "part": 1,
+      "title": "Azure Tamizha | Network Security Groups (NSG) in Tamil",
+      "video_id": "zuw9fJmjv78"
     }
   ]
 }
