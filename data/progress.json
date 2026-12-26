@@ -1,7 +1,7 @@
 {
   "lesson_index": 35,
-  "part": 1,
-  "last_summary": "Students learned about Network Security Groups (NSG), Inbound and Outbound rules, rule priorities, and how to attach NSGs to subnets or NICs. Next class will cover Load Balancer and Application Gateway.",
+  "part": 2,
+  "last_summary": "Students learned about the need for load balancing and how Azure Load Balancer operates at Layer 4 (Transport layer) using IP and port mapping. The next class will cover Application Gateway (Layer 7) and Web Application Firewall (WAF).",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -283,6 +283,12 @@
       "part": 1,
       "title": "Azure Tamizha | Network Security Groups (NSG) in Tamil",
       "video_id": "zuw9fJmjv78"
+    },
+    {
+      "lesson_index": 35,
+      "part": 1,
+      "title": "Azure Tamizha | Module 7 Lesson 36 - Load Balancer vs Application Gateway Part 1",
+      "video_id": "rDD37OvjM9A"
     }
   ]
 }
