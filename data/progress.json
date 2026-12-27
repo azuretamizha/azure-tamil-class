@@ -1,7 +1,7 @@
 {
   "lesson_index": 36,
-  "part": 1,
-  "last_summary": "Students learned Azure Application Gateway (Layer 7 load balancing) and WAF for HTTP traffic management and web security, and compared L4 vs L7 services. The next class covers VNet Peering, VPN Gateway, and Azure DNS.",
+  "part": 2,
+  "last_summary": "Students learned VNet Peering for connecting virtual networks privately and VPN Gateway for connecting on-premises infrastructure using Site-to-Site and Point-to-Site configurations.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -295,6 +295,12 @@
       "part": 2,
       "title": "Azure Tamizha | Module 7 - Application Gateway & WAF (Part 2)",
       "video_id": "Xm6N-XTSb0Q"
+    },
+    {
+      "lesson_index": 36,
+      "part": 1,
+      "title": "Azure Tamizha | VNet Peering & VPN Gateway in Tamil (Part 1)",
+      "video_id": "mc4N2gx1h7Q"
     }
   ]
 }
