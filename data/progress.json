@@ -1,7 +1,7 @@
 {
-  "lesson_index": 38,
+  "lesson_index": 39,
   "part": 1,
-  "last_summary": "Students learned about managing Users and Groups in Microsoft Entra ID, and understood the difference between Tenants and Subscriptions. The next class will cover Authentication, Authorization and MFA.",
+  "last_summary": "Students learned about Authentication versus Authorization, Multi-Factor Authentication (MFA), Single Sign-On (SSO), and Conditional Access in Microsoft Entra ID. The next class will cover Role-Based Access Control (RBAC).",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -320,6 +320,12 @@
       "part": 2,
       "title": "Azure Tamil Class 38 | Microsoft Entra ID Users & Groups (Part 2)",
       "video_id": "yxJD0W7lpqU"
+    },
+    {
+      "lesson_index": 38,
+      "part": 1,
+      "title": "Azure Tamil Class 39 | Authentication, Authorization and MFA (Part 1)",
+      "video_id": "4NPQjdU6LEE"
     }
   ]
 }
