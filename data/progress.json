@@ -1,7 +1,7 @@
 {
-  "lesson_index": 36,
-  "part": 2,
-  "last_summary": "Students learned VNet Peering for connecting virtual networks privately and VPN Gateway for connecting on-premises infrastructure using Site-to-Site and Point-to-Site configurations.",
+  "lesson_index": 37,
+  "part": 1,
+  "last_summary": "Students learned about ExpressRoute for high-speed private connectivity to Azure and Azure/Private DNS for name resolution. Next class covers Microsoft Entra ID.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -301,6 +301,12 @@
       "part": 1,
       "title": "Azure Tamizha | VNet Peering & VPN Gateway in Tamil (Part 1)",
       "video_id": "mc4N2gx1h7Q"
+    },
+    {
+      "lesson_index": 36,
+      "part": 2,
+      "title": "Azure Tamizha | ExpressRoute & Azure DNS | Zero to Cloud Engineer Part 37",
+      "video_id": "GTg_0rWi4EQ"
     }
   ]
 }
