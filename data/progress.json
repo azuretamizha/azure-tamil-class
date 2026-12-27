@@ -1,7 +1,7 @@
 {
-  "lesson_index": 37,
-  "part": 2,
-  "last_summary": "Students learned cloud identity basics and Microsoft Entra ID. The next class will cover Users and groups, and Tenants vs subscriptions.",
+  "lesson_index": 38,
+  "part": 1,
+  "last_summary": "Students learned about managing Users and Groups in Microsoft Entra ID, and understood the difference between Tenants and Subscriptions. The next class will cover Authentication, Authorization and MFA.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -314,6 +314,12 @@
       "part": 1,
       "title": "Azure Tamizha | Module 8 Lesson 38 | Microsoft Entra ID - Part 1 (Tamil)",
       "video_id": "D86_JsGzB84"
+    },
+    {
+      "lesson_index": 37,
+      "part": 2,
+      "title": "Azure Tamil Class 38 | Microsoft Entra ID Users & Groups (Part 2)",
+      "video_id": "yxJD0W7lpqU"
     }
   ]
 }
