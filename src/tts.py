@@ -12,12 +12,14 @@ from config import (GEMINI_TTS_MODEL, GEMINI_TTS_VOICE, KID_PITCH, KID_RATE, KID
 from utils import duration, run
 
 PAUSE = 0.35  # silence after each step, like a teacher breathing between sentences
+EDGE_TIMEOUT = 60           # seconds per voice step; a stalled connection is retried, never waited on forever
 _tts_model = None
 
 
 # ---------- edge-tts ----------
 async def _edge_async(text, path, voice, rate, pitch):
-    await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(path))
+    await asyncio.wait_for(edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(path)),
+                           timeout=EDGE_TIMEOUT)
 
 
 def edge(text, path, voice=TTS_VOICE, rate=TTS_RATE, pitch="+0Hz"):
@@ -27,7 +29,8 @@ def edge(text, path, voice=TTS_VOICE, rate=TTS_RATE, pitch="+0Hz"):
             if path.exists() and path.stat().st_size > 0:
                 return path
         except Exception as e:
-            print(f"edge-tts attempt {attempt + 1} failed: {e}")
+            why = f"timed out after {EDGE_TIMEOUT}s" if isinstance(e, asyncio.TimeoutError) else e
+            print(f"edge-tts attempt {attempt + 1} failed: {why}")
             time.sleep(3)
     raise RuntimeError("edge-tts failed")
 
@@ -35,7 +38,9 @@ def edge(text, path, voice=TTS_VOICE, rate=TTS_RATE, pitch="+0Hz"):
 # ---------- Gemini TTS ----------
 def gemini_tts_models():
     from google import genai
-    client = genai.Client(api_key=env("GEMINI_API_KEY", required=True))
+    from google.genai import types
+    client = genai.Client(api_key=env("GEMINI_API_KEY", required=True),
+                          http_options=types.HttpOptions(timeout=180_000))
     return [m.name.replace("models/", "") for m in client.models.list() if "tts" in m.name.lower()]
 
 
@@ -51,7 +56,8 @@ def gemini(text, path, voice=GEMINI_TTS_VOICE, model=None, style=TTS_STYLE):
                 raise RuntimeError("No Gemini TTS model available for this key")
             print(f"Gemini TTS model: {_tts_model}")
         model = _tts_model
-    client = genai.Client(api_key=env("GEMINI_API_KEY", required=True))
+    client = genai.Client(api_key=env("GEMINI_API_KEY", required=True),
+                          http_options=types.HttpOptions(timeout=180_000))
     last = None
     for attempt in range(4):
         try:
@@ -88,7 +94,7 @@ def _synth(text, raw_base):
     except Exception as e:
         print(f"edge-tts failed ({e}); using gTTS backup (female voice)")
         p = raw_base.with_suffix(".gtts.mp3")
-        gTTS(text=text, lang="ta").save(str(p))
+        gTTS(text=text, lang="ta", timeout=60).save(str(p))
         return p
 
 

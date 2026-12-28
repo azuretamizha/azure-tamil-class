@@ -18,6 +18,7 @@ SWITCH_WAIT = 5                        # short pause before trying a model not y
 QUOTA_PARK = 600                       # a 429 model is skipped for 10 minutes
 CALL_BUDGET = 20 * 60                  # max time one ask_json call keeps retrying
 RUN_BUDGET = 35 * 60                   # max time all retries in one run may use (job limit is 90 min)
+REQUEST_TIMEOUT_MS = 180_000           # one request may take at most 3 min; a stalled one counts as a failure
 SKIP = ("tts", "image", "live", "audio", "embedding", "vision", "learnlm")
 _backups = None
 _RUN_START = time.monotonic()
@@ -80,7 +81,8 @@ def _next_model(models, current, now):
 
 def ask_json(prompt, temperature=0.7, retries=None, budget=CALL_BUDGET):
     """retries=None: keep trying until the time budget ends. A number caps the attempts."""
-    client = genai.Client(api_key=env("GEMINI_API_KEY", required=True))
+    client = genai.Client(api_key=env("GEMINI_API_KEY", required=True),
+                          http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_MS))
     deadline = min(time.monotonic() + budget, _RUN_START + RUN_BUDGET)
     models, last_error = [GEMINI_MODEL], None
     if GEMINI_MODEL in _dropped or GEMINI_MODEL in _parked:   # main model already failed earlier in this run

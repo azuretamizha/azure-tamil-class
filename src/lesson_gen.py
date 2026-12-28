@@ -4,7 +4,7 @@ to focus (zoom + highlight) while it is spoken."""
 import json
 import re
 
-from config import ICONS
+from config import ICONS, MAX_WORDS, MIN_WORDS
 from docs_shots import load_articles
 from gemini import ask_json
 
@@ -121,7 +121,35 @@ Current JSON:
 {current}
 
 Rewrite the JSON so every issue is fixed. Keep the same lesson, subtopics, style, structure,
-steps/focus format and JSON format. Do not add new risky claims. Return ONLY the corrected JSON."""
+steps/focus format and JSON format. Do not add new risky claims.
+LENGTH RULE: the spoken narration (all "say" texts together) must stay between {min_words} and
+{max_words} words. It is now {words} words. Never make it shorter than {min_words} words.
+SCRIPT RULE: write only in Tamil script (plus English technical terms). No Bengali, Malayalam,
+Kannada, Telugu or Hindi letters anywhere.
+Return ONLY the corrected JSON."""
+
+# Letters of other Indian scripts (Devanagari..Oriya, Telugu..Sinhala). Tamil (U+0B80-0BFF) is not included.
+OTHER_INDIC = re.compile(r"[\u0900-\u0B7F\u0C00-\u0DFF]+")
+
+
+def _scrub(obj, removed):
+    """Remove stray non-Tamil Indian letters from every text in the script (Gemini sometimes slips them in)."""
+    if isinstance(obj, str):
+        found = OTHER_INDIC.findall(obj)
+        if not found:
+            return obj
+        removed.extend(found)
+        return re.sub(r"[ \t]{2,}", " ", OTHER_INDIC.sub("", obj)).strip()
+    if isinstance(obj, list):
+        return [_scrub(x, removed) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _scrub(v, removed) for k, v in obj.items()}
+    return obj
+
+
+def _words(data):
+    return sum(len(str(st.get("say", "")).split())
+               for s in data.get("segments", []) for st in (s.get("steps") or []))
 
 FOCUS_RE = re.compile(r"^(heading|none|point:\d+|node:.+|flow:[^>]+>.+|cmd:\d+)$")
 
@@ -190,6 +218,14 @@ def _quiz_steps(s, steps):
 
 
 def _check(data):
+    if isinstance(data, list):                         # some backup models wrap the object in [ ... ]
+        data = next((d for d in data if isinstance(d, dict)), data)
+    if not isinstance(data, dict):
+        raise ValueError(f"Gemini returned {type(data).__name__}, expected a JSON object")
+    removed = []
+    data = _scrub(data, removed)
+    if removed:
+        print(f"Removed stray non-Tamil letters: {removed[:10]}")
     for key in ("video_title", "description", "tags", "segments", "summary_for_next_class"):
         if not data.get(key):
             raise ValueError(f"Gemini output missing '{key}'")
@@ -243,4 +279,6 @@ def fix(data, issues):
     for s in slim["segments"]:
         s.pop("narration", None)
     current = json.dumps(slim, ensure_ascii=False, indent=2)
-    return _check(ask_json(FIX_PROMPT.format(issues=issues, current=current), temperature=0.3))
+    prompt = FIX_PROMPT.format(issues=issues, current=current, words=_words(data),
+                               min_words=MIN_WORDS, max_words=MAX_WORDS)
+    return _check(ask_json(prompt, temperature=0.3))

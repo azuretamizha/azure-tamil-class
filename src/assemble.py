@@ -221,7 +221,8 @@ def make_video(title_png, frames, end_png, voices, segments, workdir, hook=None,
     if missing:
         raise RuntimeError(f"Missing media before joining: {[str(p) for p in missing[:5]]}")
     (workdir / "clips.txt").write_text("".join(_list_line(c) for c in clips), encoding="utf-8")
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "clips.txt", "-c", "copy", "video.mp4"], cwd=workdir)
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "clips.txt", "-c", "copy", "video.mp4"],
+        cwd=workdir, timeout=600)
     (workdir / "audio.txt").write_text("".join(_list_line(a) for a in audio), encoding="utf-8")
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "audio.txt", "-c", "copy", "audio.wav"], cwd=workdir)
     (workdir / "subs.ass").write_text(ASS_HEADER + "\n".join(events) + "\n", encoding="utf-8")
@@ -229,7 +230,7 @@ def make_video(title_png, frames, end_png, voices, segments, workdir, hook=None,
     run(["ffmpeg", "-y", "-i", "video.mp4", "-i", "audio.wav", "-vf", "ass=subs.ass",
          "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
          "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest",
-         "-movflags", "+faststart", "final.mp4"], cwd=workdir)
+         "-movflags", "+faststart", "final.mp4"], cwd=workdir, timeout=1200)   # full-video encode
     final = workdir / "final.mp4"
     print(f"Video ready: {duration(final) / 60:.1f} min, {len(clips)} clips")
     return final, chapters

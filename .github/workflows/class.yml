@@ -67,6 +67,7 @@ jobs:
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
           GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          PYTHONUNBUFFERED: "1"     # print lines appear at once, so a cancelled run still shows where it stopped
         run: python src/main.py
 
       - name: Keep the video for 7 days
