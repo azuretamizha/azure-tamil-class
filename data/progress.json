@@ -1,7 +1,7 @@
 {
-  "lesson_index": 39,
-  "part": 2,
-  "last_summary": "Students learned about Azure Role-Based Access Control (RBAC), security principals, role definitions, scopes, and built-in roles like Owner, Contributor, and Reader. The next class will cover assigning roles at different scopes and the principle of least privilege.",
+  "lesson_index": 40,
+  "part": 1,
+  "last_summary": "Students learned about Azure RBAC scopes hierarchy, assigning roles at different levels, and the principle of least privilege. The next class will cover Azure Policy and Resource Locks.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -332,6 +332,12 @@
       "part": 1,
       "title": "Azure Tamizha | Module 8 Lesson 40 - Role-Based Access Control (RBAC) Part 1",
       "video_id": "-LhPZ-KwEk4"
+    },
+    {
+      "lesson_index": 39,
+      "part": 2,
+      "title": "Azure RBAC Scopes & Least Privilege | Azure Tamizha Tamil",
+      "video_id": "Fcbvi2ZNNkE"
     }
   ]
 }
