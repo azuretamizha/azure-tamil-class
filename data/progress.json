@@ -1,7 +1,7 @@
 {
   "lesson_index": 39,
-  "part": 1,
-  "last_summary": "Students learned about Authentication versus Authorization, Multi-Factor Authentication (MFA), Single Sign-On (SSO), and Conditional Access in Microsoft Entra ID. The next class will cover Role-Based Access Control (RBAC).",
+  "part": 2,
+  "last_summary": "Students learned about Azure Role-Based Access Control (RBAC), security principals, role definitions, scopes, and built-in roles like Owner, Contributor, and Reader. The next class will cover assigning roles at different scopes and the principle of least privilege.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -326,6 +326,12 @@
       "part": 1,
       "title": "Azure Tamil Class 39 | Authentication, Authorization and MFA (Part 1)",
       "video_id": "4NPQjdU6LEE"
+    },
+    {
+      "lesson_index": 39,
+      "part": 1,
+      "title": "Azure Tamizha | Module 8 Lesson 40 - Role-Based Access Control (RBAC) Part 1",
+      "video_id": "-LhPZ-KwEk4"
     }
   ]
 }
