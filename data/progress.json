@@ -1,7 +1,7 @@
 {
-  "lesson_index": 41,
+  "lesson_index": 42,
   "part": 1,
-  "last_summary": "Students learned about Azure Policy, Initiatives for compliance, Resource Locks (Delete and ReadOnly) to prevent accidental deletions, and using tags for resource governance and cost tracking. The next class will cover Azure Key Vault and Defender for Cloud.",
+  "last_summary": "Students learned about Azure Key Vault for secrets management and Microsoft Defender for Cloud for security posture. The next class will cover Cost Management, Pricing Calculator and Budgets.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -344,6 +344,12 @@
       "part": 1,
       "title": "Azure Policy and Resource Locks | Azure Tamizha Lesson 41",
       "video_id": "SNtd79bxFpw"
+    },
+    {
+      "lesson_index": 41,
+      "part": 1,
+      "title": "Azure Tamizha | Key Vault and Defender for Cloud (Part 1)",
+      "video_id": "g8P4stzByiU"
     }
   ]
 }
