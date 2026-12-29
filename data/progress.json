@@ -1,7 +1,7 @@
 {
-  "lesson_index": 42,
+  "lesson_index": 43,
   "part": 1,
-  "last_summary": "Students learned about Azure Key Vault for secrets management and Microsoft Defender for Cloud for security posture. The next class will cover Cost Management, Pricing Calculator and Budgets.",
+  "last_summary": "Students learned about Azure Cost Management, Pricing Calculator, TCO, Budgets and alerts, and Azure Advisor cost recommendations. The next class will cover Azure Monitor and Alerts.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -12,7 +12,8 @@
     "5": "PLbKkOdrrnBu0",
     "6": "PLfPLl__4bAsQ",
     "7": "PLe1n-dkFPOso",
-    "8": "PLKM0ZPXC-wKc"
+    "8": "PLKM0ZPXC-wKc",
+    "9": "PLaqngdpFYDuU"
   },
   "history": [
     {
@@ -350,6 +351,12 @@
       "part": 1,
       "title": "Azure Tamizha | Key Vault and Defender for Cloud (Part 1)",
       "video_id": "g8P4stzByiU"
+    },
+    {
+      "lesson_index": 42,
+      "part": 1,
+      "title": "Azure Cost Management, Pricing Calculator and Budgets | Azure Tamizha",
+      "video_id": "ZNp-BBYwIBE"
     }
   ]
 }
