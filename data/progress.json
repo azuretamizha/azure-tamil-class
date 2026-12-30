@@ -1,7 +1,7 @@
 {
   "lesson_index": 44,
-  "part": 1,
-  "last_summary": "Students learned how to configure Log Analytics workspaces to store text logs, set up Azure Monitor alerts, and use Action Groups to send notifications via email or SMS. The next lesson will cover Azure Backup and Site Recovery for disaster recovery.",
+  "part": 2,
+  "last_summary": "Students learned the importance of backups against data loss and ransomware, the role of Recovery Services vaults, and how to configure automated VM backups. The next lesson will explore Azure Site Recovery for disaster recovery, including RPO and RTO metrics.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -369,6 +369,12 @@
       "part": 2,
       "title": "Azure Monitor Log Analytics & Alerts | Azure Tamizha Class 44 (Part 2)",
       "video_id": "O1v5c7acIHs"
+    },
+    {
+      "lesson_index": 44,
+      "part": 1,
+      "title": "Azure Tamil Class 45 | Azure Backup & Recovery Vault (Part 1)",
+      "video_id": "l9a5sCJ9k1c"
     }
   ]
 }
