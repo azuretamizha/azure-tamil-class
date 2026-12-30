@@ -1,7 +1,7 @@
 {
-  "lesson_index": 44,
-  "part": 2,
-  "last_summary": "Students learned the importance of backups against data loss and ransomware, the role of Recovery Services vaults, and how to configure automated VM backups. The next lesson will explore Azure Site Recovery for disaster recovery, including RPO and RTO metrics.",
+  "lesson_index": 45,
+  "part": 1,
+  "last_summary": "Students learned the fundamentals of disaster recovery using Azure Site Recovery (ASR), including VM replication across regions and failover capabilities. They also mastered the critical concepts of RPO (Recovery Point Objective) and RTO (Recovery Time Objective) and how they differ from traditional backups. The next lesson will cover the complete AZ-900 Exam Guide.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -375,6 +375,12 @@
       "part": 1,
       "title": "Azure Tamil Class 45 | Azure Backup & Recovery Vault (Part 1)",
       "video_id": "l9a5sCJ9k1c"
+    },
+    {
+      "lesson_index": 44,
+      "part": 2,
+      "title": "Azure Tamil Class 45 | Azure Site Recovery (ASR) & Disaster Recovery (Part 2)",
+      "video_id": "-_YQVu-7XNE"
     }
   ]
 }
