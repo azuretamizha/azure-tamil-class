@@ -1,7 +1,7 @@
 {
-  "lesson_index": 43,
-  "part": 2,
-  "last_summary": "Students learned the fundamentals of Azure Monitor and the core distinction between Metrics (numerical, real-time telemetry) and Logs (detailed text events and diagnostic history). The next lesson will cover Log Analytics workspace, KQL basics, and setting up Azure Alerts with Action Groups.",
+  "lesson_index": 44,
+  "part": 1,
+  "last_summary": "Students learned how to configure Log Analytics workspaces to store text logs, set up Azure Monitor alerts, and use Action Groups to send notifications via email or SMS. The next lesson will cover Azure Backup and Site Recovery for disaster recovery.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -363,6 +363,12 @@
       "part": 1,
       "title": "Azure Tamil Class 44 | Azure Monitor & Metrics vs Logs எளிமையா (Part 1)",
       "video_id": "Sl88BOyg2J0"
+    },
+    {
+      "lesson_index": 43,
+      "part": 2,
+      "title": "Azure Monitor Log Analytics & Alerts | Azure Tamizha Class 44 (Part 2)",
+      "video_id": "O1v5c7acIHs"
     }
   ]
 }
