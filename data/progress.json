@@ -1,7 +1,7 @@
 {
-  "lesson_index": 45,
+  "lesson_index": 46,
   "part": 1,
-  "last_summary": "Students learned the fundamentals of disaster recovery using Azure Site Recovery (ASR), including VM replication across regions and failover capabilities. They also mastered the critical concepts of RPO (Recovery Point Objective) and RTO (Recovery Time Objective) and how they differ from traditional backups. The next lesson will cover the complete AZ-900 Exam Guide.",
+  "last_summary": "Students learned the complete roadmap for the AZ-900 Microsoft Azure Fundamentals exam, including syllabus domain weightings, exam structure, free preparation via Microsoft Learn practice tests, and exam-day guidelines. In the next lesson, we will cover the AZ-104 Cloud Administrator roadmap, project building, resume preparation, and interview tips.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -13,7 +13,8 @@
     "6": "PLfPLl__4bAsQ",
     "7": "PLe1n-dkFPOso",
     "8": "PLKM0ZPXC-wKc",
-    "9": "PLaqngdpFYDuU"
+    "9": "PLaqngdpFYDuU",
+    "10": "PLNuaaKhOf_zk"
   },
   "history": [
     {
@@ -381,6 +382,12 @@
       "part": 2,
       "title": "Azure Tamil Class 45 | Azure Site Recovery (ASR) & Disaster Recovery (Part 2)",
       "video_id": "-_YQVu-7XNE"
+    },
+    {
+      "lesson_index": 45,
+      "part": 1,
+      "title": "AZ-900 Exam Guide Tamil | First Attempt-ல் Pass பண்ண Secret Tips | Class 46",
+      "video_id": "y87m_3wKerc"
     }
   ]
 }
