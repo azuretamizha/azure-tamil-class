@@ -1,7 +1,7 @@
 {
-  "lesson_index": 48,
-  "part": 2,
-  "last_summary": "Students learned basic concepts of version control, the difference between Git and GitHub, and core commands like commit, push, and pull.",
+  "lesson_index": 49,
+  "part": 1,
+  "last_summary": "Students learned about Git branches for safe development, pull requests for team code review, and avoiding security mistakes like committing passwords.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -413,6 +413,12 @@
       "part": 1,
       "title": "Azure Tamizha | Git and GitHub Basics for Cloud Engineers - Part 1",
       "video_id": "1jeuVBE1sU8"
+    },
+    {
+      "lesson_index": 48,
+      "part": 2,
+      "title": "Git & GitHub Basics for Cloud Engineers Part 2 | Azure Tamizha",
+      "video_id": "N9jKDwP-dpk"
     }
   ]
 }
