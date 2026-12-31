@@ -1,7 +1,7 @@
 {
-  "lesson_index": 49,
+  "lesson_index": 50,
   "part": 1,
-  "last_summary": "Students learned about Git branches for safe development, pull requests for team code review, and avoiding security mistakes like committing passwords.",
+  "last_summary": "Students learned about Azure DevOps core components including Boards, Repos, Pipelines, and Artifacts. Next class will cover CI/CD concepts and creating the first YAML pipeline.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -419,6 +419,12 @@
       "part": 2,
       "title": "Git & GitHub Basics for Cloud Engineers Part 2 | Azure Tamizha",
       "video_id": "N9jKDwP-dpk"
+    },
+    {
+      "lesson_index": 49,
+      "part": 1,
+      "title": "Azure DevOps Tour: Boards, Repos, Pipelines and Artifacts | Azure Tamizha",
+      "video_id": "XUqX6V5Tvp0"
     }
   ]
 }
