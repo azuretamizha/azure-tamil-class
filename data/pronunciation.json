@@ -1,5 +1,5 @@
 {
-  "_about": "Spoken-only respellings (voice test V2b, chosen 2026-12-31). Scripts and subtitles keep the English term; only the voice reads the Tamil-letter spelling. Add a term here to fix how the voice says it.",
+  "_about": "Spoken-only respellings (voice test V2b, chosen 2026-12-31). Scripts and subtitles keep the English term; only the voice reads the Tamil-letter spelling. A plain 's' plural is handled automatically (Server -> Servers); words whose plural adds 'es' need their own entry. Add a term here to fix how the voice says it.",
   "terms": {
     "Cloud": "க்ளவுட்",
     "Azure": "அஷூர்",
@@ -10,10 +10,26 @@
     "Resource Group": "ரிசோர்ஸ் க்ரூப்",
     "Storage": "ஸ்டோரேஜ்",
     "VPN Gateway": "வீபிஎன் கேட்வே",
-    "DevOps": "டெவ்ஆப்ஸ்",
+    "DevOps": "டெவ் ஆப்ஸ்",
     "CI/CD": "சிஐ சிடி",
     "Pipeline": "பைப்லைன்",
-    "Terraform": "டெர்ராஃபார்ம்",
-    "Kubernetes": "குபர்நெட்டீஸ்"
+    "Terraform": "டெரஃபார்ம்",
+    "Kubernetes": "குபர்நெட்டீஸ்",
+    "Lifecycle": "லைஃப்சைக்கிள்",
+    "Life Cycle": "லைஃப்சைக்கிள்",
+    "Class": "க்ளாஸ்",
+    "Classes": "க்ளாஸஸ்",
+    "Course": "கோர்ஸ்",
+    "Courses": "கோர்ஸஸ்",
+    "Module": "மாட்யூல்",
+    "Developer": "டெவலப்பர்",
+    "Server": "சர்வர்",
+    "Laptop": "லேப்டாப்",
+    "Network": "நெட்வொர்க்",
+    "Dev": "டெவ்",
+    "Ops": "ஆப்ஸ்",
+    "Code": "கோட்",
+    "Team": "டீம்",
+    "Engineer": "இன்ஜினியர்"
   }
 }

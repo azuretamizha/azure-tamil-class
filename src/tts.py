@@ -32,11 +32,14 @@ def _load_pron():
         return None
     alt = "|".join(re.escape(t) for t in sorted(terms, key=len, reverse=True))   # longest first
     lookup = {t.lower(): v for t, v in terms.items()}
-    return lookup, re.compile(rf"(?<![A-Za-z0-9])({alt})(?![A-Za-z0-9])", re.I)
+    # optional plain "s" plural: Server -> Servers (spoken with a trailing ஸ்)
+    return lookup, re.compile(rf"(?<![A-Za-z0-9])({alt})(s?)(?![A-Za-z0-9])", re.I)
 
 
 PRON = _load_pron()
 _respelled = set()
+_unmapped = set()           # English words the voice had to read itself (candidates for pronunciation.json)
+_EN_WORD = re.compile(r"[A-Za-z][A-Za-z0-9]+")
 
 
 def _spoken(text):
@@ -46,9 +49,10 @@ def _spoken(text):
     lookup, rx = PRON
 
     def repl(m):
-        _respelled.add(m.group(1))
-        return lookup[m.group(1).lower()]
+        _respelled.add(m.group(1) + m.group(2))
+        return lookup[m.group(1).lower()] + ("ஸ்" if m.group(2) else "")
     out = rx.sub(repl, text)
+    _unmapped.update(w.lower() for w in _EN_WORD.findall(out))
     return out
 
 
@@ -170,6 +174,9 @@ def narrate(segments, workdir):
         voices.append(seg_voices)
     if _respelled:
         print(f"Voice respelled terms (pronunciation.json): {sorted(_respelled, key=str.lower)}")
+    if _unmapped:
+        print(f"English words spoken without a respelling ({len(_unmapped)}), check by ear and add to "
+              f"pronunciation.json if needed: {sorted(_unmapped)[:80]}")
     return voices
 
 
