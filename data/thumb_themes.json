@@ -1,0 +1,30 @@
+{
+  "_about": "Thumbnail colour themes (design A+B, chosen 2026-12-31). A lesson uses one when syllabus.json gives it \"thumb_theme\"; lessons without it keep the original blue thumbnail. Pictures are simple drawings (no product logos). In \"svg\", {main} {hi} {dark} are replaced with the theme colours.",
+  "themes": {
+    "devops": {
+      "tag": "DEVOPS", "left_from": "#5B1A9E", "left_to": "#2A0750", "panel": "#120A1F",
+      "hi": "#FF8A00", "hi_text": "#1A0B2E", "sub": "#F3E3FF", "main": "#FFFFFF",
+      "svg": "<svg viewBox='0 0 480 320' class='pic'><path d='M240 160 C200 90 110 70 80 160 C110 250 200 230 240 160 C280 90 370 70 400 160 C370 250 280 230 240 160Z' fill='none' stroke='{hi}' stroke-width='22' stroke-linejoin='round'/><polygon points='392,118 420,150 384,152' fill='{hi}'/><polygon points='88,202 60,170 96,168' fill='{hi}'/><text x='120' y='172' font-size='40' font-weight='900' fill='{main}' font-family='Segoe UI,Noto Sans,sans-serif'>DEV</text><text x='290' y='172' font-size='40' font-weight='900' fill='{main}' font-family='Segoe UI,Noto Sans,sans-serif'>OPS</text></svg>"
+    },
+    "git": {
+      "tag": "GIT · DEVOPS", "left_from": "#1A7F37", "left_to": "#0E4D22", "panel": "#0D1117",
+      "hi": "#7EE787", "hi_text": "#0D1117", "sub": "#D7FFE0", "main": "#E6EDF3",
+      "svg": "<svg viewBox='0 0 480 320' class='pic'><line x1='30' y1='220' x2='450' y2='220' stroke='{main}' stroke-width='14' stroke-linecap='round'/><path d='M120 220 C160 220 160 100 210 100 L290 100 C340 100 340 220 380 220' fill='none' stroke='{hi}' stroke-width='14' stroke-linecap='round'/><circle cx='70' cy='220' r='22' fill='{dark}' stroke='{main}' stroke-width='8'/><circle cx='210' cy='100' r='22' fill='{dark}' stroke='{hi}' stroke-width='8'/><circle cx='290' cy='100' r='22' fill='{dark}' stroke='{hi}' stroke-width='8'/><circle cx='380' cy='220' r='26' fill='{hi}' stroke='{main}' stroke-width='8'/><text x='30' y='285' font-size='34' font-weight='900' fill='{main}' font-family='Segoe UI,Noto Sans,sans-serif'>main</text><text x='185' y='55' font-size='34' font-weight='900' fill='{hi}' font-family='Segoe UI,Noto Sans,sans-serif'>feature</text><text x='330' y='285' font-size='34' font-weight='900' fill='{hi}' font-family='Segoe UI,Noto Sans,sans-serif'>merge</text></svg>"
+    },
+    "cicd": {
+      "tag": "CI/CD · DEVOPS", "left_from": "#0B6E99", "left_to": "#063B54", "panel": "#06141C",
+      "hi": "#FFD400", "hi_text": "#06141C", "sub": "#D6F3FF", "main": "#FFFFFF",
+      "svg": "<svg viewBox='0 0 480 320' class='pic'><g font-family='Segoe UI,Noto Sans,sans-serif' font-weight='900' font-size='28' text-anchor='middle'><rect x='10' y='120' width='130' height='80' rx='16' fill='{dark}' stroke='{main}' stroke-width='6'/><text x='75' y='170' fill='{main}'>BUILD</text><rect x='175' y='120' width='130' height='80' rx='16' fill='{dark}' stroke='{main}' stroke-width='6'/><text x='240' y='170' fill='{main}'>TEST</text><rect x='340' y='120' width='130' height='80' rx='16' fill='{hi}' stroke='{main}' stroke-width='6'/><text x='405' y='170' fill='{dark}'>DEPLOY</text></g><path d='M142 160 H170 M307 160 H335' stroke='{hi}' stroke-width='10'/><polygon points='170,148 182,160 170,172' fill='{hi}'/><polygon points='335,148 347,160 335,172' fill='{hi}'/><path d='M60 245 l18 18 l34 -40 M225 245 l18 18 l34 -40 M390 245 l18 18 l34 -40' fill='none' stroke='{hi}' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+    },
+    "deploy": {
+      "tag": "DEPLOY · AZURE", "left_from": "#C2410C", "left_to": "#7C2D12", "panel": "#1A0E08",
+      "hi": "#FFFFFF", "hi_text": "#7C2D12", "sub": "#FFE4D2", "main": "#FFB27A",
+      "svg": "<svg viewBox='0 0 480 320' class='pic'><path d='M30 200 H190' stroke='{main}' stroke-width='16' stroke-dasharray='28 14' stroke-linecap='round'/><polygon points='190,176 230,200 190,224' fill='{main}'/><path d='M410 150a46 46 0 0 0-88-14A36 36 0 0 0 272 168a30 30 0 0 0 4 60h126a40 40 0 0 0 8-78z' fill='{hi}' stroke='{main}' stroke-width='6'/><rect x='300' y='168' width='92' height='44' rx='8' fill='{dark}'/><text x='346' y='199' font-size='26' font-weight='900' text-anchor='middle' fill='{main}' font-family='Segoe UI,Noto Sans,sans-serif'>APP</text><text x='30' y='160' font-size='30' font-weight='900' fill='{hi}' font-family='Segoe UI,Noto Sans,sans-serif'>Pipeline</text></svg>"
+    },
+    "iac": {
+      "tag": "TERRAFORM · IaC", "left_from": "#4C2BD6", "left_to": "#1E1170", "panel": "#0B0820",
+      "hi": "#00E5FF", "hi_text": "#0B0820", "sub": "#E2DCFF", "main": "#FFFFFF",
+      "svg": "<svg viewBox='0 0 480 320' class='pic'><rect x='10' y='60' width='190' height='200' rx='18' fill='{dark}' stroke='{hi}' stroke-width='6'/><text x='105' y='190' font-size='110' font-weight='900' text-anchor='middle' fill='{hi}' font-family='Consolas,monospace'>{ }</text><path d='M212 160 H262' stroke='{main}' stroke-width='10'/><polygon points='262,146 280,160 262,174' fill='{main}'/><g fill='{dark}' stroke='{main}' stroke-width='6'><rect x='300' y='60' width='160' height='56' rx='10'/><rect x='300' y='132' width='160' height='56' rx='10'/><rect x='300' y='204' width='160' height='56' rx='10'/></g><g fill='{hi}'><circle cx='326' cy='88' r='10'/><circle cx='326' cy='160' r='10'/><circle cx='326' cy='232' r='10'/></g><g stroke='{main}' stroke-width='8' stroke-linecap='round'><path d='M350 88 H430 M350 160 H430 M350 232 H430'/></g></svg>"
+    }
+  }
+}

@@ -425,8 +425,84 @@ CLOUD_SVG = ("<svg class='cloud' viewBox='0 0 64 44'><path d='M50 18a12 12 0 0 0
              "font-family='Noto Sans'>AZURE</text></svg>")
 
 
+THEMES_FILE = pathlib.Path(__file__).resolve().parent.parent / "data" / "thumb_themes.json"
+
+THUMB2_CSS = """
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1280px; height:720px; overflow:hidden; }
+body { font-family:'Noto Sans Tamil','Noto Sans','Nirmala UI',sans-serif; color:#fff; background:PANEL; position:relative; }
+.left { position:absolute; left:0; top:0; width:770px; height:720px;
+        background:linear-gradient(160deg, LFROM 0%, LTO 100%); clip-path:polygon(0 0,100% 0,88% 100%,0 100%); }
+.tag { position:absolute; top:44px; left:52px; background:PANEL; color:HI; font-weight:900; font-size:40px;
+       letter-spacing:4px; padding:8px 24px; border-radius:12px; font-family:'Noto Sans','Segoe UI',sans-serif; }
+.text { position:absolute; left:52px; top:140px; width:640px; height:400px; font-size:128px; font-weight:900;
+        line-height:1.08; text-shadow:0 6px 0 rgba(0,0,0,.35); overflow:hidden; overflow-wrap:break-word; }
+.text span { display:inline-block; color:HITEXT; background:HI; padding:0 18px; margin-top:14px; border-radius:14px;
+             font-size:.78em; text-shadow:none; }
+.sub { position:absolute; left:52px; bottom:52px; width:620px; font-size:40px; font-weight:800; color:SUB;
+       white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pic { position:absolute; right:24px; top:150px; width:480px; }
+.corner { position:absolute; right:36px; bottom:36px; font-size:30px; font-weight:800; color:#9AA4AE;
+          font-family:'Noto Sans','Segoe UI',sans-serif; }
+.corner b { color:HI; }
+"""
+
+# shrink the big words until they fit their box (long Tamil text must never overflow)
+THUMB2_FIT = ("<script>const t=document.querySelector('.text');let s=128;"
+              "while((t.scrollHeight>t.clientHeight||t.scrollWidth>t.clientWidth)&&s>44){s-=4;t.style.fontSize=s+'px';}"
+              "</script>")
+
+
+def _thumb_theme(unit):
+    name = unit["lesson"].get("thumb_theme")
+    if not name:
+        return None
+    try:
+        theme = json.loads(THEMES_FILE.read_text(encoding="utf-8")).get("themes", {}).get(name)
+    except (OSError, ValueError) as e:
+        print(f"Thumbnail themes not loaded ({e}); using the original design")
+        return None
+    if not theme:
+        print(f"Thumbnail theme '{name}' not found; using the original design")
+    return theme
+
+
+def _thumbnail_v2(unit, data, workdir, th):
+    """Design A+B: topic colour on the left with big topic words, topic picture on the right, small class number."""
+    words = data.get("thumb_text") or unit["lesson"]["title_ta"]
+    parts = words.split()
+    if len(parts) > 1:                       # last word on a highlight block; a word never breaks at its hyphen
+        words_html = (" ".join(f"<i style='font-style:normal;white-space:nowrap'>{html.escape(w)}</i>" for w in parts[:-1])
+                      + "<br><span>" + html.escape(parts[-1]) + "</span>")
+    else:
+        words_html = "<span>" + html.escape(words) + "</span>"
+    part = f" · <b>Part {unit['part_no']}</b>" if unit["total_parts"] > 1 else ""
+    sub = data.get("thumb_sub") or ""
+    svg = th["svg"]
+    for key in ("main", "hi", "dark"):
+        svg = svg.replace("{" + key + "}", th["panel"] if key == "dark" else th[key])
+    css = THUMB2_CSS
+    for k, v in (("PANEL", th["panel"]), ("LFROM", th["left_from"]), ("LTO", th["left_to"]),
+                 ("HITEXT", th["hi_text"]), ("HI", th["hi"]), ("SUB", th["sub"])):
+        css = css.replace(k, v)
+    body = (f"<div class='left'></div><div class='tag'>{html.escape(th['tag'])}</div>"
+            f"<div class='text'>{words_html}</div>"
+            + (f"<div class='sub'>{html.escape(sub)}</div>" if sub else "")
+            + svg
+            + f"<div class='corner'>Class {unit['global_lesson_no']}{part} · {html.escape(CHANNEL_NAME)}</div>")
+    page = (f"<!doctype html><html><head><meta charset='utf-8'><style>{css}</style></head>"
+            f"<body>{body}{THUMB2_FIT}</body></html>")
+    png = workdir / "thumbnail.png"
+    _shot(page, workdir / "thumbnail.html", png, 1280, 720)
+    return png
+
+
 def thumbnail(unit, data, workdir):
-    """1280x720 click-worthy thumbnail: class number, 2-4 huge words, bright colours."""
+    """1280x720 click-worthy thumbnail: class number, 2-4 huge words, bright colours.
+    Lessons with a "thumb_theme" in the syllabus use the newer A+B design instead."""
+    th = _thumb_theme(unit)
+    if th:
+        return _thumbnail_v2(unit, data, workdir, th)
     words = data.get("thumb_text") or unit["lesson"]["title_ta"]
     parts = words.split()
     if len(parts) > 1:                       # last word highlighted in yellow
