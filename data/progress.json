@@ -1,7 +1,7 @@
 {
   "lesson_index": 48,
-  "part": 1,
-  "last_summary": "Students learned the basics of DevOps, the difference between Dev and Ops teams, the complete DevOps lifecycle, and how DevOps integrates with Microsoft Azure.",
+  "part": 2,
+  "last_summary": "Students learned basic concepts of version control, the difference between Git and GitHub, and core commands like commit, push, and pull.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -407,6 +407,12 @@
       "part": 1,
       "title": "Azure DevOps Basics | What is DevOps? Dev vs Ops, Lifecycle (Part 1)",
       "video_id": "ohqhzCss0f4"
+    },
+    {
+      "lesson_index": 48,
+      "part": 1,
+      "title": "Azure Tamizha | Git and GitHub Basics for Cloud Engineers - Part 1",
+      "video_id": "1jeuVBE1sU8"
     }
   ]
 }
