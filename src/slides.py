@@ -441,7 +441,7 @@ body { font-family:'Noto Sans Tamil','Noto Sans','Nirmala UI',sans-serif; color:
              font-size:.78em; text-shadow:none; }
 .sub { position:absolute; left:52px; bottom:52px; width:620px; font-size:40px; font-weight:800; color:SUB;
        white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.pic { position:absolute; right:24px; top:150px; width:480px; }
+.pic { position:absolute; right:14px; top:135px; width:510px; }
 .corner { position:absolute; right:36px; bottom:36px; font-size:30px; font-weight:800; color:#9AA4AE;
           font-family:'Noto Sans','Segoe UI',sans-serif; }
 .corner b { color:HI; }
