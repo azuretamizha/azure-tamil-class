@@ -1,7 +1,7 @@
 {
-  "lesson_index": 46,
-  "part": 2,
-  "last_summary": "Students learned the AZ-104 Cloud Administrator exam roadmap, portfolio project ideas, and resume/LinkedIn optimization tips. In the next video, we will cover common interview questions and final career next steps.",
+  "lesson_index": 47,
+  "part": 1,
+  "last_summary": "Students learned common AZ-104 interview questions, difference between VNet peering and VPN, managed disks, and actionable next steps to start their cloud career. This was the final class of the Azure Tamizha course.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -394,6 +394,12 @@
       "part": 1,
       "title": "AZ-104 Roadmap, Projects, Resume & Interviews - Part 1 | Azure Tamizha",
       "video_id": "1trGjdIP4NU"
+    },
+    {
+      "lesson_index": 46,
+      "part": 2,
+      "title": "Azure Tamizha | AZ-104 Roadmap, Projects, Resume, Interview - Part 2",
+      "video_id": "SrBq-9V5z-k"
     }
   ]
 }
