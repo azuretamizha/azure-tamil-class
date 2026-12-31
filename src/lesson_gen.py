@@ -3,6 +3,7 @@ Each slide's narration is split into small 'steps'; each step says which part of
 to focus (zoom + highlight) while it is spoken."""
 import json
 import re
+from pathlib import Path
 
 from config import ICONS, MAX_WORDS, MIN_WORDS
 from docs_shots import load_articles
@@ -26,6 +27,8 @@ AFTER THIS VIDEO: {after}
 SPEAKING STYLE (very important - it will be read aloud by a male Tamil voice):
 - Natural SPOKEN Tamil (பேச்சுத் தமிழ்), exactly how a teacher talks in class, not book Tamil.
 - Technical terms stay in English letters (Virtual Machine, Resource Group, Subscription...).
+  NEVER write a technical term in Tamil letters - the voice reads Tamil letters literally and
+  mispronounces them. Write "Cloud-ல" not "கிளவுட்ல", "Server" not "சர்வர்", "Network" not "நெட்வொர்க்".
 - Short sentences. Use "..." for natural pauses.
 - Talk TO the students: "நீங்க யோசிச்சு பாருங்க...", "சரியா?", "புரியுதா?", "இப்போ இதை பாருங்க..."
 - Explain every new term with an everyday Tamil Nadu example
@@ -147,6 +150,43 @@ def _scrub(obj, removed):
     return obj
 
 
+TERM_MAP_FILE = Path(__file__).resolve().parent.parent / "data" / "term_map.json"
+
+
+def _load_terms():
+    try:
+        terms = json.loads(TERM_MAP_FILE.read_text(encoding="utf-8")).get("terms", {})
+    except (OSError, ValueError) as e:
+        print(f"Term map not loaded ({e}); Tamil-letter terms will not be converted")
+        return None
+    if not terms:
+        return None
+    alt = "|".join(re.escape(t) for t in sorted(terms, key=len, reverse=True))
+    # not inside a longer Tamil word on the left; a Tamil suffix on the right becomes "-suffix"
+    return terms, re.compile(rf"(?<![\u0B80-\u0BFF])({alt})([\u0B80-\u0BFF]?)")
+
+
+TERMS = _load_terms()
+
+
+def _english_terms(obj, changed):
+    """Tamil-letter spellings of technical terms -> English letters (கிளவுட்ல -> Cloud-ல)."""
+    if TERMS is None:
+        return obj
+    if isinstance(obj, str):
+        terms, rx = TERMS
+
+        def repl(m):
+            changed.append(m.group(1))
+            return terms[m.group(1)] + ("-" + m.group(2) if m.group(2) else "")
+        return rx.sub(repl, obj)
+    if isinstance(obj, list):
+        return [_english_terms(x, changed) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _english_terms(v, changed) for k, v in obj.items()}
+    return obj
+
+
 def _words(data):
     return sum(len(str(st.get("say", "")).split())
                for s in data.get("segments", []) for st in (s.get("steps") or []))
@@ -226,6 +266,10 @@ def _check(data):
     data = _scrub(data, removed)
     if removed:
         print(f"Removed stray non-Tamil letters: {removed[:10]}")
+    changed = []
+    data = _english_terms(data, changed)
+    if changed:
+        print(f"Tamil-letter terms changed to English: {sorted(set(changed))[:15]}")
     for key in ("video_title", "description", "tags", "segments", "summary_for_next_class"):
         if not data.get(key):
             raise ValueError(f"Gemini output missing '{key}'")

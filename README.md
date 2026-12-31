@@ -23,5 +23,7 @@ Each run makes the **next class** of the course and uploads it:
   with body `{"ref":"main","inputs":{"mode":"class","dry_run":"false"}}`
 
 ## Limits
-About 1,700 YouTube quota units per class (upload + thumbnail + playlist), so **at most 5 classes a day**.
+YouTube quota (checked Dec 2026): uploads (`videos.insert`) have their own allowance of 100 a day.
+Everything else shares 10,000 units a day; one class uses about 250 (thumbnail 50, two playlist adds 100,
+previous-video link 51, checks). The real limit is the Gemini free tier, not YouTube.
 If a script is not approved after 3 fixes, nothing is uploaded and the same class is retried on the next run.

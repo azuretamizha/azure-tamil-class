@@ -51,7 +51,7 @@ GitHub → **Actions** → **Azure Tamil Class** → **Run workflow**
 |---|---|---|
 | Fine-grained token `cron-job-trigger-azure` | about **December 2027** | Make a new token (section 6), update the `Authorization` header in cron-job.org |
 | Gemini model name | when Google retires a model | Set repo variable `GEMINI_MODEL` to a current model (Settings → Secrets and variables → Actions → Variables) |
-| YouTube API quota | 10,000 units/day, each class ≈ 1,700 | Keep 5 classes/day or fewer |
+| YouTube API quota | Uploads: own allowance of 100/day. Other calls: 10,000 units/day, each class ≈ 250 | Fine at the current schedule. If a run says `quotaExceeded`, wait for the reset (about 1:30 PM IST) |
 | Voice speed | when the voice sounds too slow / too fast | Repo variable `TTS_RATE` (default `+40%`), e.g. `+35%` slower, `+45%` faster. No code change needed |
 
 ---

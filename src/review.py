@@ -22,6 +22,8 @@ Check:
 3. Beginner clarity: is every new term explained simply with an example?
 4. Quiz: is the marked correct answer really correct, and are the other options clearly wrong?
 5. Terminal commands: correct syntax, safe/read-only, and realistic example output?
+6. Spelling for the voice: is any English technical term written in Tamil letters
+   (for example கிளவுட் instead of Cloud, சர்வர் instead of Server)? List each one; they must be English letters.
 Simplified explanations are fine as long as nothing said is wrong.
 
 Return ONLY JSON: {{"approved": true or false, "issues": "list every problem in English, empty if none"}}"""

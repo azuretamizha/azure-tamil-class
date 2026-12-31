@@ -53,6 +53,11 @@ def split_current(syl, prog, unit):
     return True
 
 
+def course_complete(syl, prog):
+    """True when every lesson of the syllabus has been uploaded."""
+    return prog["lesson_index"] >= len(_flat(syl))
+
+
 def current_unit(syl, prog):
     lessons = _flat(syl)
     idx = prog["lesson_index"]

@@ -1,7 +1,7 @@
 """Upload to the Azure Tamizha channel with SEO title/description, chapters, thumbnail,
 course + module playlists, and a 'next class' link added to the previous video.
-Quota per class: upload 1600 + thumbnail 50 + 2 playlist items 100 + previous-video update 51
-= about 1,800 units (5 classes/day = about 9,000 of 10,000)."""
+Quota (checked Dec 2026): videos.insert has its own allowance of 100 uploads/day. Other calls share
+10,000 units/day: thumbnail 50 + 2 playlist items 100 + previous-video update 51 + checks = about 250 per class."""
 import re
 import time
 

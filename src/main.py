@@ -17,6 +17,9 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
     syl, prog = progress.load()
+    if progress.course_complete(syl, prog):    # nothing left to make: end green, not red
+        print("COURSE COMPLETE - all lessons are uploaded. Nothing to do; this run ends successfully.")
+        return
     unit = progress.current_unit(syl, prog)
     print(f"=== Lesson {unit['global_lesson_no']}: {unit['lesson']['title_en']} "
           f"| Part {unit['part_no']}/{unit['total_parts']} | {unit['subtopics']}")
