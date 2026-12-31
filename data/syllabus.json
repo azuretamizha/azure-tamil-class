@@ -226,6 +226,36 @@
        "objectives": ["Plan the next steps to a cloud job"],
        "subtopics": ["What AZ-104 covers", "Hands-on project ideas for your portfolio", "Resume and LinkedIn tips", "Common interview questions", "Your next steps after this course"],
        "parts": 2}
+    ]},
+    {"module_no": 11, "title": "Azure DevOps Basics", "lessons": [
+      {"lesson_no": 48, "title_en": "What is DevOps? Dev vs Ops and the DevOps Lifecycle", "title_ta": "DevOps-னா என்ன? Dev vs Ops, DevOps Lifecycle",
+       "objectives": ["Explain why DevOps exists", "Name the stages of the DevOps lifecycle"],
+       "subtopics": ["The old problem: Dev team and Ops team working separately", "What DevOps means: culture, practices and tools together", "The DevOps lifecycle: plan, code, build, test, release, deploy, operate, monitor", "What a DevOps Engineer does in a normal work day", "How DevOps fits with Azure and the cloud"],
+       "parts": 1},
+      {"lesson_no": 49, "title_en": "Git and GitHub Basics for Cloud Engineers", "title_ta": "Git & GitHub – Cloud Engineer-க்கு தேவையான Basics",
+       "objectives": ["Use basic Git commands", "Understand branches and pull requests"],
+       "subtopics": ["Why version control: tracking every change to code", "Git vs GitHub: tool vs online service", "Repository, commit, push and pull with simple commands", "Branches: working safely without breaking main", "Pull requests and code review in a team", "Common mistakes: committing passwords and keys, and how to avoid it"],
+       "parts": 2,
+       "practice_task": "Install Git, create a repository on GitHub, make a commit, create a branch, and open a pull request."},
+      {"lesson_no": 50, "title_en": "Azure DevOps Tour: Boards, Repos, Pipelines and Artifacts", "title_ta": "Azure DevOps Tour – Boards, Repos, Pipelines, Artifacts",
+       "objectives": ["Know each Azure DevOps service", "Create a free Azure DevOps organization"],
+       "subtopics": ["What Azure DevOps is and its free tier", "Organization and project: how work is grouped", "Azure Boards: work items, sprints and tracking tasks", "Azure Repos: Git repositories inside Azure DevOps", "Azure Pipelines and Artifacts: building and storing packages", "Azure DevOps vs GitHub Actions: when teams use which"],
+       "parts": 1},
+      {"lesson_no": 51, "title_en": "CI/CD Explained and Your First YAML Pipeline", "title_ta": "CI/CD-னா என்ன? முதல் YAML Pipeline",
+       "objectives": ["Explain continuous integration and continuous delivery", "Read and write a simple YAML pipeline"],
+       "subtopics": ["Continuous Integration: build and test on every change", "Continuous Delivery vs Continuous Deployment", "Pipeline building blocks: trigger, stages, jobs, steps", "Agents: Microsoft-hosted vs self-hosted", "Writing a first YAML pipeline step by step", "Reading pipeline logs and fixing a failed build"],
+       "parts": 2,
+       "practice_task": "Create a pipeline in Azure DevOps (or GitHub Actions) that runs on every push and prints a message."},
+      {"lesson_no": 52, "title_en": "Deploy a Web App to Azure App Service with a Pipeline", "title_ta": "Pipeline மூலமா Azure App Service-ல Web App Deploy பண்றது",
+       "objectives": ["Connect a pipeline to an Azure subscription securely", "Deploy a web app automatically"],
+       "subtopics": ["What Azure App Service is (a quick recap)", "Service connection: letting the pipeline reach Azure safely", "Build stage: packaging the app", "Deploy stage: releasing to App Service", "Environments and approvals before production", "Checking the deployment and rolling back a bad release"],
+       "parts": 2,
+       "practice_task": "Deploy a sample web app to a free App Service plan using a pipeline, then delete the resources to avoid cost."},
+      {"lesson_no": 53, "title_en": "Infrastructure as Code: ARM, Bicep and Terraform", "title_ta": "Infrastructure as Code – ARM, Bicep, Terraform",
+       "objectives": ["Explain Infrastructure as Code", "Run a first Terraform deployment on Azure"],
+       "subtopics": ["Why Infrastructure as Code: no more clicking in the portal for every resource", "ARM templates and Bicep: Microsoft's own options", "Terraform: providers, resources and the state file", "terraform init, plan, apply and destroy", "Creating a Resource Group with Terraform step by step", "Running Terraform from a pipeline: the full DevOps picture"],
+       "parts": 2,
+       "practice_task": "Install Terraform, create a Resource Group on Azure with terraform apply, then remove it with terraform destroy."}
     ]}
   ]
 }

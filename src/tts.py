@@ -1,8 +1,11 @@
 """Tamil voice for every spoken step. Engine: edge (edge-tts) or gemini (Gemini TTS).
 Fallback order: chosen engine -> edge-tts male -> gTTS (last resort)."""
 import asyncio
+import json
+import re
 import time
 import wave
+from pathlib import Path
 
 import edge_tts
 from gtts import gTTS
@@ -14,6 +17,39 @@ from utils import duration, run
 PAUSE = 0.35  # silence after each step, like a teacher breathing between sentences
 EDGE_TIMEOUT = 60           # seconds per voice step; a stalled connection is retried, never waited on forever
 _tts_model = None
+
+# ---------- spoken-only respelling (data/pronunciation.json) ----------
+PRON_FILE = Path(__file__).resolve().parent.parent / "data" / "pronunciation.json"
+
+
+def _load_pron():
+    try:
+        terms = json.loads(PRON_FILE.read_text(encoding="utf-8")).get("terms", {})
+    except (OSError, ValueError) as e:
+        print(f"Pronunciation list not loaded ({e}); terms are spoken as written")
+        return None
+    if not terms:
+        return None
+    alt = "|".join(re.escape(t) for t in sorted(terms, key=len, reverse=True))   # longest first
+    lookup = {t.lower(): v for t, v in terms.items()}
+    return lookup, re.compile(rf"(?<![A-Za-z0-9])({alt})(?![A-Za-z0-9])", re.I)
+
+
+PRON = _load_pron()
+_respelled = set()
+
+
+def _spoken(text):
+    """Text for the voice only: English terms become their Tamil-letter respelling."""
+    if PRON is None or not text:
+        return text
+    lookup, rx = PRON
+
+    def repl(m):
+        _respelled.add(m.group(1))
+        return lookup[m.group(1).lower()]
+    out = rx.sub(repl, text)
+    return out
 
 
 # ---------- edge-tts ----------
@@ -84,6 +120,7 @@ def gemini(text, path, voice=GEMINI_TTS_VOICE, model=None, style=TTS_STYLE):
 
 # ---------- pipeline ----------
 def _synth(text, raw_base):
+    text = _spoken(text)
     if TTS_ENGINE == "gemini":
         try:
             return gemini(text, raw_base.with_suffix(".gem.wav"))
@@ -131,6 +168,8 @@ def narrate(segments, workdir):
                  "-ar", "44100", "-ac", "1", str(wav)])
             seg_voices.append((wav, duration(wav)))
         voices.append(seg_voices)
+    if _respelled:
+        print(f"Voice respelled terms (pronunciation.json): {sorted(_respelled, key=str.lower)}")
     return voices
 
 
@@ -138,7 +177,7 @@ def narrate_outro(text, workdir):
     """Child-like voice for the subscribe ending. Falls back to the normal voice. Returns (wav, seconds)."""
     workdir.mkdir(parents=True, exist_ok=True)
     try:
-        raw = edge(text, workdir / "outro_kid.mp3", voice=KID_VOICE, rate=KID_RATE, pitch=KID_PITCH)
+        raw = edge(_spoken(text), workdir / "outro_kid.mp3", voice=KID_VOICE, rate=KID_RATE, pitch=KID_PITCH)
     except Exception as e:
         print(f"Child voice failed ({e}); using the normal voice for the ending")
         raw = _synth(text, workdir / "outro")

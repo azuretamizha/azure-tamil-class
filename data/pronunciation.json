@@ -1,0 +1,19 @@
+{
+  "_about": "Spoken-only respellings (voice test V2b, chosen 2026-12-31). Scripts and subtitles keep the English term; only the voice reads the Tamil-letter spelling. Add a term here to fix how the voice says it.",
+  "terms": {
+    "Cloud": "க்ளவுட்",
+    "Azure": "அஷூர்",
+    "Microsoft": "மைக்ரோசாஃப்ட்",
+    "Virtual Network": "வெர்ச்சுவல் நெட்வொர்க்",
+    "VNet Peering": "வீநெட் பியரிங்",
+    "Subscription": "சப்ஸ்கிரிப்ஷன்",
+    "Resource Group": "ரிசோர்ஸ் க்ரூப்",
+    "Storage": "ஸ்டோரேஜ்",
+    "VPN Gateway": "வீபிஎன் கேட்வே",
+    "DevOps": "டெவ்ஆப்ஸ்",
+    "CI/CD": "சிஐ சிடி",
+    "Pipeline": "பைப்லைன்",
+    "Terraform": "டெர்ராஃபார்ம்",
+    "Kubernetes": "குபர்நெட்டீஸ்"
+  }
+}
