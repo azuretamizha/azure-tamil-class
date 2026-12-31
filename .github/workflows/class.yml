@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main          # re-runs must use the latest progress + code, never the old commit
+          ref: ${{ github.ref_name }}   # latest commit of the run's branch (re-runs never use an old commit)
 
       - uses: actions/setup-python@v5
         with:
