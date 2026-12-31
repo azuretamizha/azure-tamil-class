@@ -1,7 +1,7 @@
 {
   "lesson_index": 46,
-  "part": 1,
-  "last_summary": "Students learned the complete roadmap for the AZ-900 Microsoft Azure Fundamentals exam, including syllabus domain weightings, exam structure, free preparation via Microsoft Learn practice tests, and exam-day guidelines. In the next lesson, we will cover the AZ-104 Cloud Administrator roadmap, project building, resume preparation, and interview tips.",
+  "part": 2,
+  "last_summary": "Students learned the AZ-104 Cloud Administrator exam roadmap, portfolio project ideas, and resume/LinkedIn optimization tips. In the next video, we will cover common interview questions and final career next steps.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -388,6 +388,12 @@
       "part": 1,
       "title": "AZ-900 Exam Guide Tamil | First Attempt-ல் Pass பண்ண Secret Tips | Class 46",
       "video_id": "y87m_3wKerc"
+    },
+    {
+      "lesson_index": 46,
+      "part": 1,
+      "title": "AZ-104 Roadmap, Projects, Resume & Interviews - Part 1 | Azure Tamizha",
+      "video_id": "1trGjdIP4NU"
     }
   ]
 }
