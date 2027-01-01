@@ -1,7 +1,7 @@
 {
   "lesson_index": 52,
-  "part": 1,
-  "last_summary": "Students learned about the Deploy stage releasing to Azure App Service, configuring environments and approvals before production, and checking deployments with rollback strategies.",
+  "part": 2,
+  "last_summary": "Students learned the basics of Infrastructure as Code, compared ARM and Bicep, and understood Terraform concepts including providers and the state file.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -449,6 +449,12 @@
       "part": 2,
       "title": "Azure Tamizha Lesson 52 | Deploy a Web App to App Service (Part 2)",
       "video_id": "2NCu_rvSIN0"
+    },
+    {
+      "lesson_index": 52,
+      "part": 1,
+      "title": "Azure Tamil Class 53 | Infrastructure as Code: ARM, Bicep and Terraform (Part 1)",
+      "video_id": "Qx2cF3RxBW4"
     }
   ]
 }
