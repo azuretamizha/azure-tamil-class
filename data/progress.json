@@ -1,7 +1,7 @@
 {
-  "lesson_index": 52,
-  "part": 2,
-  "last_summary": "Students learned the basics of Infrastructure as Code, compared ARM and Bicep, and understood Terraform concepts including providers and the state file.",
+  "lesson_index": 53,
+  "part": 1,
+  "last_summary": "Students learned Terraform core commands (init, plan, apply, destroy) and how to run them inside an Azure DevOps pipeline to manage cloud infrastructure automatically.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -455,6 +455,12 @@
       "part": 1,
       "title": "Azure Tamil Class 53 | Infrastructure as Code: ARM, Bicep and Terraform (Part 1)",
       "video_id": "Qx2cF3RxBW4"
+    },
+    {
+      "lesson_index": 52,
+      "part": 2,
+      "title": "Azure DevOps Basics: Terraform Init, Plan, Apply & Destroy (Part 2)",
+      "video_id": "8r5AYRqcHDI"
     }
   ]
 }
