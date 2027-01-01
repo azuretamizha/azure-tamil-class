@@ -1,7 +1,7 @@
 {
-  "lesson_index": 51,
-  "part": 2,
-  "last_summary": "Students reviewed Azure App Service basics, learned about Azure DevOps Service Connections for secure access, and explored the Build stage for packaging applications into artifacts.",
+  "lesson_index": 52,
+  "part": 1,
+  "last_summary": "Students learned about the Deploy stage releasing to Azure App Service, configuring environments and approvals before production, and checking deployments with rollback strategies.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -443,6 +443,12 @@
       "part": 1,
       "title": "Azure Tamizha Module 11 | Deploy Web App to Azure App Service Part 1",
       "video_id": "hzjYn4yH2R8"
+    },
+    {
+      "lesson_index": 51,
+      "part": 2,
+      "title": "Azure Tamizha Lesson 52 | Deploy a Web App to App Service (Part 2)",
+      "video_id": "2NCu_rvSIN0"
     }
   ]
 }
