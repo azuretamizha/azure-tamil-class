@@ -1,7 +1,7 @@
 {
   "lesson_index": 51,
-  "part": 1,
-  "last_summary": "Students learned about Azure DevOps agents (Microsoft-hosted vs self-hosted), wrote their first YAML pipeline, and learned how to read pipeline logs to fix failed builds. The next class will cover deploying a Web App to Azure App Service using a pipeline.",
+  "part": 2,
+  "last_summary": "Students reviewed Azure App Service basics, learned about Azure DevOps Service Connections for secure access, and explored the Build stage for packaging applications into artifacts.",
   "playlists": {
     "course": "PLazhv3zX8r8M",
     "0": "PLdjRjQd2RBcI",
@@ -437,6 +437,12 @@
       "part": 2,
       "title": "Azure DevOps Agents & First YAML Pipeline in Tamil | Azure Tamizha Lesson 51",
       "video_id": "Qttz2cwfs8I"
+    },
+    {
+      "lesson_index": 51,
+      "part": 1,
+      "title": "Azure Tamizha Module 11 | Deploy Web App to Azure App Service Part 1",
+      "video_id": "hzjYn4yH2R8"
     }
   ]
 }
